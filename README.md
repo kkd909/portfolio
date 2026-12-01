@@ -65,15 +65,29 @@ Thyroid patients I met see their doctor about every six months and struggle to t
 
 ---
 
+## Where to start (by interest)
+
+One portfolio; different first clicks:
+
+| If you care about… | Open first |
+|---|---|
+| Design systems tooling / Figma→code | [Checkpoint](https://kkd909.github.io/portfolio/case-study-plugin.html) · [Token Governator](https://kkd909.github.io/token-governator/audit-dashboard.html) · [Meridian](https://kkd909.github.io/portfolio/case-study-meridian.html) |
+| Prototypes in code / AI-assisted design | [Billing explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) · [Checkpoint explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html) |
+| Enterprise billing / dense data UX | [Billing Intelligence](https://kkd909.github.io/portfolio/case-study-billing-refresh.html) · [billing explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) |
+
+Studio lens on the home page: `?audience=studio`
+
+---
+
 ## Repositories
 
 Public on GitHub (`kkd909`):
 
 [**meridian-design-system**](https://github.com/kkd909/meridian-design-system)
-Storybook component library. MatterTable with fidelity toggle. Six stories with governance rationale in the docs tab. WCAG AA verified tokens throughout.
+Storybook component library — MatterTable, BillingSignalState, fidelity-oriented stories.
 
 [**token-governator**](https://github.com/kkd909/token-governator)
-Token governance dashboard. 3-tier token architecture (primitive → semantic → component). JSON import/export for Figma ↔ code pipeline. Five enforcement rules with severity levels.
+Token governance dashboard — 3-tier schema, JSON import/export, five enforcement rules. Companion to Checkpoint (not the same project).
 
 [**portfolio**](https://github.com/kkd909/portfolio)
 This site — GitHub Pages at [kkd909.github.io/portfolio](https://kkd909.github.io/portfolio/).

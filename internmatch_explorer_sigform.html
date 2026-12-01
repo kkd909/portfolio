@@ -58,6 +58,8 @@
   --green-soft:   #f0fdf4;
   --red:          #dc2626;
   --warm-accent:  #fb923c;
+  --explorer-sidebar-w: 260px;
+  --explorer-trailing-w: 320px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -789,6 +791,13 @@ header.top-bar .wordmark,
   :root { --page-gutter-x: 1.5rem !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/explorer-chrome.css">
+<link rel="stylesheet" href="assets/explorer-metric-tips.css">
+<link rel="stylesheet" href="assets/explorer-attention-ctas.css">
+<script src="assets/explorer-segment.js"></script>
+<script src="assets/explorer-embed.js"></script>
+<script src="assets/explorer-metric-tips.js"></script>
+<script src="assets/explorer-attention-ctas.js"></script>
 </head>
 <body class="role-college">
 
@@ -805,19 +814,9 @@ header.top-bar .wordmark,
   </div>
 </header>
 
-<!-- ROLE SWITCHER -->
-<nav class="role-bar">
-  <span class="role-label">Viewing as →</span>
-  <button class="role-btn active" data-role="college" onclick="switchRole('college')">
-    <span class="role-dot"></span> College Administrator
-  </button>
-  <button class="role-btn" data-role="employer" onclick="switchRole('employer')">
-    <span class="role-dot"></span> Hiring Organization
-  </button>
-  <button class="role-btn" data-role="student" onclick="switchRole('student')">
-    <span class="role-dot"></span> Student / Candidate
-  </button>
-</nav>
+<div class="embed-strip">
+  <a href="internmatch_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer ↗</a>
+</div>
 
 <!-- APP LAYOUT -->
 <div class="app-layout">
@@ -893,6 +892,17 @@ header.top-bar .wordmark,
 
   <!-- MAIN CANVAS -->
   <main class="canvas" id="canvas">
+    <div class="explorer-product-brand">Intern<span class="brand-accent">Match</span></div>
+
+    <div class="view-bar">
+      <span class="view-label">Role view</span>
+      <div class="segment-slider segment-xwide" id="roleSlider" style="--segment-count: 3" role="group" aria-label="Role view">
+        <span class="segment-slider-thumb" aria-hidden="true"></span>
+        <button type="button" class="segment-slider-btn active" data-role="college" onclick="switchRole('college')" aria-pressed="true">College Administrator</button>
+        <button type="button" class="segment-slider-btn" data-role="employer" onclick="switchRole('employer')" aria-pressed="false">Hiring Organization</button>
+        <button type="button" class="segment-slider-btn" data-role="student" onclick="switchRole('student')" aria-pressed="false">Student / Candidate</button>
+      </div>
+    </div>
 
     <!-- ROLE INTRO -->
     <div id="roleIntro" class="role-intro role-intro-college animate-in">
@@ -1303,12 +1313,15 @@ function updateSummaryBar(role, data) {
 // ── UPDATE HEADERS ─────────────────────────────────────────
 function updateHeaders(role) {
   const thead = document.getElementById('tableHead');
+  const tipMatch = explorerMetricTip('Match', 'Overall ML fit score for this row’s primary pairing.');
+  const tipSignal = explorerMetricTip('Signal', 'Field-language reason the match type was assigned.');
+  const tipHrs = explorerMetricTip('Hrs/Wk', 'Candidate’s stated weekly availability.');
   if (role === 'college') {
-    thead.innerHTML = `<th>#</th><th>Match</th><th>Student</th><th>Major</th><th>Top Matched Role</th><th>Signal</th><th>Available</th><th>Type</th><th></th>`;
+    thead.innerHTML = `<th>#</th><th>${tipMatch}</th><th>Student</th><th>Major</th><th>Top Matched Role</th><th>${tipSignal}</th><th>Available</th><th>Type</th><th></th>`;
   } else if (role === 'employer') {
-    thead.innerHTML = `<th>#</th><th>Match</th><th>Candidate</th><th>Major</th><th>Signal</th><th>Available</th><th>Hrs/Wk</th><th>Location</th>`;
+    thead.innerHTML = `<th>#</th><th>${tipMatch}</th><th>Candidate</th><th>Major</th><th>${tipSignal}</th><th>Available</th><th>${tipHrs}</th><th>Location</th>`;
   } else {
-    thead.innerHTML = `<th>#</th><th>Match</th><th>Role</th><th>Hiring Org</th><th>Via College</th><th>Type & Pay</th><th>Location</th><th>Available</th><th>Signal</th>`;
+    thead.innerHTML = `<th>#</th><th>${tipMatch}</th><th>Role</th><th>Hiring Org</th><th>Via College</th><th>Type & Pay</th><th>Location</th><th>Available</th><th>${tipSignal}</th>`;
   }
 }
 
@@ -1338,8 +1351,8 @@ function renderMobileCards() {
           </div>`).join('')}
         <div style="margin-top:0.6rem">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.3rem">Why This Match</div>
-          <div style="margin-bottom:0.35rem">${signalTag(r.signal)}</div>
-          <div style="font-size:0.78rem;color:#374151;line-height:1.5">${r.note}</div>
+          <div class="exp-tile">${signalTag(r.signal)}${explorerBridgeSignal(r.signal) ? `<button type="button" class="exp-cta" onclick="studentRoleReviewCta(event, ${r.id})">Review fit story →</button>` : ''}</div>
+          <div style="font-size:0.78rem;color:#374151;line-height:1.5;margin-top:0.35rem">${r.note}</div>
         </div>
         <div style="margin-top:0.6rem;font-size:0.78rem;color:#6b7280;line-height:1.6">
           <div><strong style="color:#0f1117">${r.type === 'Paid' ? r.comp : 'Unpaid'}</strong> · ${r.hours} hrs/wk</div>
@@ -1373,9 +1386,9 @@ function renderMobileCards() {
           <div style="flex:1;min-width:0">
             <div style="font-weight:600;font-size:0.9rem;color:#0f1117;margin-bottom:0.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.role}</div>
             <div style="font-size:0.78rem;color:#374151;margin-bottom:0.3rem">${r.org}</div>
-            <div style="display:flex;gap:0.3rem;flex-wrap:wrap;align-items:center">
-              ${signalTag(r.signal)}
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;padding:0.15rem 0.4rem;border-radius:10px;background:${r.type==='Paid'?'#f7fee7':'#f2f2f7'};color:${r.type==='Paid'?'#16a34a':'#6b7280'}">${r.type==='Paid'?r.comp:'Unpaid'}</span>
+            <div class="exp-tile" style="display:flex;gap:0.3rem;flex-wrap:wrap;align-items:center;flex-direction:column;align-items:flex-start">
+              <div style="display:flex;gap:0.3rem;flex-wrap:wrap;align-items:center">${signalTag(r.signal)}<span style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;padding:0.15rem 0.4rem;border-radius:10px;background:${r.type==='Paid'?'#f7fee7':'#f2f2f7'};color:${r.type==='Paid'?'#16a34a':'#6b7280'}">${r.type==='Paid'?r.comp:'Unpaid'}</span></div>
+              ${explorerBridgeSignal(r.signal) ? `<button type="button" class="exp-cta" onclick="studentRoleReviewCta(event, ${r.id})">Review fit story →</button>` : ''}
             </div>
           </div>
           <div style="font-size:1rem;color:#9ca3af;flex-shrink:0">${isExp?'↑':'↓'}</div>
@@ -1500,9 +1513,9 @@ function renderCollegeTable(body, data) {
                     </div>
                     <div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:600" class="${fc}">${r.fit}%</div>
                   </div>
-                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.3rem">
-                    ${signalTag(r.signal)}
-                    ${r.src ? `<span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;padding:0.15rem 0.4rem;border-radius:2px;background:${srcBg};color:${srcColor};border:1px solid ${srcColor}33">${r.src}</span>` : ''}
+                  <div class="exp-tile" style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.3rem;flex-direction:column;align-items:flex-start">
+                    <div style="display:flex;gap:0.35rem;flex-wrap:wrap">${signalTag(r.signal)}${r.src ? `<span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;padding:0.15rem 0.4rem;border-radius:2px;background:${srcBg};color:${srcColor};border:1px solid ${srcColor}33">${r.src}</span>` : ''}</div>
+                    ${explorerBridgeSignal(r.signal) ? `<button type="button" class="exp-cta" onclick="collegeReviewCta(event, ${s.id})">Review bridge roles →</button>` : ''}
                   </div>
                   <div style="font-size:0.775rem;color:#6b7280;line-height:1.5">${r.note}</div>
                 </div>`;
@@ -1530,7 +1543,7 @@ function renderCollegeTable(body, data) {
           <div style="font-size:0.825rem;font-weight:500;color:#0f1117">${s.topRole}</div>
           <div style="font-size:0.72rem;color:#6b7280">${s.topOrg}</div>
         </td>
-        <td>${signalTag(s.topSignal)}</td>
+        <td><div class="exp-tile">${signalTag(s.topSignal)}${explorerBridgeSignal(s.topSignal) ? `<button type="button" class="exp-cta" onclick="collegeReviewCta(event, ${s.id})">Review bridge roles →</button>` : ''}</div></td>
         <td><span class="tag tag-avail">${s.avail}</span></td>
         <td>${typeTag}</td>
         <td style="text-align:center;white-space:nowrap">
@@ -1566,8 +1579,8 @@ function renderEmployerTable(body, primary, secondary) {
             </div>
             <div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;margin-bottom:0.35rem">Why This Match</div>
-              <div style="margin-bottom:0.5rem">${signalTag(c.signal)}</div>
-              <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem">${c.note}</div>
+              <div class="exp-tile">${signalTag(c.signal)}${explorerBridgeSignal(c.signal) ? `<button type="button" class="exp-cta" onclick="employerReviewCta(event, ${c.id})">Review rationale →</button>` : ''}</div>
+              <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem;margin-top:0.35rem">${c.note}</div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;margin-bottom:0.35rem">Candidate</div>
               <div style="font-size:0.8rem;color:#6b7280;line-height:1.8">
                 <div><strong style="color:#0f1117">${c.name}</strong></div>
@@ -1593,7 +1606,7 @@ function renderEmployerTable(body, primary, secondary) {
           <span class="candidate-school">${c.school}</span>
         </td>
         <td><span class="tag tag-major">${c.major}</span></td>
-        <td>${signalTag(c.signal)}</td>
+        <td><div class="exp-tile">${signalTag(c.signal)}${explorerBridgeSignal(c.signal) ? `<button type="button" class="exp-cta" onclick="employerReviewCta(event, ${c.id})">Review rationale →</button>` : ''}</div></td>
         <td><span class="tag tag-avail">${c.avail}</span></td>
         <td><span class="tag tag-hours">${c.hours} hrs</span></td>
         <td><span class="tag tag-location">${c.loc}</span></td>
@@ -1631,8 +1644,8 @@ function renderStudentTable(body, primary, secondary) {
             </div>
             <div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;margin-bottom:0.35rem">Why This Match</div>
-              <div style="margin-bottom:0.5rem">${signalTag(r.signal)}</div>
-              <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem">${r.note}</div>
+              <div class="exp-tile">${signalTag(r.signal)}${explorerBridgeSignal(r.signal) ? `<button type="button" class="exp-cta" onclick="studentRoleReviewCta(event, ${r.id})">Review fit story →</button>` : ''}</div>
+              <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem;margin-top:0.35rem">${r.note}</div>
               <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;margin-bottom:0.35rem">Role Details</div>
               <div style="font-size:0.8rem;color:#6b7280;line-height:1.8">
                 <div><strong style="color:#0f1117">${r.role}</strong></div>
@@ -1661,7 +1674,7 @@ function renderStudentTable(body, primary, secondary) {
         <td><div class="tag-row">${compTag}</div></td>
         <td><span class="tag tag-location">${r.loc}</span></td>
         <td><span class="tag tag-avail">${r.avail}</span></td>
-        <td>${signalTag(r.signal)}</td>
+        <td><div class="exp-tile">${signalTag(r.signal)}${explorerBridgeSignal(r.signal) ? `<button type="button" class="exp-cta" onclick="studentRoleReviewCta(event, ${r.id})">Review fit story →</button>` : ''}</div></td>
       </tr>
       ${detailRow}
     `;
@@ -1683,6 +1696,30 @@ function selectCandidate(id, role) {
   document.querySelectorAll('.component-item').forEach(el => el.classList.remove('active'));
   filterResults();
   if (selectedCandidate) updateInspector(selectedCandidate, role);
+}
+
+function collegeReviewCta(e, id) {
+  explorerCtaRun(e, function () {
+    expandedRows.add(id);
+    const item = COLLEGE_STUDENTS.find(function (s) { return s.id === id; });
+    if (item) {
+      selectedCandidate = item;
+      updateInspector(item, 'college');
+    }
+    filterResults();
+  });
+}
+
+function employerReviewCta(e, id) {
+  explorerCtaRun(e, function () {
+    selectCandidate(id, 'employer');
+  });
+}
+
+function studentRoleReviewCta(e, id) {
+  explorerCtaRun(e, function () {
+    selectCandidate(id, 'student');
+  });
 }
 
 function toggleExpand(id) {
@@ -1737,8 +1774,8 @@ function updateInspector(item, role) {
     </div>` :
   isRole ? `
     <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#4b5563;margin-bottom:0.35rem">Why This Match</div>
-    <div style="margin-bottom:0.5rem">${signalTag(item.signal)}</div>
-    <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem">${item.note || ''}</div>
+    <div class="exp-tile">${signalTag(item.signal)}${explorerBridgeSignal(item.signal) ? `<button type="button" class="exp-cta" onclick="studentRoleReviewCta(event, ${item.id})">Review fit story →</button>` : ''}</div>
+    <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem;margin-top:0.35rem">${item.note || ''}</div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#4b5563;margin-bottom:0.35rem">Role Details</div>
     <div style="font-size:0.8rem;color:#6b7280;line-height:1.8">
       <div><strong style="color:#0f1117">${item.role}</strong></div>
@@ -1747,8 +1784,8 @@ function updateInspector(item, role) {
       <div>${item.loc}</div>
     </div>` :
   `<div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#4b5563;margin-bottom:0.35rem">Why This Match</div>
-    <div style="margin-bottom:0.5rem">${signalTag(item.signal)}</div>
-    <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem">${item.note || ''}</div>
+    <div class="exp-tile">${signalTag(item.signal)}${explorerBridgeSignal(item.signal) ? `<button type="button" class="exp-cta" onclick="employerReviewCta(event, ${item.id})">Review rationale →</button>` : ''}</div>
+    <div style="font-size:0.8rem;color:#6b7280;line-height:1.6;margin-bottom:0.75rem;margin-top:0.35rem">${item.note || ''}</div>
     <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#4b5563;margin-bottom:0.35rem">Candidate</div>
     <div style="font-size:0.8rem;color:#6b7280;line-height:1.8">
       <div><strong style="color:#0f1117">${item.name}</strong></div>
@@ -1806,9 +1843,7 @@ function switchRole(role) {
   btnM.style.background = 'transparent'; btnM.style.color = '#9ca3af';
   document.body.className = 'role-' + role;
 
-  document.querySelectorAll('.role-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.role === role)
-  );
+  setExplorerSegment('roleSlider', { college: 0, employer: 1, student: 2 }[role]);
 
   const badge = document.getElementById('viewBadge');
   const labels = { college:'UW Career Center View', employer:'Hiring Org View', student:'Student / Candidate View' };

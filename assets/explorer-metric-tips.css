@@ -1,0 +1,161 @@
+/* Metric tooltips — hover, focus, and fixed popover (embed-safe) */
+.metric-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.metric-tip-label {
+  border-bottom: 1px dotted #9ca3af;
+}
+
+.summary-label .metric-tip-label,
+.summary-stat .metric-tip .metric-tip-label {
+  border-bottom-color: rgba(110, 231, 199, 0.55);
+}
+
+.metric-tip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #9ca3af;
+  background: #fff;
+  color: #6b7280;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.summary-stat .metric-tip-trigger {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(110, 231, 199, 0.65);
+  color: #a7f3d0;
+}
+
+.metric-tip-trigger:hover,
+.metric-tip-trigger:focus-visible {
+  border-color: var(--accent-text, #065f46);
+  color: var(--accent-text, #065f46);
+  outline: none;
+}
+
+.metric-tip-body {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  max-width: min(11rem, 70vw);
+  padding: 0.4rem 0.5rem;
+  background: #111420;
+  border: 1px solid #2e3450;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: #e8eaf2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s, transform 0.12s;
+  transform: translateY(-2px);
+}
+
+.metric-tip:hover .metric-tip-body,
+.metric-tip:focus-within .metric-tip-body {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.summary-stat .metric-tip-body {
+  left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.summary-stat .metric-tip:hover .metric-tip-body,
+.summary-stat .metric-tip:focus-within .metric-tip-body {
+  transform: translateX(-50%) translateY(0);
+}
+
+.campus-card,
+.campus-body,
+.summary-bar {
+  overflow: visible;
+}
+
+.metric-tip-popover {
+  position: fixed;
+  z-index: 100000;
+  max-width: min(14rem, calc(100vw - 16px));
+  padding: 0.4rem 0.5rem;
+  background: #111420;
+  border: 1px solid #2e3450;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: #e8eaf2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+html.metric-tip-js .metric-tip-body {
+  display: none;
+}
+
+.metric-tip--pill {
+  margin-top: 0.15rem;
+}
+
+/* Dark sidebar / signal lists */
+.sidebar .metric-tip-label,
+.signal-text .metric-tip-label {
+  border-bottom-color: rgba(155, 163, 190, 0.65);
+  color: inherit;
+}
+
+.sidebar .metric-tip-trigger,
+.signal-item .metric-tip-trigger,
+.dark-surface .metric-tip-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(155, 163, 190, 0.75);
+  color: #cbd5e1;
+}
+
+.sidebar .metric-tip-trigger:hover,
+.sidebar .metric-tip-trigger:focus-visible,
+.signal-item .metric-tip-trigger:hover,
+.signal-item .metric-tip-trigger:focus-visible {
+  border-color: var(--accent, #34d399);
+  color: var(--accent, #34d399);
+}
+
+.results-table th .metric-tip-label {
+  border-bottom-color: rgba(107, 114, 128, 0.75);
+  font-weight: inherit;
+}
+
+.role-banner-stat .metric-tip-label {
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+  color: inherit;
+}
+
+.role-banner-stat .metric-tip-trigger {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}

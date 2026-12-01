@@ -28,7 +28,7 @@ I build governance into the system itself — so the right choice is the easy ch
 
 | Skill | Evidence |
 | --- | --- |
-| React + TypeScript | [Checkpoint plugin](https://github.com/kkd909/checkpoint) — 13 audit rules, variable binding, scaffold export |
+| React + TypeScript | Checkpoint Figma plugin (case study + explorer) — detect, confirm-fix, token export |
 | Figma Plugin API | Checkpoint — spacing auto-fix, annotation layer generation, TypeScript scaffold export |
 | Design Systems | [Meridian Advisory](https://github.com/kkd909/meridian-design-system) — Storybook with fidelity toggle architecture (lo/mid/hi) |
 | Token Architecture | [Token Governator](https://github.com/kkd909/token-governator) — 3-tier schema, JSON import/export, governance rules |
@@ -37,7 +37,7 @@ I build governance into the system itself — so the right choice is the easy ch
 | AI Integration | Anthropic API in production artifacts, OpenAI API, Claude Code daily workflow |
 | Storybook | 6 stories with governance documentation in docs tab |
 | Agentic Interface Design | Billing Intelligence — threshold-based AI intervention, attorney retains full authority |
-| Clinical Architecture | ThyroTracker — HIPAA-compliant, FHIR-ready, Supabase + OpenAI, longitudinal health data model |
+| Clinical Architecture | ThyroidTracker — pre-beta on Vercel (seeded demo, ephemeral sessions); HIPAA/FHIR infrastructure planned before App Store release; longitudinal health data model |
 
 ---
 
@@ -45,36 +45,40 @@ I build governance into the system itself — so the right choice is the easy ch
 
 Portfolio home: [kkd909.github.io/portfolio](https://kkd909.github.io/portfolio/) · [all case studies](https://kkd909.github.io/portfolio/case-studies.html)
 
-[**01 — AI Career Matching**](https://kkd909.github.io/portfolio/case-study-internmatch.html)
-Seed-stage EdTech (Confidential). Translated a probabilistic AI scoring model into an interface legible to three user groups simultaneously. Research revealed the real problem wasn't visualization — it was surfacing non-obvious adjacent matches that a human recruiter would miss. Live data from day one — investor demos used real pilot data, not placeholders. Seed funding secured. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html) · [Token explorer](https://kkd909.github.io/portfolio/internmatch_token_explorer_sigform.html)
+[**01 — Billing Intelligence**](https://kkd909.github.io/portfolio/case-study-billing-refresh.html)
+**Flagship — Billing intelligence** for global Am Law 100 firms. Calm portfolio IA; AI surfaces compressed context at intervention thresholds; attorneys control client-facing action. Design system built from scratch on this program; related patterns across 20+ shipped legal platforms. · [Explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) · BillingSignalState on case study · [Meridian Storybook / MatterTable](https://github.com/kkd909/meridian-design-system)
 
-[**02 — Billing Intelligence**](https://kkd909.github.io/portfolio/case-study-billing.html)
-Epiq Advisory. Attorney billing workflows across global law firms generate signal that gets buried in reporting dashboards. Research revealed the problem wasn't data — it was that nothing surfaced the right signal at the moment of decision. AI surfaces billing signals when they converge above threshold — never acts on them. Attorneys retain full authority. Token-driven motion system documents urgency through timing, not just color. · [Explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html)
+[**02 — Meridian Design System**](https://kkd909.github.io/portfolio/case-study-meridian.html)
+Multi-fidelity Figma architecture for legal discovery (consultancy anonymized). Eight atomic components, three fidelity levels in one instance, toggled live in the room. Consultants run it; I consume the same patterns on 20+ legal platforms. · [Explorer](https://kkd909.github.io/portfolio/meridian_explorer_sigform.html)
 
 [**03 — Checkpoint**](https://kkd909.github.io/portfolio/case-study-plugin.html)
-Figma plugin for pre-handoff readiness auditing. 13 rules, weighted scoring, spacing auto-fix, variable binding, spec annotation, TypeScript scaffold export. Built because the alternatives didn't do what I needed — and because design system integrity breaks at the handoff moment more than anywhere else. · [Explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html)
+React/TypeScript Figma plugin: detect a contrast failure, accept an in-system fix, export JSON tokens in one pass. Linters flag and stop; nested frames get missed; tokens never update. Confirm on every write. Contrast first. Beta 1.0 on Marketplace. · [Explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html)
 
-[**04 — GreenCampus**](https://kkd909.github.io/portfolio/case-study-greencampus.html)
-Compliance SaaS. Multi-role dashboard for environmental compliance tracking across enterprise facilities. Contextual inquiry research drove a redesign from a reporting tool to a decision-support system — task completion improved from 30% to 85%. · [Explorer](https://kkd909.github.io/portfolio/greencampus_explorer_sigform.html)
+[**04 — InternMatch**](https://kkd909.github.io/portfolio/case-study-internmatch.html)
+Seed-stage EdTech (Confidential). Translated a probabilistic AI scoring model into an interface legible to three user groups. Live data from day one for investor demos. Seed funding secured. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html)
 
-[**05 — ThyroTracker**](https://kkd909.github.io/portfolio/case-study-thyroidtracker.html)
-AI chronic care platform for patients managing hypothyroid conditions alongside hormonal and autoimmune comorbidities. Two weeks of social listening across patient communities plus six structured live interviews revealed the core problem: patients weren't missing a tracker — they were missing a translation layer that made their continuous experience legible to a clinician in 15 minutes. HIPAA-compliant architecture, FHIR-ready data model, Supabase + OpenAI, longitudinal symptom timeline, pre-visit summary engine. Six active pre-beta testers. Symptom model under clinical advisor review. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)
+[**05 — GreenCampus**](https://kkd909.github.io/portfolio/case-study-greencampus.html)
+K-12 compliance SaaS under the Healthy Schools Act. Product already live. After launch both roles struggled in the Jobs tab. Virtual inquiry, post-launch redesign in HTML/CSS/jQuery. About 70% less time to read status and why. Separately, Jobs completion rose from 30% to 85% on a two-week observed window. · [Explorer](https://kkd909.github.io/portfolio/greencampus_explorer_sigform.html)
 
-[**06 — Meridian Advisory**](https://kkd909.github.io/portfolio/case-study-meridian.html)
-Internal design system for a global law firm intranet. Fidelity toggle architecture: one component, three states (lo/mid/hi), zero drift. Storybook with governance documentation. Iteration time reduction measured across the design team. · [Explorer](https://kkd909.github.io/portfolio/meridian_explorer_sigform.html)
+[**06 — ThyroidTracker**](https://kkd909.github.io/portfolio/case-study-thyroidtracker.html)
+Thyroid patients I met see their doctor about every six months and struggle to tell a clear story at the visit. Sole designer and developer. Timeline is home. Six pre-beta testers. Demo data clears in the browser. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)
 
 ---
 
 ## Repositories
 
-[**checkpoint**](https://github.com/kkd909/checkpoint)
-Figma plugin — pre-handoff readiness audit. React + TypeScript + Figma Plugin API. Auto-fix, variable binding, spec annotation, TypeScript scaffold export.
+Public on GitHub (`kkd909`):
 
 [**meridian-design-system**](https://github.com/kkd909/meridian-design-system)
 Storybook component library. MatterTable with fidelity toggle. Six stories with governance rationale in the docs tab. WCAG AA verified tokens throughout.
 
 [**token-governator**](https://github.com/kkd909/token-governator)
 Token governance dashboard. 3-tier token architecture (primitive → semantic → component). JSON import/export for Figma ↔ code pipeline. Five enforcement rules with severity levels.
+
+[**portfolio**](https://github.com/kkd909/portfolio)
+This site — GitHub Pages at [kkd909.github.io/portfolio](https://kkd909.github.io/portfolio/).
+
+**Checkpoint** (Figma plugin) is documented in the [case study](https://kkd909.github.io/portfolio/case-study-plugin.html) and [explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html); the plugin source is not a public repo yet.
 
 ---
 

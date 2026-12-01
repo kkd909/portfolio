@@ -178,10 +178,58 @@
     font-size: 1.05rem;
     line-height: 1.75;
     color: var(--dark-mist);
-    max-width: 46ch;
-    margin-bottom: 3rem;
+    max-width: 52ch;
+    margin-bottom: 1.25rem;
     opacity: 0;
     animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .hero-body[hidden] {
+    display: none;
+  }
+
+  .hero-audience {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.15s;
+  }
+
+  .hero-audience-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid var(--dark-border, #2a3144);
+    background: transparent;
+    color: var(--dark-mist);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .hero-audience-btn:hover {
+    color: var(--dark-cloud);
+    border-color: var(--cobalt-light);
+  }
+
+  .hero-audience-btn.active {
+    background: #1A2440;
+    border-color: var(--cobalt-light);
+    color: var(--cobalt-light);
+  }
+
+  .hero-audience-hint {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--dark-muted, #6b7280);
+    letter-spacing: 0.04em;
+    margin: 0 0 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.25s;
   }
 
   .services-row {
@@ -561,10 +609,28 @@
   /* Individual project previews stay dark by design - they read as
      device screenshots and give the white section some contrast. */
   .work-card-preview {
-    height: 220px;
     position: relative;
     overflow: hidden;
     background: var(--dark-void);
+    line-height: 0;
+  }
+
+  .work-card-shot-wrap {
+    overflow: hidden;
+    padding: 32px;
+    box-sizing: border-box;
+  }
+
+  .work-card-shot {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scaleX(1.025);
+    transform-origin: center center;
+  }
+
+  .work-card-preview--placeholder .work-card-shot {
+    opacity: 0.35;
   }
 
   /* Billing preview */
@@ -1239,6 +1305,78 @@
     line-height: 1.5;
   }
 
+  /* Anchor targets clear any sticky chrome and remain reachable at page end */
+  #work, #services, #about, #contact {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .section--contact {
+    background: var(--dark-void);
+    color: var(--dark-mist);
+    padding: 3.5rem var(--page-gutter-x) 2rem;
+    position: relative;
+    z-index: 1;
+    min-height: min(70vh, 28rem);
+  }
+
+  .section--contact .section-eyebrow {
+    color: var(--cobalt-light);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 1.25rem;
+  }
+
+  .contact-headline {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+  }
+
+  .contact-body {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 32rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .contact-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .contact-links a {
+    color: var(--cobalt-light);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  .contact-links a:hover { text-decoration: underline; }
+
+  .contact-links .contact-label {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.15rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+
   /* ── FOOTER (kept dark - bookends the title screen) ── */
   .site-footer {
     background: var(--dark-void);
@@ -1334,7 +1472,7 @@
   </nav>
 
   <main class="hero">
-    <p class="hero-eyebrow">product design portfolio</p>
+    <p class="hero-eyebrow">Lead Visual Designer · billing intelligence · Am Law 100</p>
 
     <h1 class="hero-headline">
       <span class="line"><span>Complexity</span></span>
@@ -1342,9 +1480,18 @@
       <span class="line"><span>built to last.</span></span>
     </h1>
 
-    <p class="hero-body">
-     I design and engineer product interfaces for high-stakes environments - legal, healthcare, and enterprise SaaS - where the data is complex and getting it wrong is expensive.
+    <div class="hero-audience" role="tablist" aria-label="Portfolio audience">
+      <button type="button" class="hero-audience-btn active" data-audience="product" role="tab" aria-selected="true">Product &amp; in-house</button>
+      <button type="button" class="hero-audience-btn" data-audience="studio" role="tab" aria-selected="false">Studio &amp; agency</button>
+    </div>
+
+    <p class="hero-body" data-audience-body="product">
+     I design billing intelligence and AI-assisted workflows for global Am Law 100 firms — dense legal and financial data made clear through calm-by-default IA, with AI surfacing compressed context only at defined intervention thresholds. Attorneys keep control of client-facing action. Flagship case study: <strong>Billing Intelligence</strong>. Design and production code in the same hands: React, TypeScript, HTML/CSS, and the Figma API.
     </p>
+    <p class="hero-body" data-audience-body="studio" hidden>
+     Custom enterprise UI for legal and AI product teams: design systems built from scratch per engagement, partner-facing dashboards, and agent-ready interfaces from Figma through production code and portfolio explorers. I design for AI (evidence, grounding, human approval) and design with Cursor and Claude to ship firm-branded UI without rewriting the core interaction patterns.
+    </p>
+    <p class="hero-audience-hint">Share studio view: <code style="font-size:0.95em;color:var(--cobalt-light)">?audience=studio</code></p>
 
     <div class="services-row">
       <span class="service-tag cobalt">interface.build</span>
@@ -1353,7 +1500,7 @@
     </div>
 
     <div class="cta-row">
-      <a href="#work" class="cta-primary">see the work →</a>
+      <a href="#work" class="cta-primary">see my work →</a>
       <a href="mailto:duellkirsten@gmail.com" class="cta-secondary">contact me</a>
     </div>
   </main>
@@ -1366,6 +1513,48 @@
 
 </div>
 
+<section class="section section--about" id="focus" style="padding-top:2rem;padding-bottom:0;">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">core experience</p>
+    <div class="about-grid reveal">
+      <div>
+        <h2 class="about-headline" style="font-size:1.35rem;margin-bottom:1rem;"><em>Billing Intelligence</em> leads — everything else supports it.</h2>
+        <p class="about-body" style="margin:0;color:var(--muted,#64748b);font-size:0.9rem;line-height:1.65;max-width:36rem;">Flagship: billing intelligence for Am Law 100 — intervention thresholds, human control of client action, design systems built from scratch per platform. Supporting artifacts include the billing explorer, BillingSignalState motion, and Meridian Advisory Storybook (MatterTable). Other case studies show governed systems, plugins, and regulated SaaS depth.</p>
+      </div>
+      <div class="about-credentials">
+        <div class="credential-row">
+          <span class="credential-key">Scale</span>
+          <span class="credential-val">20+ custom intranet ecosystems · 4,000+ attorneys per global firm deployment</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Architecture</span>
+          <span class="credential-val">Design systems built from scratch per platform · slot-based components · token pipelines</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Governance</span>
+          <span class="credential-val">Firm leadership &amp; IT · ethical walls · permissions · legacy UI into unified apps</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Design with AI</span>
+          <span class="credential-val">Cursor · Claude · rapid variants · explorers and plugins in the design workflow</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Design for AI</span>
+          <span class="credential-val">Human-in-the-loop · evidence and source trace · grounded drafts, never auto-send</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Flagship artifacts</span>
+          <span class="credential-val">Billing explorer · BillingSignalState · Meridian Storybook &amp; MatterTable</span>
+        </div>
+        <div class="credential-row">
+          <span class="credential-key">Data density</span>
+          <span class="credential-val">AR · WIP · portfolio telemetry · partner workspaces that replace spreadsheet drift</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ WORK / CASE STUDIES ═══════════════════════════════════
      Each card below is a condensed version of the full case-study
      framework (context → role → direction → impact) used in the
@@ -1375,36 +1564,15 @@
 <section class="section section--work" id="work">
   <div class="section-inner">
     <div class="work-header reveal">
-      <p class="section-eyebrow" style="margin-bottom:0;">selected work - case studies</p>
+      <p class="section-eyebrow" style="margin-bottom:0;">selected work · billing intelligence first</p>
     </div>
     <div class="work-grid">
 
       <!-- Billing Intelligence -->
-      <a class="work-card reveal" id="work-billing" href="case-study-billing.html">
+      <a class="work-card reveal" id="work-billing" href="case-study-billing-refresh.html">
         <div class="work-card-preview">
-          <div class="preview--billing">
-            <div class="preview-bar">
-              <span class="preview-bar-label">CLIENT HEALTH</span>
-              <span class="preview-bar-count">3 at risk</span>
-            </div>
-            <div class="preview-rows">
-              <div class="preview-row high">
-                <span class="preview-row-name">Client A - Matter 2241</span>
-                <span class="preview-row-pill high">HIGH</span>
-              </div>
-              <div class="preview-row med">
-                <span class="preview-row-name">Client B - Matter 1887</span>
-                <span class="preview-row-pill med">MED</span>
-              </div>
-              <div class="preview-row low">
-                <span class="preview-row-name">Client C - Matter 3102</span>
-                <span class="preview-row-pill low">LOW</span>
-              </div>
-            </div>
-            <div class="preview-draft">
-              <div class="preview-draft-label">AI DRAFT SURFACED</div>
-              <div class="preview-draft-text">"Dear [Client], regarding matter 2241, I wanted to follow up on the outstanding balance..."</div>
-            </div>
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/billing.png" alt="Billing Intelligence — portfolio and billing dashboard" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
           </div>
           <div class="work-card-overlay">
             <span class="work-card-overlay-text">read the case study</span>
@@ -1413,20 +1581,20 @@
         <div class="work-card-body">
           <div class="work-card-name">Billing Intelligence</div>
           <span class="work-card-service cobalt">interface.build</span>
-          <h3 class="work-card-title">AI that surfaces what attorneys <em>can't see.</em></h3>
-          <p class="work-card-desc">Decision-support system for billing attorneys at global law firms - 5,000+ attorneys, four data sources, one surface.</p>
+          <h3 class="work-card-title">When signals converge, <em>AI prepares</em> the next step.</h3>
+          <p class="work-card-desc">20+ Am Law 100 billing and intranet surfaces shipped. Convergence when signals align; AI drafts; attorneys control send.</p>
           <div class="case-meta">
             <div class="case-meta-row">
               <span class="case-meta-key">Context</span>
-              <span class="case-meta-val">Billing teams were losing revenue to write-offs they couldn't see coming until it was too late - four disconnected data sources, no single view.</span>
+              <span class="case-meta-val">Billing attorneys stitched client health together from invoices, email, and matter tools. Risk surfaced too late.</span>
             </div>
             <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
-              <span class="case-meta-val"><strong>Sole product designer</strong> - discovery through shipped UI, dev-alongside.</span>
+              <span class="case-meta-key">My Role</span>
+              <span class="case-meta-val"><strong>Lead Visual Designer</strong> through production code: task models and IA with BAs; design system built from scratch on the billing attorney view.</span>
             </div>
             <div class="case-meta-row">
               <span class="case-meta-key">Impact</span>
-              <span class="case-meta-val"><strong>5,000+ attorneys</strong> across global firms; four data sources unified into one AI-surfaced view.</span>
+              <span class="case-meta-val"><strong>Live patterns</strong> across 20+ platforms; convergence approved, one firm implementing now.</span>
             </div>
           </div>
         </div>
@@ -1435,51 +1603,62 @@
       <!-- Meridian -->
       <a class="work-card reveal" id="work-meridian" href="case-study-meridian.html">
         <div class="work-card-preview">
-          <div class="preview--meridian">
-            <div class="preview-fid-col">
-              <div class="preview-fid-label">Low</div>
-              <div class="preview-lo-block"></div>
-              <div class="preview-lo-block short"></div>
-              <div class="preview-lo-block medium"></div>
-              <div class="preview-lo-block short"></div>
-              <div class="preview-lo-block"></div>
-            </div>
-            <div class="preview-fid-col">
-              <div class="preview-fid-label">Mid</div>
-              <div class="preview-mid-row">Richardson v. Apex <span class="preview-mid-pill blue">IN PROGRESS</span></div>
-              <div class="preview-mid-row">Westbrook Acq. <span class="preview-mid-pill amber">PENDING</span></div>
-              <div class="preview-mid-row">Employment Dispute <span class="preview-mid-pill red">ACTION</span></div>
-              <div class="preview-mid-row">IP License - TechCorp <span class="preview-mid-pill blue">IN PROGRESS</span></div>
-            </div>
-            <div class="preview-fid-col">
-              <div class="preview-fid-label">High</div>
-              <div class="preview-hi-row red">Employment Dispute <span class="preview-mid-pill red">90+ days</span></div>
-              <div class="preview-hi-row amber">IP License <span class="preview-mid-pill amber">DUE SOON</span></div>
-              <div class="preview-mid-row">Richardson v. Apex <span class="preview-mid-pill blue">12 days</span></div>
-              <div class="preview-mid-row" style="opacity:0.4">Westbrook Acq. <span class="preview-mid-pill" style="background:rgba(155,163,190,0.1);color:#9BA3BE">43 days</span></div>
-            </div>
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/meridian.png" alt="Meridian Design System — multi-fidelity Figma components" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
           </div>
           <div class="work-card-overlay">
             <span class="work-card-overlay-text">read the case study</span>
           </div>
         </div>
         <div class="work-card-body">
-          <div class="work-card-name">Meridian Advisory</div>
+          <div class="work-card-name">Meridian Design System</div>
           <span class="work-card-service violet">system.build</span>
-          <h3 class="work-card-title">A system that <em>evolves</em> in the room.</h3>
-          <p class="work-card-desc">Internal wireframe design system for a legaltech consultancy - eight components, three fidelity levels, zero support requests in six months.</p>
+          <h3 class="work-card-title">Multi-fidelity architecture that <em>evolves</em> in the room.</h3>
+          <p class="work-card-desc">Eight atomic Figma components, three fidelity levels in one instance, toggled live in client discovery. Slot-style variants inject firm-specific patterns without rewriting baseline logic.</p>
           <div class="case-meta">
             <div class="case-meta-row">
               <span class="case-meta-key">Context</span>
-              <span class="case-meta-val">Consultants were re-explaining the same UI patterns in every client pitch - no shared system, no way to move fast or present at the right fidelity for the room.</span>
+              <span class="case-meta-val">Balsamiq could not shift fidelity when reviews compressed. Wrong polish closed functional talk.</span>
             </div>
             <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
-              <span class="case-meta-val"><strong>Sole systems designer</strong> - built the library, trained the team to run it.</span>
+              <span class="case-meta-key">My Role</span>
+              <span class="case-meta-val"><strong>Sole design systems engineer</strong> Built the library. Trained the agency. Downstream consumer.</span>
             </div>
             <div class="case-meta-row">
               <span class="case-meta-key">Impact</span>
-              <span class="case-meta-val"><strong>8 components, 3 fidelity levels</strong>; zero support requests in six months of team use.</span>
+              <span class="case-meta-val"><strong>~97% less branding time</strong> on the eight vs one-offs. No upgrade asks in first three months.</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Checkpoint (Figma accessibility plugin) -->
+      <a class="work-card reveal" id="work-plugin" href="case-study-plugin.html">
+        <div class="work-card-preview">
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/checkpoint.png" alt="Checkpoint Figma plugin — audit results and fixes" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
+          </div>
+          <div class="work-card-overlay">
+            <span class="work-card-overlay-text">read the case study</span>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-card-name">Checkpoint</div>
+          <span class="work-card-service neutral">code.build</span>
+          <h3 class="work-card-title">Closing the <em>accessibility gap</em> no plugin had.</h3>
+          <p class="work-card-desc">React/TypeScript Figma plugin: detect a contrast failure, accept an in-system fix, export tokens in one pass.</p>
+          <div class="case-meta">
+            <div class="case-meta-row">
+              <span class="case-meta-key">Context</span>
+              <span class="case-meta-val">Linters flag and stop. Nested frames get missed. Tokens never update.</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">My Role</span>
+              <span class="case-meta-val"><strong>Sole designer &amp; developer</strong> Figma API in, structured JSON out, confirm on every write.</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">Impact</span>
+              <span class="case-meta-val"><strong>Beta 1.0 on Marketplace.</strong> Contrast first. Confirm, do not auto-apply.</span>
             </div>
           </div>
         </div>
@@ -1488,50 +1667,8 @@
       <!-- InternMatch - seed EdTech MVP -->
       <a class="work-card reveal" id="work-internmatch" href="case-study-internmatch.html">
         <div class="work-card-preview">
-          <div class="preview--internmatch">
-            <div>
-              <div class="preview-match-header">
-                <span class="preview-match-label">PLACEABILITY SCORE</span>
-                <span class="preview-match-score">LIVE DATA</span>
-              </div>
-              <div class="preview-match-row">
-                <svg class="preview-match-ring" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="rgba(123,154,232,0.2)" stroke-width="2.5"/>
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="#7B9AE8" stroke-width="2.5" stroke-dasharray="62 69" stroke-linecap="round" transform="rotate(-90 14 14)"/>
-                  <text x="14" y="18" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#E8EAF2">94</text>
-                </svg>
-                <div class="preview-match-info">
-                  <div class="preview-match-role">Data Analyst Intern</div>
-                  <span class="preview-match-type">MAJOR MATCH</span>
-                </div>
-              </div>
-              <div class="preview-match-row">
-                <svg class="preview-match-ring" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="rgba(123,154,232,0.2)" stroke-width="2.5"/>
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="#7B9AE8" stroke-width="2.5" stroke-dasharray="57 69" stroke-linecap="round" transform="rotate(-90 14 14)"/>
-                  <text x="14" y="18" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#E8EAF2">88</text>
-                </svg>
-                <div class="preview-match-info">
-                  <div class="preview-match-role">Quant Research Intern</div>
-                  <span class="preview-match-type">MAJOR MATCH</span>
-                </div>
-              </div>
-              <div class="preview-match-row">
-                <svg class="preview-match-ring" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="rgba(123,154,232,0.2)" stroke-width="2.5"/>
-                  <circle cx="14" cy="14" r="11" fill="none" stroke="#9880E0" stroke-width="2.5" stroke-dasharray="48 69" stroke-linecap="round" transform="rotate(-90 14 14)"/>
-                  <text x="14" y="18" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#E8EAF2">74</text>
-                </svg>
-                <div class="preview-match-info">
-                  <div class="preview-match-role">UX Research Intern</div>
-                  <span class="preview-match-type" style="background:rgba(73,48,176,0.2);color:#9880E0">SKILL OVERLAP</span>
-                </div>
-              </div>
-            </div>
-            <div class="preview-seed-badge">
-              <span class="preview-seed-label">OUTCOME</span>
-              <span class="preview-seed-value">Seed funding secured</span>
-            </div>
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/internmatch.png" alt="InternMatch — placeability scores and intern matching" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
           </div>
           <div class="work-card-overlay">
             <span class="work-card-overlay-text">read the case study</span>
@@ -1548,7 +1685,7 @@
               <span class="case-meta-val">A founding team had a working placement algorithm and no product - investor demos were weeks away.</span>
             </div>
             <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
+              <span class="case-meta-key">My Role</span>
               <span class="case-meta-val"><strong>Sole designer</strong> - discovery, wireframes, and a live-data interface, direct with the founder.</span>
             </div>
             <div class="case-meta-row">
@@ -1558,78 +1695,11 @@
           </div>
         </div>
       </a>
-
-      <!-- Accessibility Plugin -->
-      <a class="work-card reveal" id="work-plugin" href="case-study-plugin.html">
-        <div class="work-card-preview">
-          <div class="preview--plugin">
-            <div class="preview-plugin-bar">
-              <span class="preview-plugin-label">WCAG CHECKER</span>
-              <span class="preview-plugin-label">FIGMA PLUGIN</span>
-            </div>
-            <div class="preview-plugin-step">
-              <span class="preview-plugin-num">01</span>
-              <span class="preview-plugin-text">Detect violations</span>
-            </div>
-            <div class="preview-plugin-step">
-              <span class="preview-plugin-num">02</span>
-              <span class="preview-plugin-text">Suggest compliant fixes</span>
-            </div>
-            <div class="preview-plugin-step">
-              <span class="preview-plugin-num">03</span>
-              <span class="preview-plugin-text">Export tokens + docs</span>
-            </div>
-            <div class="preview-plugin-badge">DETECT + FIX + EXPORT — UNIQUE ON MARKET</div>
-          </div>
-          <div class="work-card-overlay">
-            <span class="work-card-overlay-text">read the case study</span>
-          </div>
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-name">Accessibility Plugin</div>
-          <span class="work-card-service neutral">code.build</span>
-          <h3 class="work-card-title">Closing the <em>accessibility gap</em> no plugin had.</h3>
-          <p class="work-card-desc">Sole designer and developer — a Figma WCAG checker that detects, suggests fixes, and exports design tokens in one workflow.</p>
-          <div class="case-meta">
-            <div class="case-meta-row">
-              <span class="case-meta-key">Context</span>
-              <span class="case-meta-val">Existing plugins either detect problems or suggest fixes — never both, and never with token export in the same pass.</span>
-            </div>
-            <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
-              <span class="case-meta-val"><strong>Sole designer &amp; developer</strong> — React/TypeScript plugin, prompt architecture, Figma API.</span>
-            </div>
-            <div class="case-meta-row">
-              <span class="case-meta-key">Impact</span>
-              <span class="case-meta-val"><strong>Unique on the plugin market</strong> with detect + fix + export; hundreds of prompt iterations to production logic.</span>
-            </div>
-          </div>
-        </div>
-      </a>
-
       <!-- GreenCampus -->
       <a class="work-card reveal" id="work-greencampus" href="case-study-greencampus.html">
         <div class="work-card-preview">
-          <div class="preview--greencampus">
-            <div class="preview-gc-bar">
-              <span class="preview-gc-label">JOB LIFECYCLE</span>
-              <span class="preview-gc-metric">30% → 85%</span>
-            </div>
-            <div class="preview-gc-stage">
-              <span class="preview-gc-dot"></span>
-              <span class="preview-gc-line"></span>
-              <span class="preview-gc-dot"></span>
-              <span class="preview-gc-line"></span>
-              <span class="preview-gc-dot dim"></span>
-            </div>
-            <div class="preview-gc-card">
-              <div class="preview-gc-card-title">Scheduled → In Progress → Documented</div>
-              <div class="preview-gc-card-sub">Facilities ops · compliance dashboard</div>
-            </div>
-            <div class="preview-gc-card" style="border-left-color:#6ee7b7;opacity:0.85">
-              <div class="preview-gc-card-title">Healthy Schools Act of California</div>
-              <div class="preview-gc-card-sub">Regulated K–12 pest management workflow</div>
-            </div>
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/greencampus.png" alt="GreenCampus — Jobs tab and compliance workflow" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
           </div>
           <div class="work-card-overlay">
             <span class="work-card-overlay-text">read the case study</span>
@@ -1638,46 +1708,29 @@
         <div class="work-card-body">
           <div class="work-card-name">GreenCampus</div>
           <span class="work-card-service cobalt">interface.build</span>
-          <h3 class="work-card-title">From <em>30% to 85%</em> in a regulated workflow.</h3>
-          <p class="work-card-desc">Compliance SaaS for K–12 districts — UX redesign and frontend engineering that nearly tripled critical job task completion.</p>
+          <h3 class="work-card-title">From <em>30% to 85%</em> Jobs completion in a regulated workflow.</h3>
+          <p class="work-card-desc">GreenCampus is live in K-12 districts under HSA. After launch, both roles struggled in the Jobs tab. I redesigned it in HTML, CSS, and jQuery.</p>
           <div class="case-meta">
             <div class="case-meta-row">
               <span class="case-meta-key">Context</span>
-              <span class="case-meta-val">Facilities and school admins abandoned the Jobs tab — confusing terminology, fragmented flow, no at-a-glance compliance signal.</span>
+              <span class="case-meta-val">After launch, facility directors could not manage jobs with confidence. School admins could not see why a job was stuck or out of compliance, and documentation slipped.</span>
             </div>
             <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
-              <span class="case-meta-val"><strong>UX designer &amp; front-end developer</strong> — research, redesign, sole HTML/CSS/jQuery build.</span>
+              <span class="case-meta-key">My Role</span>
+              <span class="case-meta-val"><strong>UX designer &amp; front-end developer</strong> Virtual inquiry. Post-launch Jobs tab redesign.</span>
             </div>
             <div class="case-meta-row">
               <span class="case-meta-key">Impact</span>
-              <span class="case-meta-val"><strong>30% → 85% task completion</strong>; expanded to 3 school districts with signed contracts.</span>
+              <span class="case-meta-val"><strong>~70% less time</strong> to read status and why. Separately, Jobs completion rose from 30% to 85% on a two-week observed window.</span>
             </div>
           </div>
         </div>
       </a>
-
       <!-- ThyroidTracker -->
       <a class="work-card reveal" id="work-thyroidtracker" href="case-study-thyroidtracker.html">
         <div class="work-card-preview">
-          <div class="preview--thyroid">
-            <div class="preview-tt-bar">
-              <span class="preview-tt-label">HEALTH TIMELINE</span>
-              <span class="preview-tt-pill">LIVE PRE-BETA</span>
-            </div>
-            <div class="preview-tt-row">
-              <span class="preview-tt-symptom">Fatigue</span>
-              <div class="preview-tt-bars"><span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span><span style="height:90%"></span><span style="height:65%"></span></div>
-            </div>
-            <div class="preview-tt-row">
-              <span class="preview-tt-symptom">Brain fog</span>
-              <div class="preview-tt-bars"><span style="height:50%"></span><span style="height:45%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:75%"></span></div>
-            </div>
-            <div class="preview-tt-row">
-              <span class="preview-tt-symptom">Lab sync</span>
-              <div class="preview-tt-bars"><span style="height:30%"></span><span style="height:35%"></span><span style="height:40%"></span><span style="height:85%"></span><span style="height:70%"></span></div>
-            </div>
-            <div class="preview-tt-quote">"This is my life in one view."</div>
+          <div class="work-card-shot-wrap">
+          <img class="work-card-shot" src="assets/work/thyroidtracker.png" alt="ThyroidTracker — health timeline for thyroid care" width="1600" height="900" loading="lazy" decoding="async" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/work/placeholder.svg';this.closest('.work-card-preview').classList.add('work-card-preview--placeholder');}">
           </div>
           <div class="work-card-overlay">
             <span class="work-card-overlay-text">read the case study</span>
@@ -1687,24 +1740,23 @@
           <div class="work-card-name">ThyroidTracker</div>
           <span class="work-card-service neutral">code.build</span>
           <h3 class="work-card-title"><em>This is my life</em> in one view.</h3>
-          <p class="work-card-desc">AI-powered chronic care app for hypothyroid patients — flexible symptom logging, longitudinal timeline, and provider handoff. Live with active testers.</p>
+          <p class="work-card-desc">Thyroid patients I met see their doctor about every six months and cannot tell a clear story at the visit. I built a timeline-first app as sole designer and developer. Six pre-beta testers; demo data clears in the browser.</p>
           <div class="case-meta">
             <div class="case-meta-row">
               <span class="case-meta-key">Context</span>
-              <span class="case-meta-val">Generic trackers fail hypothyroid patients — fixed categories don't fit individual, shifting symptom profiles.</span>
+              <span class="case-meta-val">Generic symptom lists do not fit overlapping conditions. Visits are short and months apart.</span>
             </div>
             <div class="case-meta-row">
-              <span class="case-meta-key">Role</span>
-              <span class="case-meta-val"><strong>Sole designer &amp; developer</strong> — React/TypeScript, Supabase, OpenAI, AI category prompts.</span>
+              <span class="case-meta-key">My Role</span>
+              <span class="case-meta-val"><strong>Sole designer and developer.</strong> In-person research. React and TypeScript.</span>
             </div>
             <div class="case-meta-row">
               <span class="case-meta-key">Impact</span>
-              <span class="case-meta-val"><strong>Live pre-beta</strong> with active users; flexible per-patient schemas by design.</span>
+              <span class="case-meta-val"><strong>Six pre-beta testers.</strong> Demo data only. HIPAA/FHIR planned before App Store.</span>
             </div>
           </div>
         </div>
       </a>
-
     </div>
   </div>
 </section>
@@ -1717,29 +1769,29 @@
       <div class="service-card service-card--cobalt">
         <span class="service-card-tag">interface.build</span>
         <h3 class="service-card-headline">Design the wedge.</h3>
-        <p class="service-card-desc">You have something real. It needs to be tangible - to investors, in a demo, at the close. I've helped seed-stage teams make that moment land.</p>
+        <p class="service-card-desc">High-density financial and operational data has to read at a glance, then drill to action without noise. I design portfolio-scale summaries, matter-level exceptions, and expert workflows that respect governance.</p>
         <ul class="service-card-caps">
-          <li>Seed and Series A MVP design - zero to investor-ready</li>
-          <li>Wedge clarification through wireframes and shipped UI</li>
-          <li>Demo flows that close - collaborative, dev-alongside process</li>
-          <li>AI decision-support interfaces and agentic product layers</li>
-          <li>Data-dense dashboards for high-stakes environments</li>
-          <li>Role-based views across complex multi-user products</li>
+          <li>Enterprise billing and portfolio dashboards for Am Law 100 firms</li>
+          <li>Visual hierarchy: calm telemetry at scale, escalation when signals converge</li>
+          <li>Generative AI for evidence assembly and draft comms; human approval required</li>
+          <li>Role-based intranet views (billing attorney, business professional, paralegal)</li>
+          <li>Seed and Series A MVP design when the wedge is the interface</li>
+          <li>Production HTML/CSS/React shipped alongside design</li>
         </ul>
-        <a href="case-study-internmatch.html" class="service-card-link">see interface work</a>
+        <a href="case-study-billing-refresh.html" class="service-card-link">see interface work</a>
       </div>
 
       <div class="service-card service-card--violet">
         <span class="service-card-tag">system.build</span>
         <h3 class="service-card-headline">Architect the foundation.</h3>
-        <p class="service-card-desc">Your team is shipping fast and rebuilding from scratch every time. I put the system underneath the product so the next feature takes hours, not weeks.</p>
+        <p class="service-card-desc">Design systems built from scratch and governed: atomic components, Storybook, typed MatterTable patterns, and token pipelines with WCAG AA as a build gate.</p>
         <ul class="service-card-caps">
-          <li>Design system architecture from first principles</li>
-          <li>Token structure and component libraries for dev handoff</li>
-          <li>Multi-surface and multi-client component reuse</li>
-          <li>Fidelity-range wireframe systems for discovery and sales</li>
-          <li>Internal tooling that replaces expensive third-party subscriptions</li>
-          <li>Figma systems non-designers can actually operate</li>
+          <li>Meridian Advisory Storybook · MatterTable fidelity toggle</li>
+          <li>Slot-based component architectures where legal IA requires it</li>
+          <li>Design token architectures for typography, color, and layout density per firm program</li>
+          <li>Hybrid framework strategy: tailor atomic design vs production overrides per firm</li>
+          <li>Component libraries consumed across 20+ legal platform deployments</li>
+          <li>Figma systems consultants and IT can operate in the room</li>
         </ul>
         <a href="case-study-meridian.html" class="service-card-link">see system work</a>
       </div>
@@ -1747,14 +1799,14 @@
       <div class="service-card service-card--neutral">
         <span class="service-card-tag">code.build</span>
         <h3 class="service-card-headline">Close the gap.</h3>
-        <p class="service-card-desc">Design and engineering in the same hands. No handoff, no translation loss - the thing I design is the thing that ships.</p>
+        <p class="service-card-desc">Design and engineering in the same hands, accelerated with generative AI tooling for prototyping, variant exploration, and production UI that survives dynamic content.</p>
         <ul class="service-card-caps">
-          <li>Production React and TypeScript frontend</li>
-          <li>Interactive artifacts and explorers for sales and demos</li>
-          <li>Figma plugins and design tooling</li>
-          <li>AI-powered interfaces using the Anthropic API</li>
-          <li>HTML/CSS production overrides for enterprise platforms</li>
-          <li>Rapid prototypes that become the real thing</li>
+          <li>Production React and TypeScript and HTML/CSS on enterprise platforms</li>
+          <li>AI-driven design workflow with Cursor, Claude, and rapid component iteration</li>
+          <li>Layouts that adapt when tables, summaries, or agent-generated copy change in real time</li>
+          <li>Human-in-the-loop patterns: reasoning paths, confidence, and source traceability</li>
+          <li>Figma plugins (Checkpoint) and interactive portfolio explorers</li>
+          <li>Rapid prototypes that become the shipped artifact</li>
         </ul>
         <a href="case-study-plugin.html" class="service-card-link">see the work</a>
       </div>
@@ -1770,8 +1822,8 @@
       <div>
         <h2 class="about-headline reveal">Built for environments where <em>getting it wrong</em> is expensive.</h2>
         <div class="about-body reveal">
-          <p>kirsten duell is a product designer specializing in high-stakes data environments - legal, healthcare, and enterprise SaaS. I design and engineer interfaces where complexity is the constraint, not the excuse.</p>
-          <p>The work spans zero-to-one products, design systems, AI decision-support interfaces, and production frontend. Every engagement starts with the same question: what does the person on the other side of this screen actually need to do?</p>
+          <p>I am a Lead Visual Designer focused on billing intelligence for global Am Law 100 firms — 20+ intranet and billing programs shipped — plus healthtech and seed-stage products where the interface is the wedge.</p>
+          <p>AI surfaces compressed context at intervention thresholds; attorneys keep client-facing control. Each platform's design system is built from scratch: token-driven UI and slot-based layouts that turn dense legal financial data into calm, actionable workspaces. Design and production code often live in the same hands.</p>
         </div>
       </div>
       <div class="about-credentials reveal">
@@ -1781,7 +1833,7 @@
         </div>
         <div class="credential-row">
           <span class="credential-key">Shipped</span>
-          <span class="credential-val">23+ platforms across legaltech, healthtech, edtech</span>
+          <span class="credential-val">20+ Am Law 100 intranet &amp; billing platforms · healthtech · edtech</span>
         </div>
         <div class="credential-row">
           <span class="credential-key">Stack</span>
@@ -1793,21 +1845,82 @@
         </div>
         <div class="credential-row">
           <span class="credential-key">Funded</span>
-          <span class="credential-val">2 seed-stage products that closed funding</span>
+          <span class="credential-val">InternMatch — seed funding secured on the demo</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ══ CONTACT ═══════════════════════════════════════════════ -->
+<section class="section section--contact" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">contact</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-headline">Let’s talk about the next hard interface.</h2>
+        <p class="contact-body">Email is best. Public code and live explorers are linked below — case studies open from the work section.</p>
+        <a href="mailto:duellkirsten@gmail.com" class="cta-primary" style="display:inline-flex;">duellkirsten@gmail.com →</a>
+      </div>
+      <ul class="contact-links">
+        <li>
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/kkd909" target="_blank" rel="noopener noreferrer">github.com/kkd909</a>
+        </li>
+        <li>
+          <span class="contact-label">Meridian Design System</span>
+          <a href="https://github.com/kkd909/meridian-design-system" target="_blank" rel="noopener noreferrer">github.com/kkd909/meridian-design-system</a>
+        </li>
+        <li>
+          <span class="contact-label">Token Governator</span>
+          <a href="https://github.com/kkd909/token-governator" target="_blank" rel="noopener noreferrer">github.com/kkd909/token-governator</a>
+        </li>
+        <li>
+          <span class="contact-label">Live explorers</span>
+          <a href="billing_explorer_sigform.html">Billing</a>
+          · <a href="meridian_explorer_sigform.html">Meridian</a>
+          · <a href="plugin_explorer_sigform.html">Checkpoint</a>
+          · <a href="thyroidtracker_explorer_sigform.html">ThyroidTracker</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FOOTER ════════════════════════════════════════════════ -->
-<footer class="site-footer" id="contact">
+<footer class="site-footer">
   <a href="index.html" class="footer-wordmark">kirsten duell</a>
   <a href="mailto:duellkirsten@gmail.com" class="footer-email">duellkirsten@gmail.com</a>
+  <a href="https://github.com/kkd909" class="footer-email" target="_blank" rel="noopener noreferrer">GitHub</a>
   <span class="footer-copy">© 2026 kirsten duell</span>
 </footer>
 
 <script>
+(function () {
+  function setHeroAudience(audience) {
+    const isStudio = audience === 'studio';
+    document.querySelectorAll('[data-audience-body]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-audience-body') !== audience;
+    });
+    document.querySelectorAll('.hero-audience-btn').forEach(function (btn) {
+      var active = btn.getAttribute('data-audience') === audience;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    var url = new URL(window.location.href);
+    if (isStudio) url.searchParams.set('audience', 'studio');
+    else url.searchParams.delete('audience');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+  var initial = new URLSearchParams(window.location.search).get('audience') === 'studio' ? 'studio' : 'product';
+  setHeroAudience(initial);
+  document.querySelectorAll('.hero-audience-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setHeroAudience(btn.getAttribute('data-audience'));
+    });
+  });
+})();
+
 // Scroll reveal
 const revealEls = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>From 30% to 85% Task Completion in a Regulated Workflow — Case Study · Kirsten Duell</title>
+<title>GreenCampus — Case Study · Kirsten Duell</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
   :root {
   --page-gutter-x: 4rem;
@@ -18,12 +18,12 @@
     --rule: #e2e8f0;
     --tag-bg: #0f172a;
     --tag-text: #f8fafc;
-    /* Default CS brand — overridden per section */
-    --cs-accent:      #2563eb;
-    --cs-accent-soft: #eff6ff;
-    --cs-accent-mid:  #bfdbfe;
-    --cs-accent-text: #1d4ed8;
-    --cs-accent-dark: #1e3a8a;
+    /* GreenCampus CS4 emerald — this page is a single case study */
+    --cs-accent:      #34d399;
+    --cs-accent-soft: #f0fdf9;
+    --cs-accent-mid:  #6ee7c7;
+    --cs-accent-text: #065f46;
+    --cs-accent-dark: #022c22;
   }
 
   /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
@@ -149,8 +149,10 @@
   /* MAIN */
   main {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 var(--page-gutter-x) 6rem;
+    overflow-x: hidden;
   }
 
   /* CASE STUDY */
@@ -203,7 +205,22 @@
   .cs-subtitle {
     color: var(--muted);
     font-size: 1rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cs-product-hero {
+    margin: 0 0 2.75rem;
+    background: #111420;
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .cs-product-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* META GRID */
@@ -270,6 +287,33 @@
     border-color: #e2e4e9;
   }
 
+  .persona-orient {
+    margin-bottom: 2.5rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--cs-accent-soft);
+    border: 1px solid var(--cs-accent-mid);
+    border-left: 3px solid var(--cs-accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .persona-orient h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-accent-text);
+    margin-bottom: 0.65rem;
+  }
+
+  .persona-orient p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-orient p:last-child { margin-bottom: 0; }
+
   /* CONTENT SECTIONS */
   .cs-section {
     margin-bottom: 2.5rem;
@@ -291,6 +335,11 @@
     font-size: 0.975rem;
     line-height: 1.8;
     margin-bottom: 0.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .two-col .cs-section {
+    min-width: 0;
   }
 
   .cs-section p:last-child { margin-bottom: 0; }
@@ -298,7 +347,7 @@
   /* TWO COLUMN */
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     margin-bottom: 2.5rem;
   }
@@ -321,6 +370,7 @@
     font-size: 1.15rem;
     line-height: 1.5;
     color: var(--ink);
+    max-width: none;
   }
 
   /* OUTCOME METRICS */
@@ -367,19 +417,22 @@
   }
 
   .decisions li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: 2.25rem;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #2a2520;
+    overflow-wrap: break-word;
   }
 
   .decisions li::before {
     content: '→';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.5rem;
     color: var(--cs-accent-text);
     font-family: 'IBM Plex Mono', monospace;
-    margin-top: 0.1rem;
   }
 
   /* ROLE LENS BREAKDOWN */
@@ -527,10 +580,13 @@
   /* INTERACTIVE ARTIFACT BLOCK */
   .cs-interactive-block {
     margin-top: 2rem;
+    margin-bottom: 3.5rem;
     padding: 1.5rem;
     background: var(--ink);
     border-radius: 4px;
     border-left: 3px solid var(--cs-accent);
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .cs-interactive-label {
@@ -543,11 +599,12 @@
   }
 
   .cs-interactive-desc {
-    font-size: 0.875rem;
+    font-size: 0.975rem;
     color: #9ca3af;
-    line-height: 1.6;
+    line-height: 1.8;
     margin-bottom: 1.25rem;
-    max-width: 640px;
+    max-width: none;
+    width: 100%;
   }
 
   .cs-interactive-buttons {
@@ -589,7 +646,254 @@
     border-color: var(--cs-accent-mid);
     color: #111827;
   }
+
+  .cs-explorer-embed {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #2e3139;
+    background: #f0f4f8;
+  }
+
+  .cs-explorer-embed iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: 0;
+  }
+
+  .cs-explorer-embed-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  .cs-explorer-embed-note a {
+    color: var(--cs-accent);
+    text-decoration: none;
+  }
+
+  .cs-explorer-embed-note a:hover {
+    text-decoration: underline;
+  }
+
+  /* Before → after (static before; after = explorer below) */
+  .cs-ba-intro {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    max-width: 42rem;
+  }
+
+  .cs-ba-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: stretch;
+    margin-bottom: 1.25rem;
+  }
+
+  .cs-ba-compare .cs-ba-frame,
+  .cs-ba-dual .cs-ba-frame {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cs-ba-compare .cs-ba-panel,
+  .cs-ba-dual .cs-ba-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cs-ba-compare .cs-ba-caption,
+  .cs-ba-dual .cs-ba-caption {
+    margin-top: auto;
+  }
+
+  .cs-ba-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: top;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .cs-ba-panel-shot {
+    padding: 0.55rem 0.65rem 0.85rem;
+  }
+
+  .cs-ba-frame {
+    border: 1px solid #2e3139;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f0f4f8;
+  }
+
+  .cs-ba-frame-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.75rem;
+    background: #111420;
+    color: #9ba3be;
+    border-bottom: 1px solid #2e3450;
+  }
+
+  .cs-ba-frame-tag.after-tag { color: #6ee7c7; }
+
+  .cs-ba-product {
+    padding: 0.5rem 0.85rem 0;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .cs-ba-product span { color: var(--cs-accent-text); }
+
+  .cs-ba-panel {
+    background: #fff;
+    border-top: 1px solid var(--rule);
+    padding: 0.65rem 0.85rem 0.85rem;
+  }
+
+  .cs-ba-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--cs-accent-text);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.15rem;
+  }
+
+  .cs-ba-title {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+
+  .cs-ba-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+  }
+
+  .cs-ba-table th {
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.35rem 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+  }
+
+  .cs-ba-table td {
+    padding: 0.4rem 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    color: #374151;
+  }
+
+  .cs-ba-pill-ok {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.48rem;
+    padding: 0.1rem 0.3rem;
+    border-radius: 2px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+
+  .cs-ba-caption {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    padding: 0.45rem 0.55rem;
+    background: #f8fafc;
+    border-left: 2px solid #cbd5e1;
+    line-height: 1.45;
+  }
+
+  .cs-ba-bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.25rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cs-ba-bridge .cs-ba-arrow {
+    font-size: 1.5rem;
+    color: var(--cs-accent-text);
+    line-height: 1;
+  }
+
+  .cs-ba-after-pointer {
+    border: 1px solid #2e3139;
+    border-radius: 4px;
+    background: #111420;
+    color: #e8eaf2;
+    padding: 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .cs-ba-after-pointer strong {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6ee7c7;
+    font-weight: 500;
+  }
+
+  .cs-ba-after-pointer a {
+    color: var(--cs-accent);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+  }
+
+  .cs-ba-after-pointer a:hover { text-decoration: underline; }
+
+  .cs-ba-dual {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    align-items: stretch;
+  }
+
   @media (max-width: 768px) {
+    .cs-ba-compare {
+      grid-template-columns: 1fr;
+    }
+    .cs-ba-bridge {
+      flex-direction: row;
+      padding: 0.5rem 0;
+    }
+    .cs-ba-bridge .cs-ba-arrow { transform: rotate(90deg); }
+    .cs-ba-dual { grid-template-columns: 1fr; }
+    .cs-explorer-embed iframe { height: 560px; }
     header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
     .meta-grid { grid-template-columns: 1fr 1fr; }
     .meta-item { border-bottom: 1px solid var(--rule); }
@@ -639,9 +943,9 @@
     transition: all 0.2s;
     white-space: nowrap;
   }
-  .dd-link:hover { color: #7B9AE8; border-color: #7B9AE8; }
-  .dd-link.primary { background: #7B9AE8; border-color: #7B9AE8; color: #111420; }
-  .dd-link.primary:hover { background: #9880E0; border-color: #9880E0; color: #111420; }
+  .dd-link:hover { color: var(--cs-accent); border-color: var(--cs-accent); }
+  .dd-link.primary { background: var(--cs-accent); border-color: var(--cs-accent); color: #111420; }
+  .dd-link.primary:hover { background: var(--cs-accent-mid); border-color: var(--cs-accent-mid); color: #111420; }
   .dd-footer {
     background: #111420;
     border-top: 1px solid #2E3450;
@@ -657,7 +961,7 @@
     color: #9BA3BE;
     text-decoration: none;
   }
-  .dd-footer a:hover { color: #7B9AE8; }
+  .dd-footer a:hover { color: var(--cs-accent); }
   body { background: #ffffff; }
   .case-study { padding-top: 3.5rem; }
   @media (max-width: 768px) {
@@ -675,7 +979,7 @@
 <header class="dd-header">
   <div>
     <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · interface.build · 04 — GreenCampus</div>
+    <div class="dd-meta">Case study deep dive · interface.build · 04 GreenCampus</div>
   </div>
   <div class="dd-nav">
     <a class="dd-link" href="index.html">← portfolio home</a>
@@ -687,134 +991,241 @@
 <section class="case-study" id="cs4">
 
     <div class="eyebrow">
-      <span class="cs-number">04 / 04</span>
-      <span class="cs-status">Public — EdTech / GovTech SaaS</span>
+      <span class="cs-number">04 / 06</span>
+      <span class="cs-status">Public. K-12 compliance SaaS</span>
     </div>
 
-    <h2>From <em>30% to 85%</em><br>Task Completion in a Regulated Workflow</h2>
-    <p class="cs-subtitle">GreenCampus — Compliance SaaS for K–12 School Districts</p>
+    <figure class="cs-product-hero">
+      <img src="assets/work/greencampus.png" alt="GreenCampus — Jobs tab and compliance workflow" width="1600" height="900" loading="lazy" decoding="async">
+    </figure>
 
     <div class="meta-grid">
       <div class="meta-item">
-        <div class="meta-label">Role</div>
-        <div class="meta-value">UX Designer & Front-End Developer</div>
+        <div class="meta-label">Product</div>
+        <div class="meta-value">GreenCampus</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Duration</div>
-        <div class="meta-value">4-month build + 2-month redesign</div>
+        <div class="meta-label">My Role</div>
+        <div class="meta-value">UX Designer &amp; Front-End Developer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Users</div>
+        <div class="meta-value">Facility directors. School admins.</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Regulatory Environment</div>
+        <div class="meta-value">Healthy Schools Act</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Frontend Development</div>
+        <div class="meta-value">Redesign in HTML, CSS, jQuery</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Phase</div>
-        <div class="meta-value">Zero-to-One + Post-Launch Redesign</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Tools</div>
-        <div class="meta-value">Figma, HTML/CSS/JS/jQuery, Contextual Inquiry</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Regulation</div>
-        <div class="meta-value">Healthy Schools Act of California</div>
+        <div class="meta-value">Post-launch. About two months.</div>
       </div>
     </div>
 
     <div class="role-lens">
       <span class="lens-tag tag-primary">Design Engineer</span>
       <span class="lens-tag tag-primary">Frontend Developer</span>
-      <span class="lens-tag tag-secondary">UX Research</span>
-      <span class="lens-tag tag-secondary">Compliance Systems</span>
-      <span class="lens-tag tag-secondary">Role-Based Architecture</span>
+      <span class="lens-tag tag-secondary">HTML/CSS/jQuery</span>
+      <span class="lens-tag tag-secondary">Contextual inquiry</span>
+      <span class="lens-tag tag-secondary">HSA in the job</span>
+    </div>
+
+    <div class="persona-orient">
+      <h3>Who this is for</h3>
+      <p><strong>Primary user:</strong> K–12 facility director scheduling and closing pest-management jobs in the field; school administrator overseeing HSA compliance across sites.</p>
+      <p><strong>Whose lens:</strong> The redesign centers the facility director in the Jobs tab — lifecycle stage and “why stuck” on the job row. School admins appear as the role that needs visibility when documentation slips; district IT and auditors set the compliance frame but are not the POV of the screens shown here.</p>
     </div>
 
     <div class="cs-section">
-      <h3>The Problem</h3>
-      <p>GreenCampus is a zero-to-one SaaS platform built to help K–12 school districts manage integrated pest management workflows in compliance with the Healthy Schools Act of California — a state regulatory framework governing pesticide application, notification, and recordkeeping in school environments. Two distinct user groups depended on the platform: facilities administrators responsible for scheduling and executing pest control treatments, and school administrators responsible for compliance oversight across multiple campuses.</p>
-      <p>Post-launch observation revealed a critical adoption failure: task completion in the Jobs tab — the platform's most operationally critical feature — sat at approximately 30%. Both user groups were struggling, but for different reasons. Facilities administrators couldn't move fluidly through the job lifecycle. School administrators couldn't assess compliance status without drilling through multiple disconnected tabs. The result was abandonment, workarounds, and compliance risk.</p>
+      <h3>Opening</h3>
+      <p>GreenCampus is an integrated pest management SaaS platform live in K-12 districts that was designed to automate compliance with the Healthy Schools Act in California. Two key user roles, facility directors and school admins, struggled to manage pest management jobs within the Jobs tab. Users reported that they were unclear on the function of the Jobs tab and task completion sat around 30%.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>The problem</h3>
+      <p>After the launch of GreenCampus, facility directors could not manage jobs with confidence. School administrators could not always see why a job was stuck in a phase or out of compliance and this extra friction delayed documentation. Under HSA that is an inspection and recordkeeping risk which can carry stiff post-audit penalties.</p>
+      <p>I also designed and shipped the original front end. This case is the redesign after launch, about two months in.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>Research</h3>
+      <ul class="decisions">
+        <li>I ran virtual shared-screen contextual inquiry and task modeling with facility directors and school admins after launch.</li>
+        <li>Facility directors could not use the tab to schedule. School admins could not see compliance after a completed job, or they saw a job stuck in a phase and red.</li>
+        <li>Users avoided the tab, used workarounds, and deferred documentation until a workflow stalled.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>The product decision</h3>
+      <p>The Jobs tab was already in use, so my goal was to make its purpose and the next action legible. More granular job states, and more visual urgency so users know where a job sits in the timeline. Same stages and labels in the facility view and the admin view. Admins sort and scan by campus, chemical, and application date instead of opening every record. I cut charts that add noise.</p>
     </div>
 
     <div class="callout">
-      <p>"By embedding real-world compliance workflows into the interface, I helped make a complex system both usable and trustworthy in a high-stakes environment."</p>
+      <p>GreenCampus. Compliance SaaS for K-12 districts under the Healthy Schools Act (HSA).</p>
     </div>
 
     <div class="cs-section">
-      <h3>Research & Discovery</h3>
-      <p>I conducted contextual inquiry and task modeling with both user groups to understand their real workflows before and after the platform entered their lives. The research revealed three compounding problems: confusing terminology that didn't match how facilities staff actually thought about their work, a fragmented task flow that required too many steps to complete a single job lifecycle, and a compliance dashboard that gave administrators no at-a-glance signal — every assessment required manual investigation.</p>
-      <p>The regulatory dimension added additional design constraints. Under the Healthy Schools Act, pesticide application records must be accurately generated, retained, and accessible for inspection. Any interface friction that caused staff to skip or defer documentation steps created real legal exposure for the districts — not just usability problems.</p>
-    </div>
-
-    <div class="two-col">
-      <div class="cs-section">
-        <h3>UX Solutions Delivered</h3>
-        <ul class="decisions">
-          <li>Redesigned the Jobs tab around a clear linear lifecycle — Scheduled → In Progress → Documented — eliminating ambiguity about where a job stood and what action was needed next</li>
-          <li>Created role-specific views: facilities administrators received a task-focused operational interface; school administrators received a compliance dashboard with at-a-glance status indicators across all campuses and zones</li>
-          <li>Introduced modular job cards with compliance status pills — allowing administrators to triage out-of-compliance situations without drilling into nested tabs</li>
-          <li>Rewrote UX copy throughout to match facilities staff mental models — replacing technical regulatory language with terminology that matched how staff actually described their work</li>
-          <li>Developed a modular component library including job cards, filtering tools, and compliance status indicators designed to scale to additional job types</li>
-        </ul>
-      </div>
-
-      <div class="cs-section">
-        <h3>Frontend Engineering</h3>
-        <ul class="decisions">
-          <li>Built and maintained the full frontend in HTML, CSS, and jQuery across both the original build and the redesign — sole front-end developer throughout</li>
-          <li>Engineered time-sensitive data display for the compliance dashboard: notification deadlines, treatment windows, and status expirations required careful prioritization logic to surface what was most urgent without overwhelming the user</li>
-          <li>Implemented CSS architecture at component level using BEM methodology — buttons, status pills, job cards all built as structured, reusable components with documented variants</li>
-          <li>Designed and developed the filtering system for the Jobs tab to support multi-dimensional filtering by campus, job type, status, and date range with live result updates</li>
-        </ul>
-      </div>
+      <h3>What I built</h3>
+      <ul class="decisions">
+        <li>Jobs tab redesign in the existing HTML, CSS, and jQuery front end</li>
+        <li>Same lifecycle stages and urgency labels in both views</li>
+        <li>Tooltips, sort by campus, chemical, application date</li>
+        <li>Danger renamed to Attention, and more granular job states in place of a static green pill</li>
+      </ul>
     </div>
 
     <div class="cs-section">
-      <h3>Areas of Ownership</h3>
-      <div class="lens-breakdown">
-        <div class="lens-item">
-          <span class="lens-label-pill pill-primary">Design Engineer</span>
-          <span>Sole front-end developer across 6 months — built the full interface in HTML/CSS/jQuery, engineered time-sensitive data prioritization logic, implemented BEM component architecture consumed across the full product.</span>
-        </div>
-        <div class="lens-item">
-          <span class="lens-label-pill pill-primary">Product Designer</span>
-          <span>Conducted original user research (contextual inquiry, task modeling), defined redesign scope, designed the role-based view architecture, and owned UX copy overhaul — replacing regulatory language with terminology matching facilities staff mental models.</span>
-        </div>
-        <div class="lens-item">
-          <span class="lens-label-pill">UX Research</span>
-          <span>Ran observed usability testing to validate the redesigned job lifecycle — directly connected research findings to the 30%→85% task completion improvement.</span>
-        </div>
-      </div>
+      <h3>Decisions that mattered</h3>
+      <ul class="decisions">
+        <li>I renamed Danger to Attention and introduced more granular job states as labels containing field language. This clarified where in the lifecycle the job sat and the user could anticipate where it was going or why it was stalled.</li>
+        <li>I showed lifecycle stage and urgency on the job card because a static green pill had let a stuck or undocumented job look compliant.</li>
+        <li>I gave facility directors and school admins the same lifecycle stages and urgency labels because two views of one job cannot tell different compliance stories.</li>
+        <li>I let admins sort and scan by campus, chemical, and application date because a path that required opening every record hid stuck and undocumented jobs.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <p>I put field-language states and urgency in the job, with the same labels in both views, so the next action was visible without opening every record.</p>
     </div>
 
     <div class="cs-section">
-      <h3>Outcome</h3>
-      <p>Job task completion rose from approximately 30% to over 85% through observed usage following the redesign — a nearly 3x improvement in the platform's most critical workflow. Users reported significantly improved clarity and control. The platform expanded from its initial deployment to 3 school districts with signed contracts, and the modular component system supported expansion to additional job types including irrigation and cleaning protocols.</p>
-      <p>The compliance-first design approach — building the regulatory framework into the interface rather than treating it as a separate documentation step — became the foundation for the platform's credibility with risk-conscious school district administrators operating under state law.</p>
+      <h3>What I kept and cut</h3>
+      <p><strong>Kept:</strong> shared stages across both views, tooltips, urgency, field language.</p>
+      <p><strong>Cut:</strong> misleading data visualizations, default Danger, a static green pill as the only signal, a path that required drilling every record.</p>
     </div>
 
-    <div class="cs-interactive-block">
-      <div class="cs-interactive-label">Interactive Artifacts</div>
-      <div class="cs-interactive-desc">Explore both user roles — switch between the Facilities Administrator's task-focused job lifecycle view and the School Administrator's at-a-glance compliance dashboard. Click each stage to see the compliance checklist and design decisions.</div>
-      <div class="cs-interactive-buttons">
-        <a class="cs-interactive-btn cs-interactive-btn-primary" href="greencampus_explorer_sigform.html" target="_blank">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Open Job Lifecycle Explorer →
-        </a>
+    <div class="cs-section cs-before-after-section">
+      <h3>Before and after</h3>
+      <p class="cs-ba-intro">Launch UI showed flat job lists: every row looked fine, with no campus rollup, no lifecycle, and no next action. The redesign adds stage language, compliance signals, and tooltips on key metrics. The after column is a capture of the school administrator compliance dashboard; the explorer below is the full interactive artifact—switch roles and click stages there.</p>
+
+      <div class="cs-ba-compare">
+        <div class="cs-ba-frame">
+          <div class="cs-ba-frame-tag">Before · launch UI</div>
+          <div class="cs-ba-product">Green<span>Campus</span></div>
+          <div class="cs-ba-panel">
+            <div class="cs-ba-eyebrow">School Administrator · All campuses</div>
+            <div class="cs-ba-title">Jobs and records</div>
+            <table class="cs-ba-table">
+              <thead>
+                <tr>
+                  <th>Campus</th>
+                  <th>Job</th>
+                  <th>Applied</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Main</td><td>Cafeteria rodent</td><td>Mar 10</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+                <tr><td>North</td><td>Classroom 12B ant</td><td>Mar 14</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+                <tr><td>East</td><td>Gym wasp</td><td>Mar 8</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+                <tr><td>West</td><td>Field perimeter</td><td>Mar 6</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+              </tbody>
+            </table>
+            <p class="cs-ba-caption">North still reads OK after treatment on Mar 14, but the HSA post-application record was missing. Admins had to open every row to find that.</p>
+          </div>
+        </div>
+
+        <div class="cs-ba-bridge" aria-hidden="true">
+          <span class="cs-ba-arrow">→</span>
+          <span>Redesign</span>
+        </div>
+
+        <div class="cs-ba-frame">
+          <div class="cs-ba-frame-tag after-tag">After · school administrator</div>
+          <div class="cs-ba-product">Green<span>Campus</span></div>
+          <div class="cs-ba-panel cs-ba-panel-shot">
+            <img
+              class="cs-ba-shot"
+              src="assets/images/greencampus-after-school-admin.png?v=2"
+              alt="Redesigned GreenCampus school administrator compliance dashboard with campus rollup, Attention status on North Campus, and role view toggle under the product name"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="cs-ba-caption">North Campus surfaces as Attention with pending HSA documentation visible from the campus rollup — no row-by-row drill-down. The interactive explorer below adds stage drill-in and the facility director view.</p>
+          </div>
+        </div>
       </div>
+
+      <div class="cs-ba-dual">
+        <div class="cs-ba-frame">
+          <div class="cs-ba-frame-tag">Before · facility director</div>
+          <div class="cs-ba-product">Green<span>Campus</span></div>
+          <div class="cs-ba-panel">
+            <div class="cs-ba-eyebrow">Facilities Director · Jobs</div>
+            <table class="cs-ba-table">
+              <thead><tr><th>Title</th><th>Campus</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Classroom 12B ant</td><td>North</td><td>Mar 14</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+                <tr><td>Building A ant</td><td>North</td><td>Mar 15</td><td><span class="cs-ba-pill-ok">Active</span></td></tr>
+                <tr><td>Cafeteria rodent</td><td>Main</td><td>Mar 17</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
+              </tbody>
+            </table>
+            <p class="cs-ba-caption">Completed work could still show a green pill. Notification and documentation gaps were not visible from the list.</p>
+          </div>
+        </div>
+
+        <div class="cs-ba-bridge" aria-hidden="true">
+          <span class="cs-ba-arrow">→</span>
+          <span>Redesign</span>
+        </div>
+
+        <div class="cs-ba-frame">
+          <div class="cs-ba-frame-tag after-tag">After · facility director</div>
+          <div class="cs-ba-product">Green<span>Campus</span></div>
+          <div class="cs-ba-panel cs-ba-panel-shot">
+            <img
+              class="cs-ba-shot"
+              src="assets/images/greencampus-after-facilities-admin.png?v=1"
+              alt="Redesigned GreenCampus facility director job lifecycle view with scheduled, in progress, and documented stages and compliance status on each job card"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="cs-ba-caption">Lifecycle stages and compliance on the job row—Classroom 12B shows docs required while the old list still read OK. Same stage language as the school admin view.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-interactive-block" id="greencampus-explorer">
+      <div class="cs-interactive-label">Job lifecycle explorer · after</div>
+      <div class="cs-interactive-desc">Interactive artifact (not a static screenshot): switch facility director and school administrator, click lifecycle stages, and read compliance in context. Hover or focus the <strong>i</strong> icons on metrics and labels for field definitions. The live district dashboard is richer than this preview.</div>
+      <div class="cs-explorer-embed">
+        <iframe
+          src="greencampus_explorer_sigform.html?embed=1&v=cta2"
+          title="GreenCampus job lifecycle explorer — facilities and school administrator views"
+          loading="lazy"
+          referrerpolicy="same-origin"
+        ></iframe>
+      </div>
+      <p class="cs-explorer-embed-note"><a href="greencampus_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer</a> in a new tab for annotations and full height.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>Proof</h3>
+      <p>Time to understand status and why dropped about 70% on the Jobs tab. Separately, the share of Jobs completed rose from about 30% to 85% in interviews over a two-week window after the redesign. Small observed set, not a standing analytics dashboard. Three districts were already on a contract path. The redesign cleared a blind spot. It did not close those deals from zero. The explorer is simpler than the live district dashboard.</p>
     </div>
 
     <div class="metrics">
       <div class="metric">
+        <div class="metric-value">~70%</div>
+        <div class="metric-label">Less time to read status and why</div>
+      </div>
+      <div class="metric">
         <div class="metric-value">30→85%</div>
-        <div class="metric-label">Task Completion Rate Post-Redesign</div>
+        <div class="metric-label">Jobs completion rate. Two-week observed window.</div>
       </div>
       <div class="metric">
-        <div class="metric-value">3</div>
-        <div class="metric-label">School Districts — Signed Contracts</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">2</div>
-        <div class="metric-label">Distinct User Roles Designed For</div>
+        <div class="metric-value">HTML</div>
+        <div class="metric-label">CSS and jQuery. Jobs tab redesign.</div>
       </div>
       <div class="metric">
         <div class="metric-value">HSA</div>
-        <div class="metric-label">Healthy Schools Act of California Compliance</div>
+        <div class="metric-label">Built into the job, not a later form</div>
       </div>
     </div>
 

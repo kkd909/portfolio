@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case studies · Kirsten Duell</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  :root { --ink:#0f1117; --muted:#64748b; --rule:#e2e8f0; --page-gutter-x:4rem; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'IBM Plex Sans',sans-serif; color:var(--ink); background:#fff; }
+  .dd-header { display:flex; justify-content:space-between; align-items:flex-start; padding:1.5rem var(--page-gutter-x); border-bottom:1px solid var(--rule); }
+  .dd-wordmark { font-family:'IBM Plex Mono',monospace; font-size:1.1rem; color:var(--ink); text-decoration:none; }
+  .dd-meta { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-top:0.35rem; }
+  .dd-link { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--muted); text-decoration:none; padding:0.4rem 0.85rem; border:1px solid var(--rule); border-radius:2px; }
+  main { max-width:960px; margin:0 auto; padding:3rem var(--page-gutter-x) 4rem; }
+  h1 { font-size:1.75rem; font-weight:500; margin:0 0 0.75rem; }
+  .lede { color:var(--muted); line-height:1.6; margin:0 0 2.5rem; max-width:42rem; }
+  .hub-grid { display:grid; gap:1rem; }
+  .hub-card { display:block; padding:1.25rem 1.5rem; border:1px solid var(--rule); border-radius:4px; text-decoration:none; color:inherit; border-left:3px solid var(--hub-accent,#38bdf8); transition:border-color 0.2s, box-shadow 0.2s; }
+  .hub-card:hover { box-shadow:0 4px 20px rgba(15,17,23,0.06); }
+  .hub-num { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.08em; }
+  .hub-service { font-family:'IBM Plex Mono',monospace; font-size:0.58rem; color:var(--hub-accent); letter-spacing:0.06em; text-transform:uppercase; margin:0.35rem 0; }
+  .hub-title { font-size:1.05rem; font-weight:500; margin:0 0 0.75rem; line-height:1.35; }
+  .hub-cta { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); }
+  @media (max-width:768px) { :root { --page-gutter-x:1.5rem; } }
+</style>
+</head>
+<body>
+<header class="dd-header">
+  <div>
+    <a class="dd-wordmark" href="index.html">kirsten duell</a>
+    <div class="dd-meta">Case study deep dives</div>
+  </div>
+  <a class="dd-link" href="index.html">← portfolio home</a>
+</header>
+<main>
+  <h1>Case study deep dives</h1>
+  <p class="lede"><strong>Billing Intelligence</strong> is the flagship (01). Other studies support billing intelligence, governed design systems, and ship-in-code depth. Each deep dive covers context, decisions, and proof.</p>
+  <div class="hub-grid">
+
+    <a class="hub-card" href="case-study-billing-refresh.html" style="--hub-accent:#38bdf8">
+      <div class="hub-num">01</div>
+      <div class="hub-service">interface.build</div>
+      <h2 class="hub-title">When signals converge, AI prepares, on Am Law 100 billing</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+    <a class="hub-card" href="case-study-meridian.html" style="--hub-accent:#f59e0b">
+      <div class="hub-num">02</div>
+      <div class="hub-service">system.build</div>
+      <h2 class="hub-title">Meridian Design System. A system that evolves in the room</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+    <a class="hub-card" href="case-study-plugin.html" style="--hub-accent:#a78bfa">
+      <div class="hub-num">03</div>
+      <div class="hub-service">code.build</div>
+      <h2 class="hub-title">Checkpoint. Detect, fix, export in one pass</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+    <a class="hub-card" href="case-study-internmatch.html" style="--hub-accent:#a3e635">
+      <div class="hub-num">04</div>
+      <div class="hub-service">interface.build</div>
+      <h2 class="hub-title">Translating an abstract AI model into an investor-ready product</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+    <a class="hub-card" href="case-study-greencampus.html" style="--hub-accent:#34d399">
+      <div class="hub-num">05</div>
+      <div class="hub-service">interface.build</div>
+      <h2 class="hub-title">GreenCampus. From 30% to 85% Jobs completion in a regulated workflow</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+    <a class="hub-card" href="case-study-thyroidtracker.html" style="--hub-accent:#f472b6">
+      <div class="hub-num">06</div>
+      <div class="hub-service">code.build</div>
+      <h2 class="hub-title">This is my life in one view</h2>
+      <div class="hub-cta">Read deep dive →</div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

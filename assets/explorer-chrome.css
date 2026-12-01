@@ -1,0 +1,360 @@
+/* Shared explorer layout: nav aligned to product column, product branding, embed mode */
+
+:root {
+  --explorer-sidebar-w: 260px;
+  --explorer-trailing-w: 0px;
+}
+
+/* Top switcher row matches .main / .app-layout / .split grid */
+.explorer-switch-nav {
+  display: grid !important;
+  grid-template-columns: var(--explorer-sidebar-w) 1fr var(--explorer-trailing-w) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  overflow-x: visible !important;
+}
+
+.explorer-nav-sidebar-spacer {
+  background: var(--dark-void, #111420);
+  border-right: 1px solid var(--dark-border, #2e3450);
+  min-height: 3rem;
+}
+
+.explorer-nav-trailing-spacer {
+  background: var(--dark-surface, #1a1e30);
+  border-left: 1px solid var(--dark-border, #2e3450);
+  min-height: 3rem;
+}
+
+.explorer-nav-trailing-spacer:empty {
+  display: block;
+}
+
+.explorer-nav-product-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  min-width: 0;
+  min-height: 3rem;
+}
+
+.explorer-nav-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--dark-mist, #9ba3be);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 1rem 0 1.25rem;
+  border-right: 1px solid var(--dark-border, #2e3450);
+  margin-right: 0.5rem;
+  white-space: nowrap;
+  line-height: 3rem;
+  flex-shrink: 0;
+}
+
+.explorer-nav-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+}
+
+.explorer-nav-controls .fidelity-legend,
+.explorer-nav-controls .live-badge {
+  margin-left: auto;
+}
+
+/* Product name above the white product window */
+.explorer-product-brand {
+  flex-shrink: 0;
+  padding: 0.75rem 1.5rem 0.35rem;
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink, #0f1117);
+  background: inherit;
+}
+
+.explorer-product-brand .brand-accent {
+  color: var(--accent, #34d399);
+}
+
+.content > .explorer-product-brand,
+.canvas > .explorer-product-brand,
+.table-panel > .explorer-product-brand {
+  background: #f0f4f8;
+}
+
+.canvas > .explorer-product-brand {
+  background: var(--canvas, #f4f4f6);
+}
+
+.table-panel > .explorer-product-brand {
+  background: #fff;
+  border-bottom: 1px solid var(--rule, #e2e4e9);
+}
+
+/* In-product view toggle (role, workflow step, fidelity) */
+.view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  padding: 0.25rem 1.5rem 0.6rem;
+  flex-shrink: 0;
+}
+
+.view-bar .segment-slider {
+  flex: 0 0 auto;
+}
+
+.content > .view-bar {
+  background: #f0f4f8;
+}
+
+.table-panel > .view-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--rule, #e2e4e9);
+}
+
+.canvas > .view-bar {
+  background: var(--canvas, #f4f4f6);
+}
+
+.view-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b7280);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.view-bar-extras {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.segment-slider {
+  --segment-count: 2;
+  --segment-index: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--segment-count), max-content);
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid var(--rule, #e2e4e9);
+  border-radius: 999px;
+  padding: 2px;
+  width: max-content;
+  max-width: calc(100% - 5rem);
+}
+
+.segment-slider-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: auto;
+  background: var(--accent, #34d399);
+  border-radius: 999px;
+  transition: transform 0.22s ease, width 0.22s ease;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateX(0);
+}
+
+.segment-slider-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
+  padding-left: 24px;
+  padding-right: 24px;
+  cursor: pointer;
+  color: var(--muted, #6b7280);
+  border-radius: 999px;
+  transition: color 0.2s;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.segment-slider.segment-compact .segment-slider-btn {
+  font-size: 0.48rem;
+}
+
+.segment-slider-btn:hover {
+  color: var(--ink, #0f1117);
+}
+
+.segment-slider-btn.active {
+  color: var(--accent-dark, #022c22);
+  font-weight: 500;
+}
+
+/* Eyebrows: title case (not all caps) */
+.panel-eyebrow,
+.role-intro-label {
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Embed mode (?embed=1) */
+html.embed-mode,
+html.embed-mode body {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.embed-mode body {
+  display: flex;
+  flex-direction: column;
+}
+
+html.embed-mode .page-header,
+html.embed-mode header.top-bar,
+html.embed-mode .progress-bar {
+  display: none;
+}
+
+html.embed-mode .embed-strip {
+  display: flex;
+}
+
+html.embed-mode .explorer-switch-nav,
+html.embed-mode .role-nav,
+html.embed-mode .step-nav,
+html.embed-mode .fidelity-nav,
+html.embed-mode .role-bar {
+  flex-shrink: 0;
+}
+
+html.embed-mode .main,
+html.embed-mode .app-layout,
+html.embed-mode .split {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+}
+
+html.embed-mode .sidebar,
+html.embed-mode .comp-sidebar,
+html.embed-mode .content,
+html.embed-mode .canvas,
+html.embed-mode .token-panel,
+html.embed-mode .table-panel {
+  min-height: 0;
+  overflow: auto;
+}
+
+.embed-strip {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  padding: 0.4rem 1.25rem;
+  background: var(--dark-void, #111420);
+  border-bottom: 1px solid var(--dark-border, #2e3450);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.embed-strip a {
+  color: var(--accent, #34d399);
+  text-decoration: none;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+.embed-strip a:hover {
+  text-decoration: underline;
+}
+
+/* Static capture (?embed=1&role=school&shot=1) — content only, no chrome */
+html.shot-mode .sidebar,
+html.shot-mode .comp-sidebar {
+  display: none !important;
+}
+
+html.shot-mode .main,
+html.shot-mode .app-layout {
+  grid-template-columns: 1fr !important;
+}
+
+html.shot-mode .embed-strip,
+html.shot-mode .annotation,
+html.shot-mode .role-panel .annotation,
+html.shot-mode #stageDetail {
+  display: none !important;
+}
+
+html.shot-mode.shot-role-school #panelFacilities {
+  display: none !important;
+}
+
+html.shot-mode.shot-role-facilities #panelSchool {
+  display: none !important;
+}
+
+html.shot-mode .explorer-product-brand {
+  display: none !important;
+}
+
+html.shot-mode .content {
+  padding: 0.75rem 1rem 0.65rem;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.shot-mode .panel-body {
+  padding-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .explorer-switch-nav {
+    grid-template-columns: 0 1fr 0 !important;
+  }
+
+  .explorer-nav-sidebar-spacer,
+  .explorer-nav-trailing-spacer {
+    display: none;
+  }
+
+  .explorer-nav-label {
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .view-bar {
+    flex-wrap: wrap;
+  }
+
+  .view-bar .segment-slider {
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -45,6 +45,7 @@
   --accent-mid:  #bae6fd;
   --accent-text: #0369a1;
   --accent-dark: #0c2a3d;
+  --explorer-sidebar-w: 280px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -353,6 +354,8 @@ body {
 .signal-item.active-signal .signal-dot { background: var(--accent); }
 .signal-text { font-size: 0.65rem; color: var(--muted-light); }
 .signal-item.active-signal .signal-text { color: #cbd5e1; }
+.signal-item-attention { align-items: flex-start; flex-wrap: wrap; }
+.signal-item-attention .signal-text { flex: 1; min-width: 0; }
 
 /* ── CONTENT AREA ─────────────────────────────────────────── */
 .content {
@@ -739,6 +742,13 @@ header.top-bar .wordmark,
   :root { --page-gutter-x: 1.5rem !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/explorer-chrome.css">
+<link rel="stylesheet" href="assets/explorer-metric-tips.css">
+<link rel="stylesheet" href="assets/explorer-attention-ctas.css">
+<script src="assets/explorer-segment.js"></script>
+<script src="assets/explorer-embed.js"></script>
+<script src="assets/explorer-metric-tips.js"></script>
+<script src="assets/explorer-attention-ctas.js"></script>
 </head>
 <body>
 
@@ -750,7 +760,7 @@ header.top-bar .wordmark,
   </div>
   <div class="header-nav-links">
     <a href="index.html" class="back-link">← portfolio home</a>
-    <a href="case-study-billing.html" class="back-link">← case study deep dive</a>
+    <a href="case-study-billing-refresh.html" class="back-link">← case study deep dive</a>
   </div>
 </header>
 
@@ -759,25 +769,9 @@ header.top-bar .wordmark,
   <div class="progress-fill" id="progressFill" style="width:25%"></div>
 </div>
 
-<!-- STEP NAV -->
-<nav class="step-nav">
-  <span class="step-label">Workflow</span>
-  <button class="step-btn active" onclick="goToStep(0)" id="nav0">
-    <span class="step-dot"></span>01 — Calm Default
-  </button>
-  <button class="step-btn" onclick="goToStep(1)" id="nav1">
-    <span class="step-dot"></span>02 — Signal Detected
-  </button>
-  <button class="step-btn" onclick="goToStep(2)" id="nav2">
-    <span class="step-dot"></span>03 — Matter Detail
-  </button>
-  <button class="step-btn" onclick="goToStep(3)" id="nav3">
-    <span class="step-dot"></span>04 — Draft Surfaced
-  </button>
-  <button class="step-btn" onclick="goToStep(4)" id="nav4">
-    <span class="step-dot"></span>05 — Motion System
-  </button>
-</nav>
+<div class="embed-strip">
+  <a href="billing_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer ↗</a>
+</div>
 
 <!-- MAIN -->
 <div class="main">
@@ -846,21 +840,25 @@ header.top-bar .wordmark,
     <div class="sidebar-section">
       <div class="sidebar-heading">Active Signals — Matter 2887</div>
       <div class="signal-list" id="signalList">
-        <div class="signal-item" id="sig0">
+        <div class="signal-item signal-item-attention" id="sig0">
           <div class="signal-dot"></div>
-          <div class="signal-text">Invoice aging 90+ days</div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
         </div>
-        <div class="signal-item" id="sig1">
+        <div class="signal-item signal-item-attention" id="sig1">
           <div class="signal-dot"></div>
-          <div class="signal-text">Communication gap 43 days</div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Communication gap 43 days</span><button type="button" class="metric-tip-trigger" aria-label="Define Communication gap">i</button><span class="metric-tip-body" role="tooltip">Days since the last logged client touch on this matter.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review communication gap →</button>
         </div>
-        <div class="signal-item" id="sig2">
+        <div class="signal-item signal-item-attention" id="sig2">
           <div class="signal-dot"></div>
-          <div class="signal-text">Billing trend declining</div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Billing trend declining</span><button type="button" class="metric-tip-trigger" aria-label="Define Billing trend declining">i</button><span class="metric-tip-body" role="tooltip">Recent billable work trending down versus the prior period.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review billing trend →</button>
         </div>
-        <div class="signal-item" id="sig3">
+        <div class="signal-item signal-item-attention" id="sig3">
           <div class="signal-dot"></div>
-          <div class="signal-text">Draft communication prepared</div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
         </div>
       </div>
     </div>
@@ -868,6 +866,19 @@ header.top-bar .wordmark,
 
   <!-- CONTENT -->
   <main class="content">
+    <div class="explorer-product-brand">Billing <span class="brand-accent">Intelligence</span></div>
+
+    <div class="view-bar">
+      <span class="view-label">Workflow view</span>
+      <div class="segment-slider segment-compact" id="workflowSlider" style="--segment-count: 5" role="group" aria-label="Workflow view">
+        <span class="segment-slider-thumb" aria-hidden="true"></span>
+        <button type="button" class="segment-slider-btn active" onclick="goToStep(0)" id="nav0" aria-pressed="true">01 Calm</button>
+        <button type="button" class="segment-slider-btn" onclick="goToStep(1)" id="nav1" aria-pressed="false">02 Signal</button>
+        <button type="button" class="segment-slider-btn" onclick="goToStep(2)" id="nav2" aria-pressed="false">03 Matter</button>
+        <button type="button" class="segment-slider-btn" onclick="goToStep(3)" id="nav3" aria-pressed="false">04 Draft</button>
+        <button type="button" class="segment-slider-btn" onclick="goToStep(4)" id="nav4" aria-pressed="false">05 Motion</button>
+      </div>
+    </div>
 
     <!-- STEP 0: Calm Default -->
     <div class="step-panel active" id="panel0">
@@ -1114,18 +1125,18 @@ header.top-bar .wordmark,
               <div id="bss-risk-client" style="font-size:12px;font-weight:500;color:#e5e7eb;font-family:monospace;transition:color 300ms ease-out;">Richardson &amp; Apex</div>
               <div style="font-size:11px;color:#9ca3af;margin-top:2px;">Contract Dispute &#8212; Phase II</div>
             </div>
-            <div id="bss-risk-amount" style="font-size:12px;font-weight:500;color:#9ca3af;font-family:monospace;transition:color 300ms ease-out;">$847,200</div>
+            <div id="bss-risk-amount" style="font-size:12px;font-weight:500;color:#9ca3af;font-family:monospace;transition:color 300ms ease-out;">$48,000</div>
             <div class="bss-dot" id="bss-risk-dot"></div>
           </div>
           <div class="bss-signal-panel" id="bss-signal-panel">
             <div style="margin:0 16px 12px;padding:12px;background:rgba(17,24,39,0.8);border:1px solid rgba(245,158,11,0.2);border-radius:6px;" id="bss-signal-inner">
               <div id="bss-signal-title" style="font-size:11px;letter-spacing:0.08em;font-weight:700;color:#f59e0b;margin-bottom:6px;font-family:monospace;">SIGNALS DETECTED</div>
-              <div style="font-size:11px;color:#9ca3af;margin-bottom:3px;">&#9656; Invoice aging 47 days</div>
-              <div style="font-size:11px;color:#9ca3af;margin-bottom:3px;">&#9656; No client response &#8212; 12 days</div>
-              <div style="font-size:11px;color:#9ca3af;margin-bottom:10px;">&#9656; Billing rate dispute flagged</div>
+              <div style="font-size:11px;color:#9ca3af;margin-bottom:3px;">&#9656; Invoice aging 90+ days</div>
+              <div style="font-size:11px;color:#9ca3af;margin-bottom:3px;">&#9656; Communication gap 43 days</div>
+              <div style="font-size:11px;color:#9ca3af;margin-bottom:10px;">&#9656; Billing trend declining</div>
               <div id="bss-draft" style="display:none;">
                 <div style="font-size:11px;letter-spacing:0.08em;font-weight:700;color:#9ca3af;margin-bottom:6px;font-family:monospace;">AI-DRAFTED COMMUNICATION</div>
-                <div style="font-size:11px;color:#9ca3af;line-height:1.6;border-left:2px solid #374151;padding-left:8px;font-style:italic;margin-bottom:10px;">Dear Ms. Richardson, I wanted to follow up regarding the outstanding invoice dated March 14th. Our records indicate the balance of $847,200 remains unpaid. I would welcome a call to discuss any concerns before further escalation.</div>
+                <div style="font-size:11px;color:#9ca3af;line-height:1.6;border-left:2px solid #374151;padding-left:8px;font-style:italic;margin-bottom:10px;">Dear Ms. Richardson, I wanted to follow up with a status update and next steps for this matter. Our records show a $48,000 outstanding balance that is now more than 90 days old. I would welcome a call to review the matter and any questions.</div>
                 <div style="display:flex;gap:6px;">
                   <button style="padding:5px 12px;font-size:11px;font-weight:500;background:transparent;border:1px solid #374151;color:#9ca3af;border-radius:4px;cursor:pointer;">Dismiss</button>
                   <button style="padding:5px 12px;font-size:11px;font-weight:600;background:#1d4ed8;border:1px solid #2563eb;color:#fff;border-radius:4px;cursor:pointer;">Prepare Communication &#8594;</button>
@@ -1195,6 +1206,13 @@ document.addEventListener('click', function(e) {
 });
 
 
+function billingSignalCta(e, stepIndex) {
+  explorerCtaRun(e, function () {
+    goToStep(stepIndex);
+    document.querySelector('.content').scrollTop = 0;
+  });
+}
+
 function goToStep(n) {
   // Deactivate all
   for (let i = 0; i < STEPS; i++) {
@@ -1230,6 +1248,7 @@ function goToStep(n) {
   }
 
   current = n;
+  setExplorerSegment('workflowSlider', n);
 
   // Reset all scroll containers on tab change
   window.scrollTo({ top: 0, behavior: 'auto' });

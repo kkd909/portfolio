@@ -41,6 +41,7 @@
   --accent-mid:  #fbcfe8;
   --accent-text: #9d174d;
   --accent-dark: #500724;
+  --explorer-sidebar-w: 260px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -50,7 +51,7 @@ body {
   color: var(--ink);
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto 1fr;
 }
 
 .page-header {
@@ -188,8 +189,8 @@ header.top-bar .wordmark,
   letter-spacing: -0.02em !important;
   color: var(--dark-cloud) !important;
 }
-.wordmark.site-wordmark span,
-.wordmark.site-wordmark .plus { color: var(--violet-light) !important; }
+.wordmark span,
+.wordmark .plus { color: var(--accent) !important; }
 .page-subtitle, .top-meta {
   font-family: 'IBM Plex Mono', monospace !important;
   font-size: 0.62rem !important;
@@ -210,8 +211,8 @@ header.top-bar .wordmark,
   background: transparent !important;
 }
 .back-link:hover {
-  color: var(--cobalt-light) !important;
-  border-color: var(--cobalt-light) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
 }
 
 .header-nav-links {
@@ -253,13 +254,13 @@ header.top-bar .wordmark,
 }
 .step-btn.active, .fidelity-btn.active, .view-btn.active {
   color: var(--dark-cloud) !important;
-  border-bottom-color: var(--cobalt-light) !important;
+  border-bottom-color: var(--accent) !important;
   font-weight: 500 !important;
 }
 .step-btn.active .step-dot,
 .fidelity-btn.active .fidelity-dot,
 .view-btn.active .view-dot {
-  background: var(--cobalt-light) !important;
+  background: var(--accent) !important;
 }
 .sidebar, .comp-sidebar {
   background: var(--dark-void) !important;
@@ -271,14 +272,21 @@ header.top-bar .wordmark,
   font-family: 'IBM Plex Mono', monospace !important;
 }
 </style>
+<link rel="stylesheet" href="assets/explorer-chrome.css">
+<link rel="stylesheet" href="assets/explorer-metric-tips.css">
+<link rel="stylesheet" href="assets/explorer-attention-ctas.css">
+<script src="assets/explorer-segment.js"></script>
+<script src="assets/explorer-embed.js"></script>
+<script src="assets/explorer-metric-tips.js"></script>
+<script src="assets/explorer-attention-ctas.js"></script>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="page-header">
   <div>
-    <div class="wordmark site-wordmark">kirsten duell</div>
-    <div class="page-subtitle">ThyroidTracker — Care Loop Explorer · code.build</div>
+    <div class="wordmark">Thyroid<span>Tracker</span></div>
+    <div class="page-subtitle">Care Loop Explorer · code.build · kirsten duell</div>
   </div>
   <div class="header-nav-links">
     <a href="index.html" class="back-link">← portfolio home</a>
@@ -290,13 +298,9 @@ header.top-bar .wordmark,
   <div class="progress-fill" id="progressFill" style="width:25%"></div>
 </div>
 
-<nav class="step-nav">
-  <span class="step-label">Care Loop</span>
-  <button class="step-btn active" onclick="goTo(0)" id="nav0"><span class="step-dot"></span>01 — Log</button>
-  <button class="step-btn" onclick="goTo(1)" id="nav1"><span class="step-dot"></span>02 — Timeline</button>
-  <button class="step-btn" onclick="goTo(2)" id="nav2"><span class="step-dot"></span>03 — Insights</button>
-  <button class="step-btn" onclick="goTo(3)" id="nav3"><span class="step-dot"></span>04 — Care Coordination</button>
-</nav>
+<div class="embed-strip">
+  <a href="thyroidtracker_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer ↗</a>
+</div>
 
 <div class="main">
   <aside class="sidebar">
@@ -323,7 +327,7 @@ header.top-bar .wordmark,
         <div class="loop-step" onclick="goTo(2)" id="lp2">
           <div class="loop-num">3</div>
           <div class="loop-info">
-            <div class="loop-name">Patterns surface</div>
+            <div class="loop-name"><span class="metric-tip"><span class="metric-tip-label">Patterns surface</span><button type="button" class="metric-tip-trigger" aria-label="Define Patterns surface">i</button><span class="metric-tip-body" role="tooltip">Symptoms, labs, and dosage changes plotted together so trends are visible.</span></span></div>
             <div class="loop-sub">Symptoms correlated with TSH, dosage</div>
           </div>
         </div>
@@ -346,8 +350,8 @@ header.top-bar .wordmark,
         <div class="stack-row"><span class="stack-key">Backend</span><span class="stack-val">Supabase</span></div>
         <div class="stack-row"><span class="stack-key">AI</span><span class="stack-val">OpenAI API</span></div>
         <div class="stack-row"><span class="stack-key">Dev tooling</span><span class="stack-val">Cursor + Figma Make</span></div>
-        <div class="stack-row"><span class="stack-key">Deployment</span><span class="stack-val pink">Vercel — Live</span></div>
-        <div class="stack-row"><span class="stack-key">Status</span><span class="stack-val pink">Pre-beta · 5 active testers</span></div>
+        <div class="stack-row"><span class="stack-key">Deployment</span><span class="stack-val pink">Vercel. Pre-beta</span></div>
+        <div class="stack-row"><span class="stack-key">Status</span><span class="stack-val pink">Pre-beta · seeded demo · ephemeral sessions</span></div>
       </div>
     </div>
 
@@ -355,13 +359,25 @@ header.top-bar .wordmark,
       <div class="sidebar-heading">Design Principle</div>
       <div class="gov-card">
         <div class="gov-label">The loop is the product</div>
-        <div class="gov-text">Patient logging alone is not enough. Provider data alone is not enough. The value is in the unified view — where a medication change, a lab result, and a symptom spike appear on the same timeline and their relationship becomes visible for the first time.</div>
+        <div class="gov-text">Patient logging alone is not enough. Provider data alone is not enough. The value is in the unified view, where a medication change, a lab result, and a symptom spike appear on the same timeline. Handoff in this explorer is ahead of what shipped.</div>
       </div>
     </div>
 
   </aside>
 
   <main class="content">
+    <div class="explorer-product-brand">Thyroid<span class="brand-accent">Tracker</span></div>
+
+    <div class="view-bar">
+      <span class="view-label">Care loop view</span>
+      <div class="segment-slider segment-compact" id="workflowSlider" style="--segment-count: 4" role="group" aria-label="Care loop view">
+        <span class="segment-slider-thumb" aria-hidden="true"></span>
+        <button type="button" class="segment-slider-btn active" onclick="goTo(0)" id="nav0" aria-pressed="true">01 Log</button>
+        <button type="button" class="segment-slider-btn" onclick="goTo(1)" id="nav1" aria-pressed="false">02 Timeline</button>
+        <button type="button" class="segment-slider-btn" onclick="goTo(2)" id="nav2" aria-pressed="false">03 Insights</button>
+        <button type="button" class="segment-slider-btn" onclick="goTo(3)" id="nav3" aria-pressed="false">04 Handoff</button>
+      </div>
+    </div>
 
     <!-- STEP 0: LOG -->
     <div class="step-panel active" id="panel0">
@@ -476,6 +492,12 @@ header.top-bar .wordmark,
       <div class="panel-body">
         <div class="phone-col">
           <div class="phone-label">Live App — Health Insights</div>
+          <div class="thy-alert-strip exp-tile">
+            <div class="thy-alert-item">
+              <span class="thy-alert-pill">TSH 4.8 · above target range</span>
+              <button type="button" class="exp-cta exp-cta--inline" onclick="thyroidAlertCta(event, 2)">Review trend window →</button>
+            </div>
+          </div>
           <div class="phone-frame">
             <div class="phone-bar">
               <span class="phone-time">9:41</span>
@@ -522,6 +544,16 @@ header.top-bar .wordmark,
       <div class="panel-body">
         <div class="phone-col">
           <div class="phone-label">Live App — Care Coordination Dashboard</div>
+          <div class="thy-alert-strip exp-tile">
+            <div class="thy-alert-item">
+              <span class="thy-alert-pill">TSH trend ↑ · review suggested</span>
+              <button type="button" class="exp-cta" onclick="thyroidAlertCta(event, 2)">Open Insights →</button>
+            </div>
+            <div class="thy-alert-item">
+              <span class="thy-alert-pill">Symptom spike · 2 pending alerts</span>
+              <button type="button" class="exp-cta" onclick="thyroidAlertCta(event, 2)">Correlate with labs →</button>
+            </div>
+          </div>
           <div class="phone-frame">
             <div class="phone-bar">
               <span class="phone-time">9:41</span>
@@ -567,6 +599,13 @@ header.top-bar .wordmark,
 const STEPS = 4;
 let current = 0;
 
+function thyroidAlertCta(e, stepIndex) {
+  explorerCtaRun(e, function () {
+    goTo(stepIndex);
+    document.querySelector('.content').scrollTop = 0;
+  });
+}
+
 function goTo(n) {
   for (let i = 0; i < STEPS; i++) {
     document.getElementById('panel' + i).classList.remove('active');
@@ -578,6 +617,7 @@ function goTo(n) {
   document.getElementById('lp' + n).classList.add('active');
   document.getElementById('progressFill').style.width = ((n + 1) / STEPS * 100) + '%';
   current = n;
+  setExplorerSegment('workflowSlider', n);
   document.querySelector('.content').scrollTop = 0;
 }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Building the Accessibility Gap No Plugin Had Closed — Case Study · Kirsten Duell</title>
+<title>Checkpoint — Case Study · Kirsten Duell</title>
 <style>
 
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
@@ -149,8 +149,10 @@
   /* MAIN */
   main {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 var(--page-gutter-x) 6rem;
+    overflow-x: hidden;
   }
 
   /* CASE STUDY */
@@ -270,6 +272,48 @@
     border-color: #e2e4e9;
   }
 
+  .persona-orient {
+    margin-bottom: 2.5rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--cs-accent-soft);
+    border: 1px solid var(--cs-accent-mid);
+    border-left: 3px solid var(--cs-accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .persona-orient h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-accent-text);
+    margin-bottom: 0.65rem;
+  }
+
+  .persona-orient p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-orient p:last-child { margin-bottom: 0; }
+
+  .cs-product-hero {
+    margin: 0 0 2.75rem;
+    background: #111420;
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .cs-product-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* CONTENT SECTIONS */
   .cs-section {
     margin-bottom: 2.5rem;
@@ -291,6 +335,11 @@
     font-size: 0.975rem;
     line-height: 1.8;
     margin-bottom: 0.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .two-col .cs-section {
+    min-width: 0;
   }
 
   .cs-section p:last-child { margin-bottom: 0; }
@@ -298,7 +347,7 @@
   /* TWO COLUMN */
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     margin-bottom: 2.5rem;
   }
@@ -321,6 +370,7 @@
     font-size: 1.15rem;
     line-height: 1.5;
     color: var(--ink);
+    max-width: none;
   }
 
   /* OUTCOME METRICS */
@@ -367,19 +417,22 @@
   }
 
   .decisions li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: 2.25rem;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #2a2520;
+    overflow-wrap: break-word;
   }
 
   .decisions li::before {
     content: '→';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.5rem;
     color: var(--cs-accent-text);
     font-family: 'IBM Plex Mono', monospace;
-    margin-top: 0.1rem;
   }
 
   /* ROLE LENS BREAKDOWN */
@@ -527,10 +580,13 @@
   /* INTERACTIVE ARTIFACT BLOCK */
   .cs-interactive-block {
     margin-top: 2rem;
+    margin-bottom: 2.5rem;
     padding: 1.5rem;
     background: var(--ink);
     border-radius: 4px;
     border-left: 3px solid var(--cs-accent);
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .cs-interactive-label {
@@ -543,11 +599,12 @@
   }
 
   .cs-interactive-desc {
-    font-size: 0.875rem;
+    font-size: 0.975rem;
     color: #9ca3af;
-    line-height: 1.6;
+    line-height: 1.8;
     margin-bottom: 1.25rem;
-    max-width: 640px;
+    max-width: none;
+    width: 100%;
   }
 
   .cs-interactive-buttons {
@@ -675,7 +732,7 @@
 <header class="dd-header">
   <div>
     <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · code.build · 03 — Accessibility Plugin</div>
+    <div class="dd-meta">Case study deep dive · code.build · 03 Checkpoint</div>
   </div>
   <div class="dd-nav">
     <a class="dd-link" href="index.html">← portfolio home</a>
@@ -687,101 +744,109 @@
 <section class="case-study" id="cs3">
 
     <div class="eyebrow">
-      <span class="cs-number">03 / 03</span>
+      <span class="cs-number">03 / 06</span>
       <span class="cs-status">Public — Personal Project</span>
     </div>
 
-    <h2>Building the <em>Accessibility Gap</em><br>No Plugin Had Closed</h2>
-    <p class="cs-subtitle">Figma WCAG Accessibility Checker & Design Token Exporter — Personal Project</p>
+    <figure class="cs-product-hero">
+      <img src="assets/work/checkpoint.png" alt="Checkpoint Figma plugin — audit results and fixes" width="1600" height="900" loading="lazy" decoding="async">
+    </figure>
 
     <div class="meta-grid">
       <div class="meta-item">
-        <div class="meta-label">Role</div>
-        <div class="meta-value">Sole Designer & Developer</div>
+        <div class="meta-label">My Role</div>
+        <div class="meta-value">Sole Designer &amp; Developer</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Built At</div>
-        <div class="meta-value">Into Design Systems Hackathon, SF</div>
+        <div class="meta-label">Product</div>
+        <div class="meta-value">Checkpoint beta 1.0</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Stack</div>
-        <div class="meta-value">React, TypeScript, Cursor.ai, Claude Code</div>
+        <div class="meta-value">React, TypeScript, Figma API</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Status</div>
-        <div class="meta-value">90% — Beta Ready</div>
+        <div class="meta-value">Marketplace. Contrast first.</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Market</div>
-        <div class="meta-value">Unique on Plugin Market</div>
+        <div class="meta-label">Export</div>
+        <div class="meta-value">JSON tokens for design-to-code</div>
       </div>
     </div>
 
     <div class="role-lens">
       <span class="lens-tag tag-primary">Design Engineer</span>
       <span class="lens-tag tag-primary">React + TypeScript</span>
-      <span class="lens-tag tag-primary">AI Prompt Architecture</span>
-      <span class="lens-tag tag-secondary">Figma API Integration</span>
-      <span class="lens-tag tag-secondary">Token Export Pipeline</span>
-      <span class="lens-tag tag-secondary">WCAG Compliance Systems</span>
+      <span class="lens-tag tag-secondary">Figma API</span>
+      <span class="lens-tag tag-secondary">Token Export</span>
+      <span class="lens-tag tag-secondary">WCAG at the token</span>
+    </div>
+
+    <div class="persona-orient">
+      <h3>Who this is for</h3>
+      <p><strong>Primary user:</strong> A product designer or design-system lead working in Figma before engineering handoff.</p>
+      <p><strong>Whose lens:</strong> This story follows the person who must find violations, accept fixes, and export tokens — not the engineer reading repo code or a PM writing specs. Secondary readers: design ops and eng partners who consume the JSON export.</p>
     </div>
 
     <div class="cs-section">
-      <h3>The Market Gap</h3>
-      <p>Every Figma accessibility plugin on the market either detects problems or suggests fixes — not both. None of them also generate design tokens and export design system documentation in the same workflow. Accessibility checking, remediation guidance, and documentation export existed as three separate manual steps, creating friction and — more critically — human error.</p>
-      <p>For designers working on enterprise-scale design systems where accessibility compliance is a legal and contractual requirement, this gap had real consequences: missed violations, inconsistent token naming, and documentation that didn't reflect actual component states.</p>
+      <h3>Opening</h3>
+      <p>A design-system team runs a linter and calls it compliance. The list is only a third of the work. Someone still has to find the frame, apply a fix, and write the value into tokens engineering can ship. Nested Figma files hide components. Token drift has no checkpoint.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>The problem</h3>
+      <p>I used to audit by hand: list the issues, pass again to patch, export tokens last. I missed frames in the nest. A passing color lived on one screen. The library kept the old hex.</p>
+      <p>Figma linters flag and stop. They do not propose a fix inside the system, and they do not write a documentable token. That is the gap Checkpoint closes. It does not replace a token manager. Sync to git is a later phase.</p>
     </div>
 
     <div class="callout">
-      <p>"The goal wasn't to automate accessibility — it was to make compliance so frictionless that designers stop treating it as a separate step and start treating it as part of the design act itself."</p>
+      <p>Figma API in, structured JSON out, human on the last click.</p>
     </div>
 
     <div class="cs-section">
-      <h3>The Prompt Engineering Challenge</h3>
-      <p>The plugin's intelligence is driven by a prompt system I designed and continue to refine. The core challenge: prompts needed to detect WCAG violations across multiple categories — contrast ratios, ARIA label presence, screen reader flow, focus order — and for each violation, surface a specific compliant alternative rather than a generic warning.</p>
-      <p>The prompt architecture had to balance two competing requirements: comprehensive coverage (catching every relevant violation category) and zero false positives (not flagging acceptable design decisions as errors). Over hundreds of iterations, I refined the prompt logic to distinguish intentional design overrides from genuine compliance gaps — and to give the user override capability when the AI's suggestion conflicts with a deliberate design choice.</p>
+      <h3>The product decision</h3>
+      <p>Checkpoint is one pass: detect, propose a specific alternative in context, confirm, export JSON and docs. Contrast shipped first. ARIA, focus, and labels wait on a different workflow. Re-run at a defined point in Agile. Live lockstep with the repo is not what shipped.</p>
     </div>
 
-    <div class="two-col">
-      <div class="cs-section">
-        <h3>Key Technical Decisions</h3>
-        <ul class="decisions">
-          <li>Built in React and TypeScript at a hackathon — shipped a working plugin in the event timeframe, then continued refining post-event</li>
-          <li>Designed the prompt system to output structured JSON that maps directly to Figma's API — violations, suggested alternatives, and token values in a single pass</li>
-          <li>Implemented user override capability — the plugin surfaces AI suggestions but the designer retains final decision authority</li>
-          <li>Built token export in standard JSON format compatible with Style Dictionary and major design-to-code pipelines</li>
-          <li>Designed documentation export to auto-generate component usage guidelines from the token structure — reducing documentation time from hours to minutes</li>
-          <li>Iteratively expanding coverage: currently adding ARIA label detection and screen reader flow analysis to the prompt system</li>
-        </ul>
-      </div>
-
-      <div class="cs-section">
-        <h3>Areas of Ownership</h3>
-        <div class="lens-breakdown">
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">Design Engineer</span>
-            <span>Built production plugin in React/TypeScript; integrated Figma API; designed token export pipeline compatible with Style Dictionary</span>
-          </div>
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">AI Prompt Architect</span>
-            <span>Designed and iteratively refined the multi-category violation detection prompt system — hundreds of iterations, structured JSON output, false-positive reduction</span>
-          </div>
-          <div class="lens-item">
-            <span class="lens-label-pill">Conversation Design</span>
-            <span>Designed the violation-to-suggestion dialogue flow — each AI output is a conversation turn: here's the problem, here's a fix, do you want to override?</span>
-          </div>
-        </div>
-      </div>
+    <div class="callout">
+      <p>Checkpoint. A Figma plugin that detects, fixes, and exports. Personal project.</p>
     </div>
 
     <div class="cs-section">
-      <h3>What This Demonstrates</h3>
-      <p>This project is the most direct proof of concept for the design engineer profile: it required identifying a real market gap, designing a solution, writing production React/TypeScript, integrating an AI prompt system, and shipping a functional tool — all as sole contributor. The prompt architecture continues to evolve as new accessibility categories are added, making it a living demonstration of iterative AI system design.</p>
+      <h3>What I built</h3>
+      <ul class="decisions">
+        <li>React and TypeScript plugin on the Figma API</li>
+        <li>Model output as a specific alternative I can accept, not a generic warning</li>
+        <li>Semantic token names on accepted fixes, for example color.text.muted</li>
+        <li>Style Dictionary-shaped JSON so the value leaves the file</li>
+        <li>Confirm per fix. Silent auto-apply can break a live library. Not every component can receive a global write.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>Decisions that mattered</h3>
+      <ul class="decisions">
+        <li>I merged detect, fix, and export because nested frames died in the later manual passes, not at the audit step.</li>
+        <li>I require designer approval on every write because a contrast swap that passes WCAG can still break brand meaning or hierarchy in a live product.</li>
+        <li>I map accepted fixes to semantic tokens so the next screen inherits the value instead of keeping the old hex.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>What I kept and cut</h3>
+      <p><strong>Kept:</strong> specific alternatives, exportable tokens, full override path.</p>
+      <p><strong>Cut:</strong> silent auto-apply, audit-only lists, accessibility beyond contrast in this release.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>Proof</h3>
+      <p>Checkpoint beta 1.0 is on the Figma Marketplace. Against the three-pass manual audit I used before, time to detect and fix dropped about 60 to 90 percent, with at least 70 percent more errors captured. Undo is still a gap: a wrong accept can sit on the token and spread.</p>
     </div>
 
     <div class="cs-interactive-block">
       <div class="cs-interactive-label">Interactive Artifacts</div>
-      <div class="cs-interactive-desc">Walk through all four plugin workflow steps — live screenshots from the plugin panel with annotations on AI ownership vs. designer authority at each stage.</div>
+      <div class="cs-interactive-desc">Walk through all four plugin workflow steps — live screenshots from the plugin panel with annotations on AI ownership vs. designer authority at each stage. Pipeline badges include <strong>i</strong> icons that explain each phase.</div>
       <div class="cs-interactive-buttons">
         <a class="cs-interactive-btn cs-interactive-btn-primary" href="plugin_explorer_sigform.html" target="_blank">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -792,20 +857,20 @@
 
     <div class="metrics">
       <div class="metric">
-        <div class="metric-value">1</div>
-        <div class="metric-label">Plugin on Market with Detect + Fix + Export</div>
+        <div class="metric-value">1 pass</div>
+        <div class="metric-label">Detect, fix, export</div>
       </div>
       <div class="metric">
-        <div class="metric-value">100s</div>
-        <div class="metric-label">Prompt Iterations to Production Logic</div>
+        <div class="metric-value">60–90%</div>
+        <div class="metric-label">Less time to detect and fix vs three-pass audit</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">≥70%</div>
+        <div class="metric-label">More errors captured</div>
       </div>
       <div class="metric">
         <div class="metric-value">React</div>
-        <div class="metric-label">TypeScript Production Build</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">↓hrs</div>
-        <div class="metric-label">Documentation Time Reduced to Minutes</div>
+        <div class="metric-label">TypeScript. Figma API. JSON out.</div>
       </div>
     </div>
 

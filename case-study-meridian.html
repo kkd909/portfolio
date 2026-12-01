@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Designing the System Behind the Client-Facing Work — Case Study · Kirsten Duell</title>
+<title>Meridian Design System — Case Study · Kirsten Duell</title>
 <style>
 
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
@@ -18,12 +18,12 @@
     --rule: #e2e8f0;
     --tag-bg: #0f172a;
     --tag-text: #f8fafc;
-    /* Default CS brand — overridden per section */
-    --cs-accent:      #2563eb;
-    --cs-accent-soft: #eff6ff;
-    --cs-accent-mid:  #bfdbfe;
-    --cs-accent-text: #1d4ed8;
-    --cs-accent-dark: #1e3a8a;
+    /* Meridian CS6 amber — this page is a single case study */
+    --cs-accent:      #f59e0b;
+    --cs-accent-soft: #fffbeb;
+    --cs-accent-mid:  #fde68a;
+    --cs-accent-text: #92400e;
+    --cs-accent-dark: #451a03;
   }
 
   /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
@@ -149,8 +149,10 @@
   /* MAIN */
   main {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 var(--page-gutter-x) 6rem;
+    overflow-x: hidden;
   }
 
   /* CASE STUDY */
@@ -270,6 +272,48 @@
     border-color: #e2e4e9;
   }
 
+  .persona-orient {
+    margin-bottom: 2.5rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--cs-accent-soft);
+    border: 1px solid var(--cs-accent-mid);
+    border-left: 3px solid var(--cs-accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .persona-orient h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-accent-text);
+    margin-bottom: 0.65rem;
+  }
+
+  .persona-orient p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-orient p:last-child { margin-bottom: 0; }
+
+  .cs-product-hero {
+    margin: 0 0 2.75rem;
+    background: #111420;
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .cs-product-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* CONTENT SECTIONS */
   .cs-section {
     margin-bottom: 2.5rem;
@@ -291,6 +335,11 @@
     font-size: 0.975rem;
     line-height: 1.8;
     margin-bottom: 0.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .two-col .cs-section {
+    min-width: 0;
   }
 
   .cs-section p:last-child { margin-bottom: 0; }
@@ -298,7 +347,7 @@
   /* TWO COLUMN */
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     margin-bottom: 2.5rem;
   }
@@ -321,6 +370,7 @@
     font-size: 1.15rem;
     line-height: 1.5;
     color: var(--ink);
+    max-width: none;
   }
 
   /* OUTCOME METRICS */
@@ -367,19 +417,22 @@
   }
 
   .decisions li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: 2.25rem;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #2a2520;
+    overflow-wrap: break-word;
   }
 
   .decisions li::before {
     content: '→';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.5rem;
     color: var(--cs-accent-text);
     font-family: 'IBM Plex Mono', monospace;
-    margin-top: 0.1rem;
   }
 
   /* ROLE LENS BREAKDOWN */
@@ -527,10 +580,13 @@
   /* INTERACTIVE ARTIFACT BLOCK */
   .cs-interactive-block {
     margin-top: 2rem;
+    margin-bottom: 2.5rem;
     padding: 1.5rem;
     background: var(--ink);
     border-radius: 4px;
     border-left: 3px solid var(--cs-accent);
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .cs-interactive-label {
@@ -543,11 +599,12 @@
   }
 
   .cs-interactive-desc {
-    font-size: 0.875rem;
+    font-size: 0.975rem;
     color: #9ca3af;
-    line-height: 1.6;
+    line-height: 1.8;
     margin-bottom: 1.25rem;
-    max-width: 640px;
+    max-width: none;
+    width: 100%;
   }
 
   .cs-interactive-buttons {
@@ -639,9 +696,9 @@
     transition: all 0.2s;
     white-space: nowrap;
   }
-  .dd-link:hover { color: #7B9AE8; border-color: #7B9AE8; }
-  .dd-link.primary { background: #7B9AE8; border-color: #7B9AE8; color: #111420; }
-  .dd-link.primary:hover { background: #9880E0; border-color: #9880E0; color: #111420; }
+  .dd-link:hover { color: var(--cs-accent); border-color: var(--cs-accent); }
+  .dd-link.primary { background: var(--cs-accent); border-color: var(--cs-accent); color: #111420; }
+  .dd-link.primary:hover { background: var(--cs-accent-mid); border-color: var(--cs-accent-mid); color: #111420; }
   .dd-footer {
     background: #111420;
     border-top: 1px solid #2E3450;
@@ -657,7 +714,7 @@
     color: #9BA3BE;
     text-decoration: none;
   }
-  .dd-footer a:hover { color: #7B9AE8; }
+  .dd-footer a:hover { color: var(--cs-accent); }
   body { background: #ffffff; }
   .case-study { padding-top: 3.5rem; }
   @media (max-width: 768px) {
@@ -675,7 +732,7 @@
 <header class="dd-header">
   <div>
     <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · system.build · 06 — Internal Design System</div>
+    <div class="dd-meta">Case study deep dive · system.build · 02 — Meridian Design System</div>
   </div>
   <div class="dd-nav">
     <a class="dd-link" href="index.html">← portfolio home</a>
@@ -687,96 +744,116 @@
 <section class="case-study" id="cs6">
 
     <div class="eyebrow">
-      <span class="cs-number">06 / 06</span>
-      <span class="cs-status">Internal Tooling — LegalTech Consultancy</span>
+      <span class="cs-number">02 / 06</span>
+      <span class="cs-status">Internal Tooling - LegalTech Consultancy</span>
     </div>
 
-    <h2>Designing the System <em>Behind</em><br>the Client-Facing Work</h2>
-    <p class="cs-subtitle">Meridian Advisory — Internal Wireframing Design System for Consulting Practice</p>
+    <figure class="cs-product-hero">
+      <img src="assets/work/meridian.png" alt="Meridian Design System — multi-fidelity Figma components" width="1600" height="900" loading="lazy" decoding="async">
+    </figure>
 
-    <div class="nda-badge">⬡ Consultancy name anonymized</div>
+    <div class="nda-badge">Consultancy name anonymized</div>
 
     <div class="meta-grid">
       <div class="meta-item">
-        <div class="meta-label">Role</div>
+        <div class="meta-label">My Role</div>
         <div class="meta-value">Sole Design Systems Engineer</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Users</div>
-        <div class="meta-value">3 Consultants (Law, Legal IT, Design Tech)</div>
+        <div class="meta-value">3 consultants. Agency runs toggles.</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Replaces</div>
-        <div class="meta-value">Balsamiq — closed subscription</div>
+        <div class="meta-value">Balsamiq. Lives in Figma.</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Tools</div>
-        <div class="meta-value">Figma, Component Architecture, Visibility Toggling</div>
+        <div class="meta-label">Architecture</div>
+        <div class="meta-value">8 components. 3 fidelities. One instance.</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Stack</div>
+        <div class="meta-value">Figma · Storybook · React · TypeScript · Vite</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Adoption</div>
-        <div class="meta-value">Zero support requests in 6 months</div>
+        <div class="meta-value">No upgrade asks in first 3 months</div>
       </div>
     </div>
 
     <div class="role-lens">
       <span class="lens-tag tag-primary">Design Engineer</span>
       <span class="lens-tag tag-primary">Design Systems</span>
-      <span class="lens-tag tag-secondary">Internal Tooling</span>
-      <span class="lens-tag tag-secondary">Component Architecture</span>
-      <span class="lens-tag tag-secondary">Organizational Change</span>
+      <span class="lens-tag tag-secondary">Figma</span>
+      <span class="lens-tag tag-secondary">Visibility toggles</span>
+      <span class="lens-tag tag-secondary">Downstream consumer</span>
+    </div>
+
+    <div class="persona-orient">
+      <h3>Who this is for</h3>
+      <p><strong>Primary user:</strong> Discovery consultants (legal, legal IT, design tech) running client workshops in Figma.</p>
+      <p><strong>Whose lens:</strong> The product is operated in the room by consultants toggling fidelity with a partner in the meeting. This case is told from the systems engineer who built the library and later ships production UI on 20+ legal platforms — the downstream consumer, not the end client attorney.</p>
     </div>
 
     <div class="cs-section">
-      <h3>The Problem</h3>
-      <p>At Meridian Advisory, three consultants — with backgrounds in law, legal IT, and design technology — produced wireframes as the primary artifact for client discovery sessions. These wireframes went directly into multi-hour client meetings where product requirements were finalized, decisions were made, and scope was locked. The quality and flexibility of those wireframes directly determined how productive those meetings were.</p>
-      <p>The team used Balsamiq. It worked for low-fidelity sketching, but created three compounding problems: wireframes couldn't evolve in complexity during a live meeting, components were rebuilt from scratch for each new client engagement (roughly 60% rework per project), and the tool sat outside Figma — creating a handoff gap between discovery artifacts and production design work.</p>
+      <h3>Opening</h3>
+      <p>Client discovery is where scope locks. Three consultants (law, legal IT, design tech) walked into those rooms with wireframes that could not move. Extra meetings, or a session that never went deep enough.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>The problem</h3>
+      <p>Balsamiq was fine for low-fi sketching. When the review cycle compressed, it could not step from a placeholder grid to "what does overdue look like" to "search across 200 matters" in the same file. High fidelity was worse in a different way: clients obsessed over look, not function. Low fidelity stays a valid tool. The default just cannot be a static polish pass.</p>
+      <p>I also live with the output. I design and develop 20+ legal platforms. A wireframe that cannot hand off is my problem the next week.</p>
     </div>
 
     <div class="callout">
-      <p>"I was designing for myself as the downstream consumer. I understood the consultants' output requirements better than they did — because I lived with the consequences of those outputs every day."</p>
+      <p>Fidelity is a product decision. One Figma frame. Consultants toggle. I consume what they leave.</p>
     </div>
 
     <div class="cs-section">
-      <h3>The Core Design Challenge</h3>
-      <p>The consultants needed a system that could move fluidly across fidelity levels within the same component, in the same file, during a live client meeting. A table might start as a simple placeholder grid, then need to show invoice status indicators when a client asked "what does overdue look like?", then reveal a full filtering panel when the conversation moved to "how would they search across 200 matters?"</p>
-      <p>That range — from bare skeleton to near-production complexity — had to be achievable by consultants with minimal Figma experience and no layer-naming discipline, in real time, without breaking anything.</p>
+      <h3>The product decision</h3>
+      <p>Eight core components. Three fidelity levels in one instance. Toggle layers, do not swap frames. Default low. Step to mid or high when the question needs it. Phase one stops at the eight most-used patterns. Custom components are allowed. If a custom piece shows up on more than one client wireframe, it joins the library.</p>
+      <p>The first pass was too polished. I pulled back color, type, images, and table fidelity so the room stays on structure.</p>
     </div>
 
-    <div class="two-col">
-      <div class="cs-section">
-        <h3>What I Built</h3>
-        <ul class="decisions">
-          <li>A Figma component library built around visibility toggling as the primary interaction model — each component had layered states switchable on or off without creating new components or duplicating frames</li>
-          <li>Images ranging from placeholder rectangles to representative screenshots; text from lorem ipsum to realistic law firm copy; tables from simple grids to full filtering and invoice status variants (red, yellow, green)</li>
-          <li>Deliberately calibrated fidelity — first iteration was too polished and caused clients to give visual feedback instead of functional feedback; pulled back a register to stay in the wireframe register while retaining structural range</li>
-          <li>Component reuse architecture: common enterprise UI patterns (data tables, navigation, matter cards, status pills, filter panels) built once and applicable across any client engagement</li>
-          <li>Introduced across 2–3 working sessions — no written documentation required; system designed to be self-explanatory for users with minimal Figma experience</li>
-        </ul>
-      </div>
+    <div class="callout">
+      <p>Meridian Design System. Multi-fidelity Figma architecture for legal discovery. White-label variants per client brand. Consultancy name anonymized.</p>
+    </div>
 
-      <div class="cs-section">
-        <h3>Areas of Ownership</h3>
-        <div class="lens-breakdown">
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">Design Engineer</span>
-            <span>Architected the full component library in Figma — visibility toggle system, fidelity range per component, layer structure accessible to non-designers. Sole designer and builder throughout.</span>
-          </div>
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">Design Systems</span>
-            <span>Defined the component governance model: what gets built once vs. per-client, how the toggle architecture scales to new component types, and the fidelity calibration that keeps wireframes in the right register for client meetings.</span>
-          </div>
-          <div class="lens-item">
-            <span class="lens-label-pill">Organizational Change</span>
-            <span>Shifted the consulting team's primary artifact from a static Balsamiq deliverable to a live Figma document that could evolve in the room — changing what client meetings could accomplish and shortening the overall project pipeline.</span>
-          </div>
-        </div>
-      </div>
+    <div class="cs-section">
+      <h3>What I built</h3>
+      <ul class="decisions">
+        <li>Figma library with visibility toggles as the interaction model</li>
+        <li>One instance per component: placeholder to status to filter, same file</li>
+        <li>Layer structure consultants can run without naming discipline</li>
+        <li>2 to 3 working sessions so the agency team toggles in client meetings</li>
+        <li>Governance: eight core, custom when needed, promote repeats</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>White-label and platform handoff</h3>
+      <p>The eight components are the stable core; each global firm still needs its own typography, color, and table density. Slot-style variants and token swaps let consultants run discovery in one firm’s brand without forking the library. I also implement downstream on 20+ legal platforms, so the same matter rows, status pills, and billing patterns in wireframes are the components I ship in production.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>Decisions that mattered</h3>
+      <ul class="decisions">
+        <li>I put three fidelities in one instance because rebuilding mid-meeting is how discovery dies when the client asks a deeper question.</li>
+        <li>I capped the library at eight because adoption depends on what consultants remember in the room, not catalog breadth.</li>
+        <li>I train non-designers to run it because the win is repeatable discovery, not a library only I can maintain.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>What I kept and cut</h3>
+      <p><strong>Kept:</strong> toggle architecture, single-instance components, custom-plus-pipeline, hands-on training.</p>
+      <p><strong>Cut:</strong> default high-fi, extra library components in phase one, any pattern that required a designer in every pitch.</p>
     </div>
 
     <div class="cs-interactive-block">
       <div class="cs-interactive-label">The Toggle Architecture</div>
-      <p style="font-size:0.875rem;color:#9ca3af;line-height:1.6;margin-bottom:1.75rem;max-width:620px">Each component carries the full range of complexity in a single Figma frame. Consultants toggle layers — not swap components — to evolve fidelity during a live client conversation.</p>
+      <p style="font-size:0.875rem;color:#9ca3af;line-height:1.6;margin-bottom:1.75rem;max-width:620px">One Figma frame per component. Consultants toggle layers, they do not swap frames. Fidelity steps in the same file while the client is talking.</p>
 
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem">
 
@@ -842,7 +919,7 @@
                 <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fef2f2;color:#dc2626;border-radius:2px">OVERDUE</span>
               </div>
               <div style="background:#f9fafb;border:1px solid #e2e4e9;border-left:3px solid #f59e0b;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.6rem;color:#374151">IP License — TechCorp</span>
+                <span style="font-size:0.6rem;color:#374151">IP License - TechCorp</span>
                 <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fffbeb;color:#d97706;border-radius:2px">DUE SOON</span>
               </div>
             </div>
@@ -854,12 +931,12 @@
 
       <div style="background:#1e2028;border:1px solid #2e3139;border-radius:4px;padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem">
         <div style="font-family:'DM Mono',monospace;font-size:0.58rem;color:#f59e0b;letter-spacing:0.06em;white-space:nowrap">ARCHITECTURE PRINCIPLE</div>
-        <div style="font-size:0.72rem;color:#9ca3af;line-height:1.5">One Figma frame per component. Consultants toggle layers — not swap components. Any fidelity level reachable in under 2 minutes from the same file, during a live client meeting.</div>
+        <div style="font-size:0.72rem;color:#9ca3af;line-height:1.5">One Figma frame per component. Consultants toggle layers, they do not swap frames. Any fidelity from the same file, in the meeting.</div>
       </div>
 
       <div style="margin-top:1.5rem">
         <div class="cs-interactive-label" style="margin-bottom:0.5rem">Interactive Artifacts</div>
-        <div class="cs-interactive-desc">Explore all eight components across three fidelity levels — matter table, invoice table, time entry calendar, timekeeper dashboard, news, leadership message, key documents, and key contacts. Toggle between Low, Mid, and High to see exactly what layers the consultants switched during live client meetings.</div>
+        <div class="cs-interactive-desc">Explore all eight components across three fidelity levels: matter table, invoice table, time entry calendar, timekeeper dashboard, news, leadership message, key documents, and key contacts. Toggle Low, Mid, and High to see the layers consultants switch in a live meeting. High-fidelity table headers use <strong>i</strong> icons for billing and activity definitions.</div>
         <div class="cs-interactive-buttons">
           <a class="cs-interactive-btn cs-interactive-btn-primary" href="meridian_explorer_sigform.html" target="_blank">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -871,27 +948,26 @@
     </div>
 
     <div class="cs-section">
-      <h3>Outcome</h3>
-      <p>The system has been in continuous use for six months with zero support requests — the clearest possible signal that the design was right for the users. Component build time dropped from one hour to two minutes. Moving a standard platform wireframe from low to high fidelity dropped from eight hours to one hour. Component reuse across client engagements increased by approximately 40%, and the shorter review cycle between wireframe sign-off and dev handoff reduced the pipeline by approximately 25%.</p>
-      <p>The Balsamiq subscription was eliminated at no additional cost — the system runs entirely within Figma, which the team already licensed. But the more significant change was organizational: the consultants shifted from treating wireframes as static pre-meeting deliverables to using them as live instruments that could evolve in the room. That shift changed what client meetings could accomplish — and compressed the time between discovery and development handoff in ways that benefited every engagement downstream.</p>
+      <h3>Proof</h3>
+      <p>Branding the eight instead of rebuilding one-offs cut about 97% of that time. Taking a platform wireframe from low to high dropped from about eight hours to one. No requests to upgrade or modify the set in the first three months. The explorer shows the full toggle range. Live pitches stay scoped to the meeting. A later Storybook per client brand is separate. It is not the pitch library.</p>
     </div>
 
     <div class="metrics">
       <div class="metric">
-        <div class="metric-value">97%</div>
-        <div class="metric-label">Reduction in Component Build Time (1hr → 2min)</div>
+        <div class="metric-value">8</div>
+        <div class="metric-label">Core components. Three fidelities. One instance.</div>
       </div>
       <div class="metric">
-        <div class="metric-value">8→1hr</div>
-        <div class="metric-label">Full Platform Fidelity Evolution</div>
+        <div class="metric-value">~97%</div>
+        <div class="metric-label">Less branding time vs one-off rebuilds</div>
       </div>
       <div class="metric">
-        <div class="metric-value">40%</div>
-        <div class="metric-label">Increase in Component Reuse Across Clients</div>
+        <div class="metric-value">8h→1h</div>
+        <div class="metric-label">Platform wireframe, low to high</div>
       </div>
       <div class="metric">
-        <div class="metric-value">25%</div>
-        <div class="metric-label">Reduction in Pipeline — Wireframe to Dev Handoff</div>
+        <div class="metric-value">3 mo</div>
+        <div class="metric-label">No upgrade or modification asks</div>
       </div>
     </div>
 

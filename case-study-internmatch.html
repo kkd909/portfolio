@@ -149,8 +149,10 @@
   /* MAIN */
   main {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 var(--page-gutter-x) 6rem;
+    overflow-x: hidden;
   }
 
   /* CASE STUDY */
@@ -270,6 +272,48 @@
     border-color: #e2e4e9;
   }
 
+  .persona-orient {
+    margin-bottom: 2.5rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--cs-accent-soft);
+    border: 1px solid var(--cs-accent-mid);
+    border-left: 3px solid var(--cs-accent);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .persona-orient h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-accent-text);
+    margin-bottom: 0.65rem;
+  }
+
+  .persona-orient p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-orient p:last-child { margin-bottom: 0; }
+
+  .cs-product-hero {
+    margin: 0 0 2.75rem;
+    background: #111420;
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .cs-product-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* CONTENT SECTIONS */
   .cs-section {
     margin-bottom: 2.5rem;
@@ -291,6 +335,7 @@
     font-size: 0.975rem;
     line-height: 1.8;
     margin-bottom: 0.75rem;
+    overflow-wrap: break-word;
   }
 
   .cs-section p:last-child { margin-bottom: 0; }
@@ -298,7 +343,7 @@
   /* TWO COLUMN */
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     margin-bottom: 2.5rem;
   }
@@ -321,6 +366,7 @@
     font-size: 1.15rem;
     line-height: 1.5;
     color: var(--ink);
+    max-width: none;
   }
 
   /* OUTCOME METRICS */
@@ -367,9 +413,8 @@
   }
 
   .decisions li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: 0.75rem;
+    position: relative;
+    padding-left: 2.25rem;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #2a2520;
@@ -377,9 +422,16 @@
 
   .decisions li::before {
     content: '→';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.5rem;
     color: var(--cs-accent-text);
     font-family: 'IBM Plex Mono', monospace;
-    margin-top: 0.1rem;
+  }
+
+  .two-col .cs-section {
+    min-width: 0;
   }
 
   /* ROLE LENS BREAKDOWN */
@@ -527,10 +579,13 @@
   /* INTERACTIVE ARTIFACT BLOCK */
   .cs-interactive-block {
     margin-top: 2rem;
+    margin-bottom: 2.5rem;
     padding: 1.5rem;
     background: var(--ink);
     border-radius: 4px;
     border-left: 3px solid var(--cs-accent);
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .cs-interactive-label {
@@ -543,11 +598,12 @@
   }
 
   .cs-interactive-desc {
-    font-size: 0.875rem;
+    font-size: 0.975rem;
     color: #9ca3af;
-    line-height: 1.6;
+    line-height: 1.8;
     margin-bottom: 1.25rem;
-    max-width: 640px;
+    max-width: none;
+    width: 100%;
   }
 
   .cs-interactive-buttons {
@@ -675,7 +731,7 @@
 <header class="dd-header">
   <div>
     <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · interface.build · 01 — AI Career Matching</div>
+    <div class="dd-meta">Case study deep dive · interface.build · 06 — InternMatch</div>
   </div>
   <div class="dd-nav">
     <a class="dd-link" href="index.html">← portfolio home</a>
@@ -687,18 +743,19 @@
 <section class="case-study" id="cs1">
 
     <div class="eyebrow">
-      <span class="cs-number">01 / 03</span>
-      <span class="cs-status">Confidential — EdTech</span>
+      <span class="cs-number">06 / 06</span>
+      <span class="cs-status">Seed-Stage EdTech (anonymized)</span>
     </div>
 
-    <h2>Translating an <em>Abstract AI Model</em><br>into an Investor-Ready Product</h2>
-    <p class="cs-subtitle">AI-Driven Career Matching Platform — Seed-Stage EdTech (Confidential)</p>
+    <figure class="cs-product-hero">
+      <img src="assets/work/internmatch.png" alt="InternMatch — placeability scores and intern matching" width="1600" height="900" loading="lazy" decoding="async">
+    </figure>
 
     <div class="nda-badge">⬡ Client details anonymized per NDA</div>
 
     <div class="meta-grid">
       <div class="meta-item">
-        <div class="meta-label">Role</div>
+        <div class="meta-label">My Role</div>
         <div class="meta-value">Sole UX Designer</div>
       </div>
       <div class="meta-item">
@@ -710,8 +767,8 @@
         <div class="meta-value">CEO, 2 Data Scientists, Developer</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Tools</div>
-        <div class="meta-value">Figma, User Flow Mapping, Design System</div>
+        <div class="meta-label">Stack</div>
+        <div class="meta-value">Figma · Design system · Live-data UI for investor demos</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Outcome</div>
@@ -725,6 +782,12 @@
       <span class="lens-tag tag-secondary">Design System Architecture</span>
       <span class="lens-tag tag-secondary">ML Interface Design</span>
       <span class="lens-tag tag-secondary">Multi-Role Data Modeling</span>
+    </div>
+
+    <div class="persona-orient">
+      <h3>Who this is for</h3>
+      <p><strong>Primary user:</strong> College career services (MVP buyer) demonstrating graduate outcomes to leadership and investors; students and enterprise recruiters are in the model but not the hero of v1.</p>
+      <p><strong>Whose lens:</strong> The narrative follows the career services lead in a demo — making probabilistic placement scores legible without overclaiming certainty. Students and hiring orgs informed IA; the shipped MVP optimized for the investor-ready walkthrough with live data.</p>
     </div>
 
     <div class="cs-section">
@@ -743,29 +806,39 @@
       <p>The secondary challenge: the interface had to work with live data from day one. Investor demos used real pilot data, not prototyped placeholders. Filter changes had to return meaningful, real results — not simulated ones.</p>
     </div>
 
+    <div class="callout">
+      <p>AI-Driven Career Matching Platform — Seed-Stage EdTech (anonymized)</p>
+    </div>
+
     <div class="two-col">
       <div class="cs-section">
-        <h3>Key Design Decisions</h3>
+        <h3>Decisions that mattered</h3>
         <ul class="decisions">
-          <li>Translated user testing data, data scientist algorithms, user and business needs into a clear, appealing interface that conveyed the platform's value to investors</li>
-          <li>Built complete design system with tokens and components transferred directly to the development team; designed live data interface architecture</li>
-          <li>Translated ML model outputs into interface display logic — defining how match scores, confidence levels, and ranking signals surface through search results and filter interactions</li>
-          <li>Designed role-specific views for colleges (outcomes-focused, primary customer), enterprise hiring organizations (candidate pool-focused), and students (opportunity-focused) from a single shared design system</li>
-          <li>Coordinated directly with data scientists to understand model confidence ranges and designed UI states that communicated uncertainty honestly</li>
+          <li>I split one probabilistic score into three role-specific views because colleges, employers, and students each need a different next action from the same number.</li>
+          <li>I kept adjacent matches visible because the algorithm's value was in non-obvious fits a recruiter would otherwise skip, not in ranking the top match louder.</li>
+          <li>I built the investor demo on live pilot data because a placeholder dataset would have collapsed the moment someone asked how placement actually behaved.</li>
         </ul>
       </div>
 
       <div class="cs-section">
-        <h3>Areas of Ownership</h3>
-        <div class="lens-breakdown">
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">Product Designer</span>
-            <span>Translated user testing data, data scientist algorithms, user and business needs into a clear, appealing interface that conveyed the platform's value to investors. Designed role-specific views for colleges, hiring organizations, and students from a single shared design system.</span>
-          </div>
-          <div class="lens-item">
-            <span class="lens-label-pill pill-primary">Design Engineer</span>
-            <span>Built complete design system with tokens and components transferred directly to the development team. Designed live data interface architecture. Translated ML model outputs into interface display logic — defining how match scores, confidence levels, and ranking signals surface through search results and filter interactions.</span>
-          </div>
+        <h3>What I kept and cut</h3>
+        <ul class="decisions">
+          <li><strong>Kept:</strong> one data model, three reading surfaces, live data in the demo path, UI states that communicate model uncertainty honestly.</li>
+          <li><strong>Cut:</strong> a single generic score screen and any UI that implied certainty the algorithm did not have.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h3>Areas of Ownership</h3>
+      <div class="lens-breakdown">
+        <div class="lens-item">
+          <span class="lens-label-pill pill-primary">Product Designer</span>
+          <span>Owned role-specific views for colleges, hiring organizations, and students from one data model, and the demo narrative that closed seed funding.</span>
+        </div>
+        <div class="lens-item">
+          <span class="lens-label-pill pill-primary">Design Engineer</span>
+          <span>Built the design system and live-data interface architecture; translated ML outputs into display logic for scores, confidence, and adjacent matches.</span>
         </div>
       </div>
     </div>
@@ -1042,7 +1115,7 @@
       </div>
 
       <div class="cs-interactive-label" style="margin-bottom:0.5rem">Interactive Artifacts</div>
-      <div class="cs-interactive-desc">Explore the full design system including the live desktop/mobile toggle in the student view, role-based token switching, and three-view data model.</div>
+      <div class="cs-interactive-desc">Explore the full design system including the live desktop/mobile toggle in the student view, role-based token switching, and three-view data model. Table headers and KPIs use <strong>i</strong> icons for match and signal definitions.</div>
       <div class="cs-interactive-buttons">
         <a class="cs-interactive-btn cs-interactive-btn-primary" href="internmatch_explorer_sigform.html" target="_blank">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>

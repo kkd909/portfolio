@@ -27,12 +27,13 @@
   --dark-cloud: #E8EAF2;
   --tag-cobalt-text: #1C2E7A;
   --tag-violet-text: #2E1A7A;
-  /* component accent */
-  --accent: var(--cobalt);
-  --accent-soft: var(--cobalt-tint);
-  --accent-mid: #C5D2F5;
-  --accent-text: var(--tag-cobalt-text);
-  --accent-dark: #0D1A4A;
+  /* CS6 amber — same tokens as case-study-meridian.html #cs6 */
+  --accent:      #f59e0b;
+  --accent-soft: #fffbeb;
+  --accent-mid:  #fde68a;
+  --accent-text: #92400e;
+  --accent-dark: #451a03;
+  --explorer-sidebar-w: 220px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +44,7 @@ body {
   color: var(--ink);
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
 }
 
 /* ── HEADER ── */
@@ -64,7 +65,7 @@ body {
   letter-spacing: -0.02em;
   color: var(--dark-cloud);
 }
-.wordmark .plus { color: var(--violet-light); }
+.wordmark .plus { color: var(--accent); }
 .page-subtitle {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.62rem;
@@ -84,7 +85,7 @@ body {
   border-radius: 2px;
   transition: all 0.2s;
 }
-.back-link:hover { color: var(--cobalt-light); border-color: var(--cobalt-light); }
+.back-link:hover { color: var(--accent); border-color: var(--accent); }
 
 .header-nav-links {
   display: flex;
@@ -130,14 +131,14 @@ body {
   white-space: nowrap;
 }
 .fidelity-btn:hover { color: var(--dark-cloud); }
-.fidelity-btn.active { color: var(--dark-cloud); border-bottom-color: var(--cobalt-light); font-weight: 500; }
+.fidelity-btn.active { color: var(--dark-cloud); border-bottom-color: var(--accent); font-weight: 500; }
 .fidelity-dot {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--dark-border);
   display: inline-block; margin-right: 0.5rem;
   transition: background 0.2s;
 }
-.fidelity-btn.active .fidelity-dot { background: var(--cobalt-light); }
+.fidelity-btn.active .fidelity-dot { background: var(--accent); }
 .fidelity-spacer { flex: 1; }
 .fidelity-legend {
   font-family: 'IBM Plex Mono', monospace;
@@ -175,7 +176,7 @@ body {
   gap: 0.5rem;
 }
 .comp-item:hover { background: #1A1E30; }
-.comp-item.active { background: #0D1A4A; border-left-color: var(--cobalt-light); }
+.comp-item.active { background: var(--accent-dark); border-left-color: var(--accent); }
 .comp-icon { font-size: 0.75rem; width: 18px; text-align: center; flex-shrink: 0; }
 .comp-name { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--dark-mist); line-height: 1.3; }
 .comp-item.active .comp-name { color: var(--dark-cloud); }
@@ -198,7 +199,7 @@ body {
 .panel-eyebrow {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.55rem;
-  color: var(--tag-cobalt-text);
+  color: var(--accent-text);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.15rem;
@@ -218,8 +219,8 @@ body {
   font-weight: 500;
 }
 .badge-lo { background: var(--dove); color: var(--ash); border: 1px solid var(--slate); }
-.badge-mid { background: var(--cobalt-tint); color: var(--tag-cobalt-text); border: 1px solid var(--accent-mid); }
-.badge-hi { background: var(--cobalt); color: white; border: 1px solid var(--cobalt); }
+.badge-mid { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-mid); }
+.badge-hi { background: var(--accent); color: #111420; border: 1px solid var(--accent); }
 
 .panel-body {
   flex: 1;
@@ -268,7 +269,7 @@ body {
 .pill-red   { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
 .pill-amber { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
 .pill-green { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
-.pill-blue  { background: var(--cobalt-tint); color: var(--tag-cobalt-text); border: 1px solid var(--accent-mid); }
+.pill-blue  { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-mid); }
 .pill-gray  { background: var(--fog); color: var(--ash); border: 1px solid var(--dove); }
 
 /* Table */
@@ -286,10 +287,10 @@ body {
 }
 .comp-table td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--fog); color: var(--ink); vertical-align: middle; }
 .comp-table tr:last-child td { border-bottom: none; }
-.comp-table tr:hover td { background: var(--cobalt-tint); }
+.comp-table tr:hover td { background: var(--accent-soft); }
 .matter-id { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--slate); }
 .sparkline { display: flex; align-items: flex-end; gap: 1px; height: 16px; }
-.spark-bar { width: 3px; background: var(--cobalt); border-radius: 1px; }
+.spark-bar { width: 3px; background: var(--accent); border-radius: 1px; }
 
 /* Calendar */
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
@@ -299,13 +300,13 @@ body {
 .cal-day.lo { background: var(--dove); color: var(--slate); }
 .cal-day.ok { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
 .cal-day.missing { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
-.cal-day.today { background: var(--cobalt); color: white; font-weight: 700; }
+.cal-day.today { background: var(--accent); color: #111420; font-weight: 700; }
 .cal-day.weekend { background: var(--fog); color: var(--dove); }
 
 /* News */
 .news-card { border: 1px solid var(--dove); border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem; }
 .news-body { padding: 0.6rem 0.75rem; }
-.news-cat { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; color: var(--tag-cobalt-text); background: var(--cobalt-tint); border-radius: 2px; padding: 0.06rem 0.3rem; display: inline-block; margin-bottom: 0.25rem; }
+.news-cat { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; color: var(--accent-text); background: var(--accent-soft); border-radius: 2px; padding: 0.06rem 0.3rem; display: inline-block; margin-bottom: 0.25rem; }
 .news-title { font-size: 0.78rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; line-height: 1.3; }
 .news-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--slate); }
 
@@ -324,7 +325,7 @@ body {
 .doc-item:last-child { border-bottom: none; }
 .doc-icon { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; flex-shrink: 0; }
 .doc-pdf { background: #FEF2F2; color: #DC2626; }
-.doc-word { background: var(--cobalt-tint); color: var(--tag-cobalt-text); }
+.doc-word { background: var(--accent-soft); color: var(--accent-text); }
 .doc-xls { background: #F0FDF4; color: #16A34A; }
 .doc-name { font-size: 0.7rem; font-weight: 500; color: var(--ink); }
 .doc-meta { font-size: 0.58rem; color: var(--slate); }
@@ -336,7 +337,7 @@ body {
 .contact-role { font-size: 0.58rem; color: var(--slate); }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; margin-left: auto; flex-shrink: 0; }
 .status-green { background: #22C55E; }
-.status-amber { background: var(--cobalt-light); }
+.status-amber { background: var(--accent); }
 .status-gray { background: var(--dove); }
 
 /* Timekeeper */
@@ -351,21 +352,21 @@ body {
 /* Filter bar */
 .filter-bar { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; align-items: center; flex-wrap: wrap; }
 .filter-chip { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; padding: 0.2rem 0.5rem; border-radius: 2px; border: 1px solid var(--dove); background: white; color: var(--ash); cursor: pointer; }
-.filter-chip.active { background: var(--cobalt-tint); border-color: var(--accent-mid); color: var(--tag-cobalt-text); }
+.filter-chip.active { background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent-text); }
 .search-box { flex: 1; min-width: 120px; border: 1px solid var(--dove); border-radius: 2px; padding: 0.2rem 0.5rem; font-size: 0.62rem; color: var(--ash); font-family: 'IBM Plex Mono', monospace; background: white; }
 
 /* ── ANNOTATION PANEL ── */
 .annotation-panel { display: flex; flex-direction: column; gap: 0.75rem; }
-.ann-heading { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--tag-cobalt-text); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.15rem; }
-.ann-card { background: white; border: 1px solid var(--dove); border-left: 2px solid var(--cobalt); border-radius: 3px; padding: 0.6rem 0.75rem; }
-.ann-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--tag-cobalt-text); background: var(--cobalt-tint); border-radius: 2px; padding: 0.06rem 0.28rem; display: inline-block; margin-bottom: 0.25rem; }
+.ann-heading { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--accent-text); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.15rem; }
+.ann-card { background: white; border: 1px solid var(--dove); border-left: 2px solid var(--accent); border-radius: 3px; padding: 0.6rem 0.75rem; }
+.ann-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--accent-text); background: var(--accent-soft); border-radius: 2px; padding: 0.06rem 0.28rem; display: inline-block; margin-bottom: 0.25rem; }
 .ann-text { font-size: 0.72rem; color: var(--ash); line-height: 1.55; }
 .ann-text strong { color: var(--ink); }
 
-.toggle-legend { background: var(--dark-void); border: 1px solid var(--dark-border); border-left: 2px solid var(--cobalt-light); border-radius: 3px; padding: 0.6rem 0.75rem; }
-.toggle-legend-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--cobalt-light); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.toggle-legend { background: var(--dark-void); border: 1px solid var(--dark-border); border-left: 2px solid var(--accent); border-radius: 3px; padding: 0.6rem 0.75rem; }
+.toggle-legend-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.35rem; }
 .toggle-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
-.toggle-key { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: #C5D2F5; min-width: 60px; }
+.toggle-key { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; color: var(--accent-mid); min-width: 60px; }
 .toggle-val { font-size: 0.62rem; color: var(--dark-mist); }
 
 @media (max-width: 900px) {
@@ -378,6 +379,13 @@ body {
   :root { --page-gutter-x: 1.5rem !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/explorer-chrome.css">
+<link rel="stylesheet" href="assets/explorer-metric-tips.css">
+<link rel="stylesheet" href="assets/explorer-attention-ctas.css">
+<script src="assets/explorer-segment.js"></script>
+<script src="assets/explorer-embed.js"></script>
+<script src="assets/explorer-metric-tips.js"></script>
+<script src="assets/explorer-attention-ctas.js"></script>
 </head>
 <body>
 
@@ -392,14 +400,9 @@ body {
   </div>
 </header>
 
-<nav class="fidelity-nav">
-  <span class="fidelity-label">Fidelity</span>
-  <button class="fidelity-btn active" onclick="setFidelity('lo')" id="flo"><span class="fidelity-dot"></span>Low — skeleton</button>
-  <button class="fidelity-btn" onclick="setFidelity('mid')" id="fmid"><span class="fidelity-dot"></span>Mid — structured</button>
-  <button class="fidelity-btn" onclick="setFidelity('hi')" id="fhi"><span class="fidelity-dot"></span>High — full feature</button>
-  <div class="fidelity-spacer"></div>
-  <span class="fidelity-legend">← toggle layers, not components</span>
-</nav>
+<div class="embed-strip">
+  <a href="meridian_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer ↗</a>
+</div>
 
 <div class="main">
   <aside class="comp-sidebar">
@@ -441,12 +444,24 @@ body {
   </aside>
 
   <main class="content">
+    <div class="explorer-product-brand">Meridian <span class="brand-accent">Advisory</span></div>
+
+    <div class="view-bar">
+      <span class="view-label">Fidelity view</span>
+      <div class="segment-slider" id="fidelitySlider" style="--segment-count: 3" role="group" aria-label="Fidelity view">
+        <span class="segment-slider-thumb" aria-hidden="true"></span>
+        <button type="button" class="segment-slider-btn active" onclick="setFidelity('lo')" id="flo" aria-pressed="true">Low — skeleton</button>
+        <button type="button" class="segment-slider-btn" onclick="setFidelity('mid')" id="fmid" aria-pressed="false">Mid — structured</button>
+        <button type="button" class="segment-slider-btn" onclick="setFidelity('hi')" id="fhi" aria-pressed="false">High — full feature</button>
+      </div>
+      <span class="view-bar-extras" style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--muted);letter-spacing:0.04em;">Layers, not components</span>
+    </div>
 
     <!-- MATTER TABLE -->
     <div class="comp-panel active" id="panel-matter">
       <div class="panel-header">
         <div><div class="panel-eyebrow">Matter Management · Work Queue</div><div class="panel-title">Matter Table</div></div>
-        <span class="fidelity-badge badge-lo" id="badge-matter">Low Fidelity</span>
+        <span class="metric-tip metric-tip--pill"><span class="fidelity-badge badge-lo" id="badge-matter">Low Fidelity</span><button type="button" class="metric-tip-trigger" aria-label="Define Fidelity level">i</button><span class="metric-tip-body" role="tooltip">Wireframe depth for this component preview — toggle Low, Mid, or High in the bar above.</span></span>
       </div>
       <div class="panel-body">
         <div>
@@ -466,9 +481,9 @@ body {
                 <thead><tr><th>Matter ID</th><th>Matter Name</th><th>Type</th><th>Status</th><th>Due</th></tr></thead>
                 <tbody>
                   <tr><td><span class="matter-id">M-2024-0892</span></td><td>Richardson v. Apex Holdings</td><td>Contract Review</td><td><span class="pill pill-blue">IN PROGRESS</span></td><td>Jan 28</td></tr>
-                  <tr><td><span class="matter-id">M-2024-0891</span></td><td>Westbrook Acquisition</td><td>Due Diligence</td><td><span class="pill pill-amber">PENDING REVIEW</span></td><td>Jan 29</td></tr>
+                  <tr><td><span class="matter-id">M-2024-0891</span></td><td>Westbrook Acquisition</td><td>Due Diligence</td><td><span class="pill pill-amber">PENDING REVIEW</span><br><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Review aging →</button></td><td>Jan 29</td></tr>
                   <tr><td><span class="matter-id">M-2024-0889</span></td><td>IP License — TechCorp</td><td>Contract Draft</td><td><span class="pill pill-blue">IN PROGRESS</span></td><td>Jan 30</td></tr>
-                  <tr><td><span class="matter-id">M-2024-0887</span></td><td>Employment Dispute - Harris</td><td>Litigation</td><td><span class="pill pill-red">ACTION NEEDED</span></td><td>Feb 1</td></tr>
+                  <tr><td><span class="matter-id">M-2024-0887</span></td><td>Employment Dispute - Harris</td><td>Litigation</td><td><span class="pill pill-red">ACTION NEEDED</span><br><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Prepare comms →</button></td><td>Feb 1</td></tr>
                 </tbody>
               </table>
             </div>
@@ -481,11 +496,11 @@ body {
                 <span class="filter-chip">Due Diligence</span>
               </div>
               <table class="comp-table">
-                <thead><tr><th>Matter ID</th><th>Matter Name</th><th>Type</th><th>Status</th><th>Assigned</th><th>Due</th><th>Invoice Age</th><th>Activity</th></tr></thead>
+                <thead><tr><th>Matter ID</th><th>Matter Name</th><th>Type</th><th>Status</th><th>Assigned</th><th>Due</th><th><span class="metric-tip"><span class="metric-tip-label">Invoice Age</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice Age">i</button><span class="metric-tip-body" role="tooltip">Days since invoice issued for linked matter billing.</span></span></th><th><span class="metric-tip"><span class="metric-tip-label">Activity</span><button type="button" class="metric-tip-trigger" aria-label="Define Activity">i</button><span class="metric-tip-body" role="tooltip">Recent matter activity intensity over the last intervals.</span></span></th></tr></thead>
                 <tbody>
                   <tr><td><span class="matter-id">M-2024-0892</span></td><td>Richardson v. Apex Holdings</td><td>Contract Review</td><td><span class="pill pill-blue">IN PROGRESS</span></td><td>J. Donovan</td><td>Jan 28</td><td><span class="pill pill-gray">12 days</span></td><td><div class="sparkline"><div class="spark-bar" style="height:8px"></div><div class="spark-bar" style="height:12px"></div><div class="spark-bar" style="height:6px"></div><div class="spark-bar" style="height:14px"></div><div class="spark-bar" style="height:10px"></div></div></td></tr>
-                  <tr><td><span class="matter-id">M-2024-0891</span></td><td>Westbrook Acquisition</td><td>Due Diligence</td><td><span class="pill pill-amber">PENDING REVIEW</span></td><td>S. Patel</td><td>Jan 29</td><td><span class="pill pill-amber">43 days</span></td><td><div class="sparkline"><div class="spark-bar" style="height:14px;background:#d97706"></div><div class="spark-bar" style="height:4px;background:#d97706"></div><div class="spark-bar" style="height:2px;background:#d97706"></div></div></td></tr>
-                  <tr><td><span class="matter-id">M-2024-0887</span></td><td>Employment Dispute - Harris</td><td>Litigation</td><td><span class="pill pill-red">ACTION NEEDED</span></td><td>J. Donovan</td><td>Feb 1</td><td><span class="pill pill-red">90+ days</span></td><td><div class="sparkline"><div class="spark-bar" style="height:10px;background:#dc2626"></div><div class="spark-bar" style="height:3px;background:#dc2626"></div><div class="spark-bar" style="height:1px;background:#dc2626"></div></div></td></tr>
+                  <tr><td><span class="matter-id">M-2024-0891</span></td><td>Westbrook Acquisition</td><td>Due Diligence</td><td><span class="pill pill-amber">PENDING REVIEW</span><br><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Review aging →</button></td><td>S. Patel</td><td>Jan 29</td><td><span class="pill pill-amber">43 days</span></td><td><div class="sparkline"><div class="spark-bar" style="height:14px;background:#d97706"></div><div class="spark-bar" style="height:4px;background:#d97706"></div><div class="spark-bar" style="height:2px;background:#d97706"></div></div></td></tr>
+                  <tr><td><span class="matter-id">M-2024-0887</span></td><td>Employment Dispute - Harris</td><td>Litigation</td><td><span class="pill pill-red">ACTION NEEDED</span><br><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Prepare comms →</button></td><td>J. Donovan</td><td>Feb 1</td><td><span class="pill pill-red">90+ days</span></td><td><div class="sparkline"><div class="spark-bar" style="height:10px;background:#dc2626"></div><div class="spark-bar" style="height:3px;background:#dc2626"></div><div class="spark-bar" style="height:1px;background:#dc2626"></div></div></td></tr>
                 </tbody>
               </table>
             </div>
@@ -506,7 +521,7 @@ body {
           </div>
           <div class="ann-card">
             <div class="ann-tag">Fidelity range</div>
-            <div class="ann-text">Low: layout and proportions only. Mid: real matter names — client can validate the data model. High: filters, invoice aging, and activity sparklines appear when client asks "how would they sort or search?"</div>
+            <div class="ann-text" id="fidelity-range-matter">Layout and proportions only.</div>
           </div>
         </div>
       </div>
@@ -534,8 +549,8 @@ body {
               <table class="comp-table">
                 <thead><tr><th>Invoice #</th><th>Client</th><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="matter-id">INV-2024-441</span></td><td>Apex Holdings</td><td>$48,200</td><td>Dec 15</td><td><span class="pill pill-red">OVERDUE</span></td></tr>
-                  <tr><td><span class="matter-id">INV-2024-438</span></td><td>Westbrook LLC</td><td>$31,500</td><td>Jan 5</td><td><span class="pill pill-amber">DUE SOON</span></td></tr>
+                  <tr><td><span class="matter-id">INV-2024-441</span></td><td>Apex Holdings</td><td>$48,200</td><td>Dec 15</td><td><div class="exp-tile"><span class="pill pill-red">OVERDUE</span><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Prepare comms →</button></div></td></tr>
+                  <tr><td><span class="matter-id">INV-2024-438</span></td><td>Westbrook LLC</td><td>$31,500</td><td>Jan 5</td><td><div class="exp-tile"><span class="pill pill-amber">DUE SOON</span><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Send reminder →</button></div></td></tr>
                   <tr><td><span class="matter-id">INV-2024-435</span></td><td>TechCorp</td><td>$22,800</td><td>Jan 28</td><td><span class="pill pill-blue">SENT</span></td></tr>
                   <tr><td><span class="matter-id">INV-2024-431</span></td><td>Harris Group</td><td>$15,400</td><td>Feb 10</td><td><span class="pill pill-green">PAID</span></td></tr>
                 </tbody>
@@ -545,14 +560,14 @@ body {
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:0.75rem">
                 <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:3px;padding:0.5rem;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;color:#DC2626;font-weight:500">$48K</div><div style="font-size:0.58rem;color:#DC2626">90+ days overdue</div></div>
                 <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:3px;padding:0.5rem;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;color:#D97706;font-weight:500">$31K</div><div style="font-size:0.58rem;color:#D97706">Due this week</div></div>
-                <div style="background:var(--cobalt-tint);border:1px solid var(--accent-mid);border-radius:3px;padding:0.5rem;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;color:var(--cobalt);font-weight:500">$22K</div><div style="font-size:0.58rem;color:var(--cobalt)">Sent — pending</div></div>
+                <div style="background:var(--accent-soft);border:1px solid var(--accent-mid);border-radius:3px;padding:0.5rem;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;color:var(--accent);font-weight:500">$22K</div><div style="font-size:0.58rem;color:var(--accent)">Sent — pending</div></div>
                 <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:3px;padding:0.5rem;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;color:#16A34A;font-weight:500">$15K</div><div style="font-size:0.58rem;color:#16A34A">Paid this month</div></div>
               </div>
               <table class="comp-table">
                 <thead><tr><th>Invoice #</th><th>Client</th><th>Amount</th><th>Age</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="matter-id">INV-2024-441</span></td><td>Apex Holdings</td><td style="font-weight:600">$48,200</td><td><span class="pill pill-red">90+ days</span></td><td><span class="pill pill-red">OVERDUE</span></td><td><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#DC2626;cursor:pointer">Prepare comms →</span></td></tr>
-                  <tr><td><span class="matter-id">INV-2024-438</span></td><td>Westbrook LLC</td><td style="font-weight:600">$31,500</td><td><span class="pill pill-amber">31 days</span></td><td><span class="pill pill-amber">DUE SOON</span></td><td><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#D97706;cursor:pointer">Send reminder →</span></td></tr>
+                  <tr><td><span class="matter-id">INV-2024-441</span></td><td>Apex Holdings</td><td style="font-weight:600">$48,200</td><td><span class="pill pill-red">90+ days</span></td><td><span class="pill pill-red">OVERDUE</span></td><td><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Prepare comms →</button></td></tr>
+                  <tr><td><span class="matter-id">INV-2024-438</span></td><td>Westbrook LLC</td><td style="font-weight:600">$31,500</td><td><span class="pill pill-amber">31 days</span></td><td><span class="pill pill-amber">DUE SOON</span></td><td><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'invoice')">Send reminder →</button></td></tr>
                   <tr><td><span class="matter-id">INV-2024-435</span></td><td>TechCorp</td><td>$22,800</td><td><span class="pill pill-gray">12 days</span></td><td><span class="pill pill-blue">SENT</span></td><td>—</td></tr>
                 </tbody>
               </table>
@@ -612,7 +627,7 @@ body {
               <div style="display:flex;gap:0.75rem;margin-top:0.6rem;align-items:center">
                 <div style="display:flex;align-items:center;gap:0.25rem"><div style="width:10px;height:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:2px"></div><span style="font-size:0.6rem;color:var(--slate)">Time entered</span></div>
                 <div style="display:flex;align-items:center;gap:0.25rem"><div style="width:10px;height:10px;background:#FEF2F2;border:1px solid #FECACA;border-radius:2px"></div><span style="font-size:0.6rem;color:var(--slate)">Missing entry</span></div>
-                <div style="display:flex;align-items:center;gap:0.25rem"><div style="width:10px;height:10px;background:var(--cobalt);border-radius:2px"></div><span style="font-size:0.6rem;color:var(--slate)">Today</span></div>
+                <div style="display:flex;align-items:center;gap:0.25rem"><div style="width:10px;height:10px;background:var(--accent);border-radius:2px"></div><span style="font-size:0.6rem;color:var(--slate)">Today</span></div>
               </div>
             </div>
             <div class="canvas-inner" id="calendar-hi" style="display:none">
@@ -632,9 +647,12 @@ body {
                 <div class="cal-day ok">21</div><div class="cal-day ok">22</div><div class="cal-day ok">23</div><div class="cal-day ok">24</div><div class="cal-day today">25</div><div class="cal-day weekend">26</div><div class="cal-day weekend">27</div>
                 <div class="cal-day ok">28</div>
               </div>
-              <div style="margin-top:0.6rem;padding:0.5rem 0.6rem;background:#FEF2F2;border:1px solid #FECACA;border-radius:3px;display:flex;align-items:center;gap:0.5rem">
-                <span style="color:#DC2626;font-size:0.75rem">⚠</span>
-                <span style="font-size:0.65rem;color:#DC2626">Time entries missing for Jan 9 and Jan 17. Submit before billing close on Jan 31.</span>
+              <div style="margin-top:0.6rem;padding:0.5rem 0.6rem;background:#FEF2F2;border:1px solid #FECACA;border-radius:3px;display:flex;flex-direction:column;align-items:flex-start;gap:0.35rem" class="exp-tile">
+                <div style="display:flex;align-items:center;gap:0.5rem">
+                  <span style="color:#DC2626;font-size:0.75rem">⚠</span>
+                  <span style="font-size:0.65rem;color:#DC2626">Time entries missing for Jan 9 and Jan 17. Submit before billing close on Jan 31.</span>
+                </div>
+                <button type="button" class="exp-cta" onclick="meridianCompCta(event, 'timekeeper')">Fill missing entries →</button>
               </div>
             </div>
           </div>
@@ -707,8 +725,8 @@ body {
                 </div>
                 <div style="background:white">
                   <div class="tkpr-row"><div style="font-size:0.68rem;font-weight:500;display:flex;align-items:center;gap:0.4rem">J. Donovan <span style="font-size:0.5rem;color:var(--slate)">Partner</span></div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell ok">8.0h</div><div class="tkpr-cell ok">7.2h</div><div class="tkpr-cell ok">8.5h</div><div class="tkpr-cell ok">7.0h</div><div class="tkpr-cell ok" style="font-weight:700">38.2h</div></div>
-                  <div class="tkpr-row" style="background:#FFFBEB"><div style="font-size:0.68rem;font-weight:500;display:flex;align-items:center;gap:0.4rem">S. Patel <span class="alert-badge" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA">1 missing</span></div><div class="tkpr-cell ok">6.5h</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell ok">7.8h</div><div class="tkpr-cell ok">6.0h</div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell low" style="font-weight:700">27.8h</div></div>
-                  <div class="tkpr-row" style="background:#FEF9F9"><div style="font-size:0.68rem;font-weight:500;display:flex;align-items:center;gap:0.4rem">M. Torres <span class="alert-badge" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA">2 missing</span></div><div class="tkpr-cell ok">8.0h</div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell ok">6.5h</div><div class="tkpr-cell missing" style="font-weight:700">22.0h ⚠</div></div>
+                  <div class="tkpr-row" style="background:#FFFBEB"><div class="exp-tile" style="font-size:0.68rem;font-weight:500"><div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">S. Patel <span class="alert-badge" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA">1 missing</span></div><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'timekeeper')">Fill missing entries →</button></div><div class="tkpr-cell ok">6.5h</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell ok">7.8h</div><div class="tkpr-cell ok">6.0h</div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell low" style="font-weight:700">27.8h</div></div>
+                  <div class="tkpr-row" style="background:#FEF9F9"><div class="exp-tile" style="font-size:0.68rem;font-weight:500"><div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">M. Torres <span class="alert-badge" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA">2 missing</span></div><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'timekeeper')">Fill missing entries →</button></div><div class="tkpr-cell ok">8.0h</div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell missing">✗</div><div class="tkpr-cell ok">6.5h</div><div class="tkpr-cell missing" style="font-weight:700">22.0h ⚠</div></div>
                   <div class="tkpr-row"><div style="font-size:0.68rem;font-weight:500;display:flex;align-items:center;gap:0.4rem">K. Williams <span style="font-size:0.5rem;color:var(--slate)">Associate</span></div><div class="tkpr-cell ok">7.0h</div><div class="tkpr-cell ok">8.0h</div><div class="tkpr-cell ok">7.5h</div><div class="tkpr-cell ok">8.0h</div><div class="tkpr-cell ok">7.0h</div><div class="tkpr-cell ok" style="font-weight:700">37.5h</div></div>
                 </div>
               </div>
@@ -757,11 +775,11 @@ body {
               <div class="news-card"><div class="news-body"><span class="news-cat">POLICY UPDATE</span><div class="news-title">Updated Billing Guidelines Now in Effect — Review Required</div><div class="news-meta">Jan 18, 2025 · 2 min read</div></div></div>
             </div>
             <div class="canvas-inner" id="news-hi" style="display:none">
-              <div class="news-card" style="border-color:var(--cobalt)">
+              <div class="news-card" style="border-color:var(--accent)">
                 <div style="background:linear-gradient(135deg,var(--dark-void),var(--dark-surface));height:80px;display:flex;align-items:center;justify-content:center;padding:0.75rem"><span style="font-family:'IBM Plex Sans Condensed',sans-serif;font-size:0.9rem;color:white;text-align:center;line-height:1.3;font-weight:300">Meridian Advisory Expands to Three New Markets</span></div>
-                <div class="news-body"><span class="news-cat">FIRM NEWS</span><div class="news-title">Meridian Advisory Expands to Three New Markets in Q1 2025</div><div style="font-size:0.68rem;color:var(--ash);line-height:1.5;margin-bottom:0.4rem">The firm's expansion into Chicago, Miami, and Seattle reflects a strategic commitment to serving mid-market clients in high-growth industries...</div><div style="display:flex;align-items:center;justify-content:space-between"><div class="news-meta">Jan 22 · M. Chen · 3 min read</div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--cobalt);cursor:pointer">Read more →</span></div></div>
+                <div class="news-body"><span class="news-cat">FIRM NEWS</span><div class="news-title">Meridian Advisory Expands to Three New Markets in Q1 2025</div><div style="font-size:0.68rem;color:var(--ash);line-height:1.5;margin-bottom:0.4rem">The firm's expansion into Chicago, Miami, and Seattle reflects a strategic commitment to serving mid-market clients in high-growth industries...</div><div style="display:flex;align-items:center;justify-content:space-between"><div class="news-meta">Jan 22 · M. Chen · 3 min read</div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--accent);cursor:pointer">Read more →</span></div></div>
               </div>
-              <div class="news-card"><div class="news-body"><span class="news-cat">POLICY UPDATE</span><div class="news-title">Updated Billing Guidelines Now in Effect</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.3rem"><div class="news-meta">Jan 18 · Required reading</div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.08rem 0.3rem;background:#FEF2F2;color:#DC2626;border-radius:2px;border:1px solid #FECACA">ACTION REQUIRED</span></div></div></div>
+              <div class="news-card"><div class="news-body"><span class="news-cat">POLICY UPDATE</span><div class="news-title">Updated Billing Guidelines Now in Effect</div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.3rem;margin-top:0.3rem" class="exp-tile"><div style="display:flex;align-items:center;justify-content:space-between;width:100%"><div class="news-meta">Jan 18 · Required reading</div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.08rem 0.3rem;background:#FEF2F2;color:#DC2626;border-radius:2px;border:1px solid #FECACA">ACTION REQUIRED</span></div><button type="button" class="exp-cta" onclick="meridianCompCta(event, 'news')">Open policy update →</button></div></div></div>
             </div>
           </div>
         </div>
@@ -774,7 +792,7 @@ body {
             <div class="toggle-row"><span class="toggle-key">Category</span><span class="toggle-val">Off</span></div>
             <div class="toggle-row"><span class="toggle-key">Action tag</span><span class="toggle-val">Off</span></div>
           </div>
-          <div class="ann-card"><div class="ann-tag">Fidelity range</div><div class="ann-text">Low: image block + text block proportions. Mid: real headlines + category tags — client validates information hierarchy. High: gradient header, author, excerpt, and action-required badge for policy items.</div></div>
+          <div class="ann-card"><div class="ann-tag">Fidelity range</div><div class="ann-text" id="fidelity-range-news">Image block + text block proportions.</div></div>
         </div>
       </div>
     </div>
@@ -795,15 +813,15 @@ body {
             </div>
             <div class="canvas-inner" id="leadership-mid" style="display:none">
               <div class="leadership-card">
-                <div class="leadership-header"><div class="ldr-avatar" style="background:var(--dark-void);color:var(--cobalt-light)">RH</div><div><div class="ldr-name">Robert Harrison</div><div class="ldr-title">Managing Partner</div></div><div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--slate)">Jan 22</div></div>
+                <div class="leadership-header"><div class="ldr-avatar" style="background:var(--dark-void);color:var(--accent)">RH</div><div><div class="ldr-name">Robert Harrison</div><div class="ldr-title">Managing Partner</div></div><div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--slate)">Jan 22</div></div>
                 <div class="ldr-body">As we enter Q1, I want to share my appreciation for the exceptional work our teams delivered during the holiday period. The Westbrook matter and three new client onboardings reflect the commitment and caliber that define Meridian Advisory.</div>
               </div>
             </div>
             <div class="canvas-inner" id="leadership-hi" style="display:none">
               <div class="leadership-card">
-                <div class="leadership-header"><div class="ldr-avatar" style="background:linear-gradient(135deg,var(--dark-void),var(--dark-surface));color:var(--cobalt-light)">RH</div><div><div class="ldr-name">Robert Harrison</div><div class="ldr-title">Managing Partner · Meridian Advisory</div></div><div style="margin-left:auto;text-align:right"><div style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--slate)">Jan 22, 2025</div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.48rem;color:#16A34A;margin-top:0.1rem">● 142 views</div></div></div>
+                <div class="leadership-header"><div class="ldr-avatar" style="background:linear-gradient(135deg,var(--dark-void),var(--dark-surface));color:var(--accent)">RH</div><div><div class="ldr-name">Robert Harrison</div><div class="ldr-title">Managing Partner · Meridian Advisory</div></div><div style="margin-left:auto;text-align:right"><div style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--slate)">Jan 22, 2025</div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.48rem;color:#16A34A;margin-top:0.1rem">● 142 views</div></div></div>
                 <div class="ldr-body">As we enter Q1, I want to share my appreciation for the exceptional work our teams delivered during the holiday period. The Westbrook matter and three new client onboardings reflect the commitment and caliber that define Meridian Advisory.<br><br>Looking ahead, our expansion into Chicago, Miami, and Seattle opens significant opportunities for growth. I look forward to supporting each team through this transition.</div>
-                <div class="ldr-reactions"><span class="reaction">👏 24</span><span class="reaction">💬 8 comments</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--cobalt);cursor:pointer">Share →</span></div>
+                <div class="ldr-reactions"><span class="reaction">👏 24</span><span class="reaction">💬 8 comments</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.52rem;color:var(--accent);cursor:pointer">Share →</span></div>
               </div>
             </div>
           </div>
@@ -850,10 +868,10 @@ body {
                 <span class="filter-chip">Compliance</span>
                 <span class="filter-chip">Operations</span>
               </div>
-              <div class="doc-item"><div class="doc-icon doc-pdf">PDF</div><div style="flex:1"><div class="doc-name">Billing Rate Schedule 2025.pdf</div><div class="doc-meta">Finance · J. Harrison · Jan 15, 2025</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--cobalt);cursor:pointer;margin-left:auto">↓ Download</span></div>
-              <div class="doc-item" style="background:var(--cobalt-tint);border-radius:3px;padding:0.45rem 0.5rem;border:1px solid var(--accent-mid)"><div class="doc-icon doc-word">DOC</div><div style="flex:1"><div class="doc-name">Client Engagement Letter Template.docx</div><div class="doc-meta">Operations · Updated Dec 2024 <span style="color:#16A34A">● New version</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--cobalt);cursor:pointer;margin-left:auto">↓ Download</span></div>
-              <div class="doc-item"><div class="doc-icon doc-xls">XLS</div><div style="flex:1"><div class="doc-name">Matter Budget Tracker Q1 2025.xlsx</div><div class="doc-meta">Finance · Jan 2, 2025</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--cobalt);cursor:pointer;margin-left:auto">↓ Download</span></div>
-              <div class="doc-item"><div class="doc-icon doc-pdf">PDF</div><div style="flex:1"><div class="doc-name">Conflict of Interest Policy v3.pdf</div><div class="doc-meta">Compliance · Required reading <span style="color:#DC2626">● Unread</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--cobalt);cursor:pointer;margin-left:auto">↓ Download</span></div>
+              <div class="doc-item"><div class="doc-icon doc-pdf">PDF</div><div style="flex:1"><div class="doc-name">Billing Rate Schedule 2025.pdf</div><div class="doc-meta">Finance · J. Harrison · Jan 15, 2025</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--accent);cursor:pointer;margin-left:auto">↓ Download</span></div>
+              <div class="doc-item" style="background:var(--accent-soft);border-radius:3px;padding:0.45rem 0.5rem;border:1px solid var(--accent-mid)"><div class="doc-icon doc-word">DOC</div><div style="flex:1"><div class="doc-name">Client Engagement Letter Template.docx</div><div class="doc-meta">Operations · Updated Dec 2024 <span style="color:#16A34A">● New version</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--accent);cursor:pointer;margin-left:auto">↓ Download</span></div>
+              <div class="doc-item"><div class="doc-icon doc-xls">XLS</div><div style="flex:1"><div class="doc-name">Matter Budget Tracker Q1 2025.xlsx</div><div class="doc-meta">Finance · Jan 2, 2025</div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--accent);cursor:pointer;margin-left:auto">↓ Download</span></div>
+              <div class="doc-item"><div class="doc-icon doc-pdf">PDF</div><div style="flex:1"><div class="doc-name">Conflict of Interest Policy v3.pdf</div><div class="doc-meta">Compliance · Required reading <span style="color:#DC2626">● Unread</span></div></div><span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:var(--accent);cursor:pointer;margin-left:auto">↓ Download</span></div>
             </div>
           </div>
         </div>
@@ -889,7 +907,7 @@ body {
               </div>
             </div>
             <div class="canvas-inner" id="contacts-mid" style="display:none">
-              <div class="contact-item"><div class="contact-avatar" style="background:var(--cobalt-tint);color:var(--cobalt)">JD</div><div><div class="contact-name">J. Donovan</div><div class="contact-role">Senior Counsel</div></div></div>
+              <div class="contact-item"><div class="contact-avatar" style="background:var(--accent-soft);color:var(--accent)">JD</div><div><div class="contact-name">J. Donovan</div><div class="contact-role">Senior Counsel</div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:#DCFCE7;color:#15803D">SP</div><div><div class="contact-name">S. Patel</div><div class="contact-role">Associate</div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:var(--violet-tint);color:var(--violet)">MT</div><div><div class="contact-name">M. Torres</div><div class="contact-role">Paralegal</div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:#F0FDF4;color:#15803D">KW</div><div><div class="contact-name">K. Williams</div><div class="contact-role">Associate</div></div></div>
@@ -900,7 +918,7 @@ body {
                 <span class="filter-chip">All Staff</span>
                 <span class="filter-chip">Partners</span>
               </div>
-              <div class="contact-item"><div class="contact-avatar" style="background:var(--cobalt-tint);color:var(--cobalt)">JD</div><div><div class="contact-name">J. Donovan</div><div class="contact-role">Senior Counsel · Corporate</div></div><div style="margin-left:auto;display:flex;gap:0.3rem;align-items:center"><span style="font-size:0.6rem;cursor:pointer">✉</span><span style="font-size:0.6rem;cursor:pointer">📞</span><div class="status-dot status-green"></div></div></div>
+              <div class="contact-item"><div class="contact-avatar" style="background:var(--accent-soft);color:var(--accent)">JD</div><div><div class="contact-name">J. Donovan</div><div class="contact-role">Senior Counsel · Corporate</div></div><div style="margin-left:auto;display:flex;gap:0.3rem;align-items:center"><span style="font-size:0.6rem;cursor:pointer">✉</span><span style="font-size:0.6rem;cursor:pointer">📞</span><div class="status-dot status-green"></div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:#DCFCE7;color:#15803D">SP</div><div><div class="contact-name">S. Patel</div><div class="contact-role">Associate · Litigation</div></div><div style="margin-left:auto;display:flex;gap:0.3rem;align-items:center"><span style="font-size:0.6rem;cursor:pointer">✉</span><span style="font-size:0.6rem;cursor:pointer">📞</span><div class="status-dot status-amber"></div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:var(--violet-tint);color:var(--violet)">MT</div><div><div class="contact-name">M. Torres</div><div class="contact-role">Paralegal · IP</div></div><div style="margin-left:auto;display:flex;gap:0.3rem;align-items:center"><span style="font-size:0.6rem;cursor:pointer">✉</span><span style="font-size:0.6rem;cursor:pointer">📞</span><div class="status-dot status-gray"></div></div></div>
               <div class="contact-item"><div class="contact-avatar" style="background:#F0FDF4;color:#15803D">KW</div><div><div class="contact-name">K. Williams</div><div class="contact-role">Associate · Corporate</div></div><div style="margin-left:auto;display:flex;gap:0.3rem;align-items:center"><span style="font-size:0.6rem;cursor:pointer">✉</span><span style="font-size:0.6rem;cursor:pointer">📞</span><div class="status-dot status-green"></div></div></div>
@@ -931,6 +949,19 @@ let currentComp = 'matter';
 const components = ['matter','invoice','calendar','timekeeper','news','leadership','documents','contacts'];
 const badgeText = { lo: 'Low Fidelity', mid: 'Mid Fidelity', hi: 'High Fidelity' };
 const badgeClass = { lo: 'badge-lo', mid: 'badge-mid', hi: 'badge-hi' };
+
+const fidelityRangeText = {
+  matter: {
+    lo: 'Layout and proportions only.',
+    mid: 'Real matter names — client can validate the data model.',
+    hi: 'Filters, invoice aging, and activity sparklines appear when client asks "how would they sort or search?"',
+  },
+  news: {
+    lo: 'Image block + text block proportions.',
+    mid: 'Real headlines + category tags — client validates information hierarchy.',
+    hi: 'Gradient header, author, excerpt, and action-required badge for policy items.',
+  },
+};
 
 const toggleStates = {
   lo: {
@@ -967,8 +998,16 @@ const toggleStates = {
 
 function setFidelity(f) {
   currentFidelity = f;
-  ['lo','mid','hi'].forEach(fi => document.getElementById('f'+fi).classList.toggle('active', fi===f));
+  setExplorerSegment('fidelitySlider', { lo: 0, mid: 1, hi: 2 }[f]);
   updateDisplay();
+}
+
+function meridianCompCta(e, compId) {
+  explorerCtaRun(e, function () {
+    showComp(compId);
+    const panel = document.getElementById('panel-' + compId);
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 }
 
 function showComp(c) {
@@ -993,6 +1032,10 @@ function updateDisplay() {
       const state = {lo:'Low',mid:'Mid',hi:'High'}[currentFidelity];
       tl.innerHTML = `<div class="toggle-legend-title">Toggle State — ${state}</div>` +
         toggleStates[currentFidelity][c].map(r => { const [k,v]=r.split('\n'); return `<div class="toggle-row"><span class="toggle-key">${k}</span><span class="toggle-val">${v}</span></div>`; }).join('');
+    }
+    const rangeEl = document.getElementById('fidelity-range-'+c);
+    if (rangeEl && fidelityRangeText[c]) {
+      rangeEl.textContent = fidelityRangeText[c][currentFidelity];
     }
   });
 }

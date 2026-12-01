@@ -815,6 +815,17 @@
     padding: 1rem 1.25rem;
     opacity: 0;
     transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .work-card-preview svg,
+  .work-card-preview .preview--internmatch,
+  .work-card-preview .preview--billing,
+  .work-card-preview .preview--plugin,
+  .work-card-preview .preview--meridian,
+  .work-card-preview .preview--greencampus,
+  .work-card-preview .preview--thyroid {
+    pointer-events: none;
   }
 
   .work-card:hover .work-card-overlay { opacity: 1; }
@@ -1880,6 +1891,7 @@
           <a href="billing_explorer_sigform.html">Billing</a>
           · <a href="meridian_explorer_sigform.html">Meridian</a>
           · <a href="plugin_explorer_sigform.html">Checkpoint</a>
+          · <a href="internmatch_explorer_sigform.html">InternMatch</a>
           · <a href="thyroidtracker_explorer_sigform.html">ThyroidTracker</a>
         </li>
       </ul>

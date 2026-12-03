@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BI craft walkthrough · Billing Intelligence · Kirsten Duell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#141828; --muted:#64748b; --rule:#e2e8f0; --fog:#F1F2F6; --accent:#1E4A8C; --gutter:4rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:'IBM Plex Sans',sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  .dd-header { display:flex; justify-content:space-between; align-items:flex-start; padding:1.5rem var(--gutter); border-bottom:1px solid var(--rule); }
+  .dd-wordmark { font-family:'IBM Plex Mono',monospace; font-size:1.1rem; color:var(--ink); text-decoration:none; }
+  .dd-meta { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-top:0.35rem; }
+  .dd-nav { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .dd-link { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--muted); text-decoration:none; padding:0.4rem 0.85rem; border:1px solid var(--rule); border-radius:2px; }
+  main { max-width:980px; margin:0 auto; padding:2.5rem var(--gutter) 4rem; }
+  h1 { font-size:1.85rem; letter-spacing:-0.03em; margin-bottom:0.5rem; }
+  .lede { color:var(--muted); max-width:44rem; margin-bottom:1.5rem; font-size:0.95rem; }
+  .rule { font-size:0.85rem; background:var(--fog); padding:0.85rem 1rem; margin-bottom:2rem; border-left:3px solid var(--accent); }
+  h2 { font-size:1.05rem; margin:2rem 0 0.65rem; letter-spacing:-0.02em; }
+  .criterion { border:1px solid var(--rule); border-radius:4px; padding:1rem 1.1rem; margin-bottom:0.85rem; }
+  .criterion h3 { font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-bottom:0.4rem; }
+  .criterion p { font-size:0.9rem; margin-bottom:0.45rem; }
+  .criterion ul { padding-left:1.1rem; font-size:0.85rem; color:#2a2f3d; }
+  .criterion li { margin-bottom:0.25rem; }
+  .criterion a { color:var(--accent); }
+  .path { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--muted); margin-top:1.5rem; line-height:1.7; }
+  .dd-footer { background:#111420; padding:1.5rem var(--gutter); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .dd-footer a { color:#c8ced8; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-decoration:none; }
+  @media (max-width:900px) { :root { --gutter:1.5rem; } }
+</style>
+</head>
+<body>
+<header class="dd-header">
+  <div>
+    <a class="dd-wordmark" href="index.html">kirsten duell</a>
+    <div class="dd-meta">Billing Intelligence · craft walkthrough</div>
+  </div>
+  <div class="dd-nav">
+    <a class="dd-link" href="case-study-billing-refresh.html">BI case →</a>
+    <a class="dd-link" href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs">Figma →</a>
+    <a class="dd-link" href="index.html">Home</a>
+  </div>
+</header>
+
+<main>
+  <h1>BI craft walkthrough</h1>
+  <p class="lede">How the Billing Intelligence extension proves visual-systems craft for a dense desktop productivity environment — LegalOps product shell plus invented Firm&nbsp;B / Firm&nbsp;C token layers, localization, documentation, and Figma→code handoff.</p>
+  <div class="rule"><strong>Interview path (≈8 min):</strong> Case story → this map → Figma walkthrough frames → token tables → Localization Guide → Figma handoff placemat → explorer.</div>
+
+  <div class="criterion" id="visual-disciplines">
+    <h3>1 · Deep visual disciplines</h3>
+    <p>Typography, color, iconography, motion, and finance data viz — not a single moodboard.</p>
+    <ul>
+      <li><strong>Type + color:</strong> <a href="guide-visual-craft-tokens.html">Visual craft tokens</a> — quiet shell vs formal serif vs Instrument Sans KPIs; verified contrast pairs.</li>
+      <li><strong>Motion:</strong> <a href="case-study-billing-refresh.html#billing-signal-state">BillingSignalState</a> calm 0ms · signal 300ms · alert 180ms (same across firms).</li>
+      <li><strong>Data viz / KPI polarity:</strong> zh-CN finance chrome in the <a href="case-study-billing-refresh.html#visual-craft">BI extension</a> + Figma locale stress frame.</li>
+      <li><strong>Iconography:</strong> Figma · Iconography frame — line icons + label pairing (status never color-alone).</li>
+    </ul>
+  </div>
+
+  <div class="criterion" id="desktop-productivity">
+    <h3>2 · Complex desktop / productivity environments</h3>
+    <p>Billing attorney desktop: multi-window hierarchy, dense tables, panel + draft flows, keyboard-first affordances.</p>
+    <ul>
+      <li><strong>Shipped surface:</strong> <a href="billing_explorer_sigform.html">Billing explorer</a> + case screenshots (calm / alert / matter / draft).</li>
+      <li><strong>Modes:</strong> light · dark (Firm C) · high-contrast checklist · density comfortable/compact — Figma · Modes &amp; density frame.</li>
+      <li><strong>Accessibility modes:</strong> focus rings, reduced-motion, amber+icon+label alerts — <a href="guide-figma-handoff.html">Figma handoff</a>.</li>
+    </ul>
+  </div>
+
+  <div class="criterion" id="token-architecture">
+    <h3>3 · Design token architecture · libraries ↔ production code</h3>
+    <p>Primitive → semantic → component; brand modes as variable collections; same anatomy in Figma and HTML/CSS explorers.</p>
+    <ul>
+      <li><strong>Tables:</strong> <a href="guide-visual-craft-tokens.html">guide-visual-craft-tokens.html</a> — shared vs unique tokens marked.</li>
+      <li><strong>Figma variables:</strong> <code>BI / Brand</code> (LegalOps · FirmB · FirmC) · <code>BI / Shared</code> (signal).</li>
+      <li><strong>Code companion:</strong> token-driven explorers + Meridian Storybook patterns; Checkpoint for contrast/token write governance.</li>
+    </ul>
+  </div>
+
+  <div class="criterion" id="ui-craft">
+    <h3>4 · Exceptional visual / UI craft</h3>
+    <p>Composition, hierarchy, interaction states, adaptive plates across three expressions.</p>
+    <ul>
+      <li><strong>Hierarchy:</strong> portfolio → threshold → draft control on the attorney desk.</li>
+      <li><strong>States:</strong> Figma · Interaction states (default / hover / focus / selected / disabled / empty / error / loading).</li>
+      <li><strong>Adaptive:</strong> shell + Firm B / Firm C plates without forking regions or signal semantics.</li>
+    </ul>
+  </div>
+
+  <div class="criterion" id="systems">
+    <h3>5 · Create / evolve visual design systems</h3>
+    <p>Brand or visual direction → scalable components, patterns, tokens, templates, and guidance across platforms.</p>
+    <ul>
+      <li><strong>Components:</strong> BillingSignalState · ThresholdChip · DraftControl in <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs">Figma library</a>.</li>
+      <li><strong>Templates / loc guidance:</strong> <a href="guide-firm-c-localization.html">Firm C Localization Guide</a> (global chrome vs regional layer).</li>
+      <li><strong>Handoff / QA:</strong> <a href="guide-figma-handoff.html">1-page Figma handoff</a> + case documentation sample.</li>
+      <li><strong>Scale claim:</strong> patterns across 20+ related legal platforms; Meridian as multi-fidelity systems companion.</li>
+    </ul>
+  </div>
+
+  <p class="path">
+    Open order → case-study-billing-refresh.html#visual-craft → this page → Figma walkthrough → guide-visual-craft-tokens.html → guide-firm-c-localization.html → guide-figma-handoff.html → billing_explorer_sigform.html
+  </p>
+</main>
+
+<footer class="dd-footer">
+  <a href="index.html">← kirsten duell</a>
+  <a href="case-study-billing-refresh.html">Billing Intelligence case</a>
+  <a href="mailto:duellkirsten@gmail.com">duellkirsten@gmail.com</a>
+</footer>
+</body>
+</html>

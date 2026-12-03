@@ -39,7 +39,7 @@
   .firm.a .label { font-family:'IBM Plex Sans',sans-serif; }
   .firm.b { background:#F6F1E7; color:#1a1510; border-color:#d9d0c0; border-radius:2px; }
   .firm.b .label { font-family:'Libre Baskerville',serif; }
-  .firm.c { background:#14171A; color:#f5f6f8; border-radius:14px; border:none; box-shadow:0 12px 40px rgba(20,23,26,0.25); }
+  .firm.c { background:#14171A; color:#f5f6f8; border-radius:14px; border:none; }
   .firm.c .label { font-family:'Instrument Sans',sans-serif; font-size:1.2rem; letter-spacing:-0.03em; }
   .firm.c .kpi { font-family:'IBM Plex Mono',monospace; font-size:2.4rem; font-weight:500; color:#7A9BFF; line-height:1; margin-top:0.75rem; }
   .firm.c .kpi-label { font-family:'Instrument Sans',sans-serif; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:#9aa3ad; }
@@ -66,13 +66,13 @@
 
 <main>
   <h1>Visual craft tokens</h1>
-  <p class="lede"><strong>Firm A · LegalOps</strong> is the shipped Billing Intelligence visual design. <strong>Firm B</strong> and <strong>Firm C</strong> are fictitious global extensions of that same case — brand plates plus the localization layer (locale stress, finance KPI conventions), not a separate product.</p>
-  <div class="rule"><strong>Shared across all three:</strong> signal semantics (amber alert + icon + label), spacing scale, table anatomy, line color for grids, calm → signal → alert motion timings (0ms / 300ms / 180ms). Firms change expression and loc chrome only.</div>
+  <p class="lede"><strong>LegalOps is the product shell</strong> — not a firm brand. It is the quiet baseline in the shipped Billing Intelligence screens (Firm&nbsp;A in the tables). <strong>Firm&nbsp;B · Aldridge Whitcombe</strong> and <strong>Firm&nbsp;C · Northlake Partners</strong> are invented global firm token layers on that same anatomy: brand expression + localization proof inside the BI case, not a separate product.</p>
+  <div class="rule"><strong>Shared across all three:</strong> signal semantics (amber alert + icon + label), spacing scale, table anatomy, line color for grids, calm → signal → alert motion timings (0ms / 300ms / 180ms). Expression and loc chrome change; regions and states do not.</div>
 
-  <div class="firms" aria-label="Three firm expressions">
+  <div class="firms" aria-label="Shell baseline and two firm plates">
     <div class="firm a">
-      <div class="name">Firm A · LegalOps baseline</div>
-      <div class="label">Quiet enterprise</div>
+      <div class="name">A · LegalOps shell</div>
+      <div class="label">Quiet product baseline</div>
       <div style="font-size:0.8rem;opacity:0.85;">Navy shell · neo-grotesque · 4–6px radius · hairlines</div>
     </div>
     <div class="firm b">
@@ -155,7 +155,7 @@
         <td>Surface</td>
         <td>Flat, hairlines</td>
         <td>Flat, double hairlines</td>
-        <td>Tonal separation + whitespace; soft shadow only if needed — no glass/glow/gradient</td>
+        <td>Tonal separation + whitespace (no hairlines); no glass / glow / gradient / soft-shadow reliance</td>
         <td>No</td>
       </tr>
       <tr class="shared">
@@ -181,7 +181,7 @@
     <li>Firm C cobalt #1F4FD8 on white ≈ 6.6:1; fails on charcoal shell — use #7A9BFF for sidebar links.</li>
     <li>Firm C coral #F0647A chosen over #E4572E to separate from alert amber #D97706; coral never in data series.</li>
   </ul>
-  <p class="note">Wireframe → final product structure stays Firm A (LegalOps). B/C are extensions of the BI case for global-tenant brand + localization proof. Build screens in Figma from these tables.</p>
+  <p class="note">Anatomy stays the LegalOps shell. B/C are invented firm token layers for brand + localization on that shell. Quiet (A) · formal (B) · bold modern (C). Build screens in Figma from these tables.</p>
 
   <p style="margin-top:1.5rem;font-size:0.85rem;"><a href="case-study-billing-refresh.html">Billing Intelligence case →</a> · <a href="guide-firm-c-localization.html">Firm C Localization Guide →</a> · <a href="guide-figma-handoff.html">Figma handoff →</a></p>
 </main>

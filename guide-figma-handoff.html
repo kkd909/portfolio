@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firm C Figma Handoff · Kirsten Duell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141828;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --fog: #F1F2F6;
+    --accent: #2B4DB8;
+    --page: 8.5in;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); background: #e8eaef; }
+  .sheet {
+    max-width: 960px; margin: 1.5rem auto; background: #fff;
+    border: 1px solid var(--rule); padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.75rem; margin-bottom: 0.9rem;
+  }
+  .wordmark { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; text-decoration: none; color: var(--ink); }
+  .meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.25rem; }
+  .links a { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--accent); text-decoration: none; margin-left: 0.75rem; }
+  h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  .sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.9rem; max-width: 46rem; }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem;
+  }
+  .cell {
+    border: 1px solid var(--rule); border-radius: 3px; padding: 0.65rem 0.75rem; background: #fafbfd;
+  }
+  .cell h2 {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.4rem;
+  }
+  .cell ul { padding-left: 1rem; margin: 0; }
+  .cell li { font-size: 0.78rem; line-height: 1.4; margin-bottom: 0.25rem; color: #2a2f3d; }
+  .cell.span2 { grid-column: 1 / -1; }
+  .modes {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem;
+  }
+  .mode {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; padding: 0.2rem 0.45rem;
+    border: 1px solid var(--rule); border-radius: 2px; background: #fff;
+  }
+  .qa {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 0.35rem;
+  }
+  .qa span {
+    font-size: 0.72rem; border: 1px dashed var(--rule); padding: 0.35rem; text-align: center; background: #fff;
+  }
+  .foot {
+    margin-top: 0.85rem; font-size: 0.72rem; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  @media (max-width: 720px) {
+    .grid, .qa { grid-template-columns: 1fr; }
+    .sheet { margin: 0; border: none; }
+  }
+  @media print {
+    body { background: #fff; }
+    .sheet { border: none; margin: 0; max-width: none; padding: 0.4in; }
+    .links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top">
+      <div>
+        <a class="wordmark" href="index.html">kirsten duell</a>
+        <div class="meta">Firm C · 1-page Figma handoff · design → eng</div>
+      </div>
+      <div class="links">
+        <a href="guide-firm-c-localization.html">Localization guide</a>
+        <a href="case-study-plugin.html">Checkpoint</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+
+    <h1>Figma handoff guide</h1>
+    <p class="sub">Single placemat for engineers and design QA on Firm C Hub + Department templates. Pair with the Localization Guide for regional rules.</p>
+
+    <div class="grid">
+      <div class="cell">
+        <h2>1. File structure</h2>
+        <ul>
+          <li><strong>Cover</strong> — owners, version, changelog</li>
+          <li><strong>Foundations</strong> — type, color, space, elevation</li>
+          <li><strong>Components</strong> — published library only</li>
+          <li><strong>Templates</strong> — Hub Home, Department, Policy (1440 / 375)</li>
+          <li><strong>Locales</strong> — en-US · zh-CN · expanded EN</li>
+          <li><strong>Specs</strong> — redlines + token table for SPFx</li>
+        </ul>
+      </div>
+
+      <div class="cell">
+        <h2>2. Variables &amp; modes</h2>
+        <ul>
+          <li>Primitive → semantic → component tokens</li>
+          <li>Name for meaning (<code>color.text.muted</code>), not hex</li>
+          <li>No raw fills on production frames</li>
+        </ul>
+        <div class="modes">
+          <span class="mode">Light</span>
+          <span class="mode">Dark</span>
+          <span class="mode">High contrast</span>
+          <span class="mode">Regional (finance viz)</span>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h2>3. Component states</h2>
+        <ul>
+          <li>Default · hover · focus · pressed · disabled</li>
+          <li>Loading · empty · error · success</li>
+          <li>Density: comfortable / compact (desktop productivity)</li>
+          <li>Document slot content and max string length</li>
+        </ul>
+      </div>
+
+      <div class="cell">
+        <h2>4. Locale frames</h2>
+        <ul>
+          <li>Side-by-side: en-US / zh-CN / expanded English</li>
+          <li>Check wrap, truncation, icon+label rows</li>
+          <li>Language names in selectors — not flags</li>
+          <li>Finance KPI chrome follows Localization Guide</li>
+        </ul>
+      </div>
+
+      <div class="cell">
+        <h2>5. Accessibility · Checkpoint</h2>
+        <ul>
+          <li>Run Checkpoint on template pages before handoff</li>
+          <li>Contrast-first: accept fixes with confirm (no auto-write)</li>
+          <li>Export semantic tokens with the accepted set</li>
+          <li>Flag: contrast ≠ full WCAG — note residual risks</li>
+        </ul>
+      </div>
+
+      <div class="cell">
+        <h2>6. Strings for developers</h2>
+        <ul>
+          <li>All UI copy in a strings table (key · en-US · en-GB · en-IN · zh-CN)</li>
+          <li>SPFx: externalize to loc / .resx resources</li>
+          <li>No baked-in text inside exported raster assets</li>
+          <li>Mark non-translated brand names</li>
+        </ul>
+      </div>
+
+      <div class="cell span2">
+        <h2>7. Design QA (ship bar)</h2>
+        <div class="qa">
+          <span>Tokens match build</span>
+          <span>States implemented</span>
+          <span>Locale frames OK</span>
+          <span>HC / dark spot-check</span>
+          <span>Focus visible</span>
+          <span>Motion reduced-OK</span>
+          <span>Alt / labels present</span>
+          <span>Sign-off recorded</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Invented firm · portfolio artifact · influence without admin authority on SPO theme JSON</span>
+      <span>Print-friendly · one page</span>
+    </div>
+  </div>
+</body>
+</html>

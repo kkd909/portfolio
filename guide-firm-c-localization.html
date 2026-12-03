@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firm C Localization Guide · Kirsten Duell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141828;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --fog: #F1F2F6;
+    --page-gutter-x: 4rem;
+    --accent: #2B4DB8;
+    --accent-tint: #EEF1FB;
+    --warn: #b45309;
+    --ok: #047857;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); background: #fff; line-height: 1.55; }
+  .dd-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 1.5rem var(--page-gutter-x); border-bottom: 1px solid var(--rule);
+  }
+  .dd-wordmark { font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .dd-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.35rem; }
+  .dd-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .dd-link {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--muted);
+    text-decoration: none; padding: 0.4rem 0.85rem; border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .dd-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 920px; margin: 0 auto; padding: 3rem var(--page-gutter-x) 4rem; }
+  h1 { font-size: 1.85rem; font-weight: 500; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); max-width: 42rem; margin-bottom: 1.5rem; }
+  .honesty {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 1rem 1.15rem; margin-bottom: 2.5rem; font-size: 0.9rem;
+  }
+  h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 0.85rem; }
+  h3 { font-size: 0.95rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+  p, li { font-size: 0.92rem; color: #2a2f3d; }
+  ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+  li { margin-bottom: 0.35rem; }
+  .note { font-size: 0.8rem; color: var(--muted); font-style: italic; margin-top: 0.35rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0 1.5rem; }
+  th, td { border: 1px solid var(--rule); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--fog); font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .tag {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.45rem;
+    background: var(--fog); color: var(--muted); margin-bottom: 1rem;
+  }
+  .stress {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0 1.5rem;
+  }
+  .stress-card {
+    border: 1px solid var(--rule); border-radius: 4px; padding: 0.85rem; background: #fff; min-height: 140px;
+  }
+  .stress-card .loc {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .stress-card .title { font-size: 0.95rem; font-weight: 600; margin: 0.45rem 0 0.35rem; }
+  .stress-card .body { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+  .stress-card.expanded .title { font-size: 0.82rem; line-height: 1.35; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem;
+    padding: 0.2rem 0.5rem; border-radius: 999px; margin: 0.15rem 0.15rem 0 0;
+  }
+  .pill.up-us { background: #E6F4EA; color: #0E5A2A; }
+  .pill.down-us { background: #FCE8E6; color: #8B1A12; }
+  .pill.up-cn { background: #FCE8E6; color: #8B1A12; }
+  .pill.down-cn { background: #E6F4EA; color: #0E5A2A; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.5rem;
+    padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.88rem;
+  }
+  .checklist li::before { content: "☐"; font-family: 'IBM Plex Mono', monospace; color: var(--accent); }
+  .dd-footer {
+    background: #111420; padding: 1.5rem var(--page-gutter-x);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .dd-footer a { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: #9BA3BE; text-decoration: none; }
+  @media (max-width: 768px) {
+    :root { --page-gutter-x: 1.5rem; }
+    .stress { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .dd-header, .dd-footer, .dd-nav { display: none; }
+    main { padding: 1rem; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<header class="dd-header">
+  <div>
+    <a class="dd-wordmark" href="index.html">kirsten duell</a>
+    <div class="dd-meta">System guide · Firm C · Northlake Partners · Localization</div>
+  </div>
+  <div class="dd-nav">
+    <a class="dd-link" href="index.html">← portfolio home</a>
+    <a class="dd-link" href="guide-figma-handoff.html">Figma handoff →</a>
+    <a class="dd-link primary" href="case-study-billing-refresh.html">Billing case →</a>
+  </div>
+</header>
+
+<main>
+  <span class="tag">Invented firm · portfolio artifact</span>
+  <h1>Firm C · Northlake Partners<br>Localization Guide</h1>
+  <p class="lede">How a global SharePoint Hub-and-Spoke intranet keeps one visual system across US, UK, India, and Beijing — without letting regional theme forks break cohesion or accessibility. Designed for multilingual content, text expansion, and office-specific targeting.</p>
+
+  <div class="honesty">
+    <strong>Evidence base.</strong> Firm C (Northlake Partners) is an invented host for this playbook. The methods map to work on Am Law / Global 200 platforms — most with localization requirements. On those engagements I designed: text-free banner/asset templates, locale stress-test frames, audience-targeted news/quick links, multilingual page templates, and a theme color/contrast matrix. Some site attributes (theme JSON application, multilingual engine enablement) remain IT / SPO admin controls; I specify and design within that split — influence without owning every admin toggle.
+  </div>
+
+  <h2>1. Who controls what</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>What I designed</th>
+        <th>What I specify for admins</th>
+        <th>What I govern for editors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Text-free banner &amp; asset templates; locale stress-test frames (en-US / zh-CN / expanded EN); multilingual page templates; audience-targeted News &amp; Quick Links patterns; theme color &amp; contrast matrix; finance viz localization rules.</td>
+        <td>Apply the single global site theme (not per-region theme forks); enable multilingual publishing for agreed locales; configure audience targeting groups; host video on Stream / SharePoint rather than blocked external embeds.</td>
+        <td>No baked-in text in images; approved aspect ratios; alt text in the local language; audience tags on regional news; pre-publish checklist.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Four color layers</h2>
+  <h3>Layer A — Core brand &amp; UI chrome (unified globally)</h3>
+  <p>Primary brand color, SharePoint section backgrounds (None / Neutral / Soft / Strong), and primary actions stay identical across en-US, en-GB, en-IN, and zh-CN. Regional offices do <strong>not</strong> customize site theme JSON to local flag colors — that fragments the hub network and often fails WCAG AA.</p>
+  <p class="note">Default canvas: crisp neutrals with dark charcoal text (#1F1F1F / #242424) plus the global brand primary.</p>
+
+  <h3>Layer B — Alert, status &amp; data visualization</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Context</th>
+        <th>US · UK · India</th>
+        <th>Beijing (zh-CN)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>System alerts &amp; errors</td>
+        <td>Red = error · Amber = warning · Green = success</td>
+        <td>Keep the same for <em>system</em> UI states</td>
+      </tr>
+      <tr>
+        <td>Financial &amp; KPI metrics</td>
+        <td>Green = up / gain · Red = down / loss</td>
+        <td><strong>Invert for finance charts when localized:</strong> Red = up / prosperity · Green = down / loss</td>
+      </tr>
+      <tr>
+        <td>Text contrast</td>
+        <td colspan="2">Never pure yellow / light green / bright orange as body text on white. Pair semantic colors with dark text inside tinted pills (e.g. #0E5A2A on #E6F4EA).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Finance inversion maps directly to Firm C billing surfaces — aging colors and Client Billing Activity heatmaps — so localization is a product rule, not a brochure rule.</p>
+  <p>
+    <span class="pill up-us">en-US Up +4.2%</span>
+    <span class="pill down-us">en-US Down −1.1%</span>
+    <span class="pill up-cn">zh-CN 上涨 +4.2%</span>
+    <span class="pill down-cn">zh-CN 下跌 −1.1%</span>
+  </p>
+
+  <h3>Layer C — Iconography &amp; graphic accents</h3>
+  <ul>
+    <li><strong>Do:</strong> Monochrome / outline / duotone Fluent-style icons in brand or dark neutrals for functional UI.</li>
+    <li><strong>Don’t:</strong> Country flags as language selectors — use language names (English (UK), 简体中文).</li>
+    <li><strong>Regional accents:</strong> Festival or campaign banners may use warm golds / saffron / crimson <em>inside temporary editorial art only</em> — never in persistent chrome.</li>
+  </ul>
+
+  <h3>Layer D — Photography &amp; editorial tone</h3>
+  <ul>
+    <li><strong>UK:</strong> Natural light, candid workplace; avoid hyper-gloss US stock.</li>
+    <li><strong>India:</strong> Rich warm photography for culture and festivals; dark scrim under overlaid text on busy images.</li>
+    <li><strong>Beijing:</strong> Bright, modern collaboration imagery for campaigns. Soften absolute cultural rules: verify portrait/filter choices with a native reviewer before locking standards.</li>
+  </ul>
+
+  <h2>3. Locale stress-test frames</h2>
+  <p>Same template, three stress conditions — craft proof for line height, card padding, and truncation.</p>
+  <div class="stress" aria-label="Locale stress-test frames">
+    <div class="stress-card">
+      <div class="loc">en-US</div>
+      <div class="title">Client Billing Activity</div>
+      <div class="body">Aging 60+ · WIP · receivables in one calm portfolio row.</div>
+    </div>
+    <div class="stress-card">
+      <div class="loc">zh-CN</div>
+      <div class="title">客户账单活动</div>
+      <div class="body">将逾期超过60天、在制品与应收账款汇总到同一行冷静视图。</div>
+    </div>
+    <div class="stress-card expanded">
+      <div class="loc">en expanded</div>
+      <div class="title">Client Billing Activity — consolidated receivables, WIP, and aging exceptions</div>
+      <div class="body">Stress string: verifies wrapping before shipping Quick Link and News card labels.</div>
+    </div>
+  </div>
+  <p class="note">Title-length defaults I chose for Firm C: keep English page titles short enough for News/Teams truncation (~60 characters); keep Simplified Chinese titles tighter (~25 characters). Treat as program defaults, not platform law.</p>
+
+  <h2>4. Editor governance (summary)</h2>
+  <ul>
+    <li><strong>No baked-in text</strong> in banners — live text via Hero / Text / CTA web parts so multilingual publishing and screen readers work.</li>
+    <li>Preferred ratios: News/thumbs 16:9; Hero 21:9 or 16:9; icons 1:1. Compress uploads (program default: prefer under ~300 KB).</li>
+    <li>Built-in text styles only; avoid italics for Simplified Chinese emphasis when stroke clarity suffers — prefer bold or Soft/Neutral section shading (verify with native reviewers).</li>
+    <li>Prefer 1- or 2-column layouts over cramped 3-column text for CJK and mobile.</li>
+    <li>Program default: keep typical pages lean (about 6–8 web parts) for hierarchy and load.</li>
+  </ul>
+
+  <h2>5. SPFx &amp; token requirements</h2>
+  <ul>
+    <li>Custom SPFx parts consume <strong>theme tokens</strong> (not hardcoded hex) so they inherit site theme, dark, and high-contrast modes.</li>
+    <li>Externalize UI strings into localization resource files for en-GB / en-IN / zh-CN.</li>
+    <li>Finance widgets honor the zh-CN inversion when regional leadership requests localized KPI chrome.</li>
+    <li>Bundle assets in the App Catalog — avoid external CDNs that fail behind restrictive networks.</li>
+  </ul>
+
+  <h2>6. Pre-publish checklist</h2>
+  <ul class="checklist">
+    <li>Clean 16:9 thumbnail attached</li>
+    <li>Alt text in the local language</li>
+    <li>Mobile preview: no clipped text or harsh crops</li>
+    <li>Internal links same tab; external tools new tab</li>
+    <li>Correct audience target for regional news</li>
+  </ul>
+
+  <p style="margin-top:2rem;font-size:0.85rem;color:var(--muted);">Companion: <a href="guide-figma-handoff.html">Firm C Figma handoff (1-pager)</a> · Related product craft: <a href="case-study-billing-refresh.html">Billing Intelligence</a></p>
+</main>
+
+<footer class="dd-footer">
+  <a href="index.html">← portfolio home</a>
+  <a href="guide-figma-handoff.html">Figma handoff →</a>
+</footer>
+</body>
+</html>

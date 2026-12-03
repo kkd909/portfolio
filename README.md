@@ -1,107 +1,65 @@
-# Kirsten Duell — Product Designer & Design Engineer
+# Kirsten Duell — Lead Visual Designer · Design Systems
 
 *Take complexity that paralyzes people and give it a structure that lets them move forward.*
 
-I design decision-support systems for environments where getting it wrong is expensive — clinical care, legal operations, enterprise AI. My work sits at the intersection of complex information, human judgment, and machine inference: I build the structures that make the right decision faster, not the structures that make the decision for you. I started by hardcoding the web and that foundation has never left — I design and build, which means the gap between a well-reasoned design and a well-implemented one closes in my hands. The problems change. The pattern doesn't.
-
-I started at Abbott — healthcare PR, communications, market research — hardcoding internal websites and dashboards to make complex data meaningful to the people who needed to act on it. That instinct has driven everything since.
-
-Today I work at the boundary of design and engineering. I design the system, write the front-end, and use AI tools daily to ship faster: Claude Code, Cursor, the Anthropic API in production.
+I turn brand and visual direction into durable tokens, components, and Figma libraries for dense enterprise platforms — typography, color, states, themes, and motion with accessibility built in. Design systems ship from exploration through implementation and design QA with engineering. Most Am Law / Global 200 platforms I ship carry localization requirements (multilingual templates, text expansion, audience targeting, contrast matrices).
 
 ---
 
-## Design Engineering Philosophy
+## Design systems philosophy
 
-The thing that breaks design systems isn't a lack of components. It's a detached instance. A hardcoded hex value where a token already exists. A spacing value that's 13px instead of 12px because someone eyeballed it. The system did the work. Someone chose not to use it.
+The thing that breaks design systems isn't a lack of components. It's a detached instance. A hardcoded hex value where a token already exists. I build governance into the system — Checkpoint for contrast and token write, Meridian for multi-fidelity craft in the room, documentation and handoff so engineering can ship the same visual language.
 
-I build governance into the system itself — so the right choice is the easy choice. Token architectures that enforce compliance by design. Audit tools that catch violations before they ship. Components built so inconsistency is structurally impossible.
+**On localization:** Most firms I ship for are multinational. I design text-free asset kits, locale stress-test frames, multilingual page templates, audience-targeted News/Quick Links, and theme contrast matrices — and specify what IT / SPO admins must enable.
 
-**On AI:** I build interfaces where AI surfaces the menu of actions but never takes them. At law firms that means an attorney seeing what they need to act, not what the database happens to store. In a chronic care app it means a patient with compounded conditions getting one clear next action, not a dashboard. I don't automate the judgment. I compress the time it takes to get there.
-
-**On accessibility:** WCAG compliance isn't a checklist I run at the end. It's the design system itself — built in from the token level. In the US, inaccessible products are legal liability under the ADA. I build above the floor because the alternative isn't a design choice — it's a risk.
-
-**On clinical and legal domains:** Healthcare UX, HIPAA compliance, FHIR-ready architecture, and medical product development aren't adjacent to my work — they're the foundation of it. The same is true for legal operations: billing intelligence, matter management, and attorney workflow design at enterprise scale across 20+ global law firm platforms.
+**On AI:** Secondary. Models prepare; humans decide. Attorneys keep client-facing control.
 
 ---
 
-## Proof of Skills
+## Proof of skills
 
 | Skill | Evidence |
 | --- | --- |
-| React + TypeScript | Checkpoint Figma plugin (case study + explorer) — detect, confirm-fix, token export |
-| Figma Plugin API | Checkpoint — spacing auto-fix, annotation layer generation, TypeScript scaffold export |
-| Design Systems | [Meridian Advisory](https://github.com/kkd909/meridian-design-system) — Storybook with fidelity toggle architecture (lo/mid/hi) |
-| Token Architecture | [Token Governator](https://github.com/kkd909/token-governator) — 3-tier schema, JSON import/export, governance rules |
-| Motion Systems | BillingSignalState — token-driven transitions, WCAG AA verified, calm/signal/alert states |
-| WCAG AA | All color tokens verified — text/primary 14.5:1 AAA, text/secondary 5.9:1 AA |
-| AI Integration | Anthropic API in production artifacts, OpenAI API, Claude Code daily workflow |
-| Storybook | 6 stories with governance documentation in docs tab |
-| Agentic Interface Design | Billing Intelligence — threshold-based AI intervention, attorney retains full authority |
-| Clinical Architecture | ThyroidTracker — pre-beta on Vercel (seeded demo, ephemeral sessions); HIPAA/FHIR infrastructure planned before App Store release; longitudinal health data model |
+| Visual systems / Figma libraries | [Meridian](https://kkd909.github.io/portfolio/case-study-meridian.html) — 8 components × 3 fidelities, type/color/density tokens |
+| Token governance + a11y | [Checkpoint](https://kkd909.github.io/portfolio/case-study-plugin.html) · [Token Governator](https://github.com/kkd909/token-governator) |
+| Motion | BillingSignalState — calm / signal / alert, WCAG AA |
+| Localization | [Firm C Localization Guide](https://kkd909.github.io/portfolio/guide-firm-c-localization.html) |
+| Handoff / design QA | [Figma handoff 1-pager](https://kkd909.github.io/portfolio/guide-figma-handoff.html) |
+| Multi-brand tokens | [Visual craft tokens](https://kkd909.github.io/portfolio/guide-visual-craft-tokens.html) — LegalOps · Firm B · Firm C |
+| Dense desktop craft | [Billing Intelligence](https://kkd909.github.io/portfolio/case-study-billing-refresh.html) |
 
 ---
 
-## Case Studies
+## Case studies (visual systems first)
 
 Portfolio home: [kkd909.github.io/portfolio](https://kkd909.github.io/portfolio/) · [all case studies](https://kkd909.github.io/portfolio/case-studies.html)
 
-[**01 — Billing Intelligence**](https://kkd909.github.io/portfolio/case-study-billing-refresh.html)
-**Flagship — Billing intelligence** for global Am Law 100 firms. Calm portfolio IA; AI surfaces compressed context at intervention thresholds; attorneys control client-facing action. Design system built from scratch on this program; related patterns across 20+ shipped legal platforms. · [Explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) · BillingSignalState on case study · [Meridian Storybook / MatterTable](https://github.com/kkd909/meridian-design-system)
+[**01 — Meridian Design System**](https://kkd909.github.io/portfolio/case-study-meridian.html)
+Visual language and multi-fidelity Figma architecture for legal discovery. Eight components, three fidelities, token swaps for firm brands. · [Explorer](https://kkd909.github.io/portfolio/meridian_explorer_sigform.html)
 
-[**02 — Meridian Design System**](https://kkd909.github.io/portfolio/case-study-meridian.html)
-Multi-fidelity Figma architecture for legal discovery (consultancy anonymized). Eight atomic components, three fidelity levels in one instance, toggled live in the room. Consultants run it; I consume the same patterns on 20+ legal platforms. · [Explorer](https://kkd909.github.io/portfolio/meridian_explorer_sigform.html)
+[**02 — Checkpoint**](https://kkd909.github.io/portfolio/case-study-plugin.html)
+Detect contrast failure → accept in-system fix → export tokens. Confirm on every write. Marketplace beta. · [Explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html)
 
-[**03 — Checkpoint**](https://kkd909.github.io/portfolio/case-study-plugin.html)
-React/TypeScript Figma plugin: detect a contrast failure, accept an in-system fix, export JSON tokens in one pass. Linters flag and stop; nested frames get missed; tokens never update. Confirm on every write. Contrast first. Beta 1.0 on Marketplace. · [Explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html)
+[**03 — Billing Intelligence**](https://kkd909.github.io/portfolio/case-study-billing-refresh.html)
+Dense desktop craft, BillingSignalState motion, documentation sample, finance localization, visual craft brand plates. · [Explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html)
 
 [**04 — InternMatch**](https://kkd909.github.io/portfolio/case-study-internmatch.html)
-Seed-stage EdTech (Confidential). Translated a probabilistic AI scoring model into an interface legible to three user groups. Live data from day one for investor demos. Seed funding secured. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html)
+Seed-stage EdTech. Algorithm → investor-ready product. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html)
 
 [**05 — GreenCampus**](https://kkd909.github.io/portfolio/case-study-greencampus.html)
-K-12 compliance SaaS under the Healthy Schools Act. Product already live. After launch both roles struggled in the Jobs tab. Virtual inquiry, post-launch redesign in HTML/CSS/jQuery. About 70% less time to read status and why. Separately, Jobs completion rose from 30% to 85% on a two-week observed window. · [Explorer](https://kkd909.github.io/portfolio/greencampus_explorer_sigform.html)
+K-12 compliance SaaS under HSA. Jobs rebuild on Figma · design tokens · React · TypeScript · Vite · Storybook · CSS themes/modes. ~30% → 85% completion on observed window. · [Explorer](https://kkd909.github.io/portfolio/greencampus_explorer_sigform.html)
 
 [**06 — ThyroidTracker**](https://kkd909.github.io/portfolio/case-study-thyroidtracker.html)
-Thyroid patients I met see their doctor about every six months and struggle to tell a clear story at the visit. Sole designer and developer. Timeline is home. Six pre-beta testers. Demo data clears in the browser. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)
+Timeline-first thyroid care app. Sole designer/developer. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)
 
 ---
 
-## Where to start (by interest)
-
-One portfolio; different first clicks:
+## Where to start
 
 | If you care about… | Open first |
 |---|---|
-| Design systems tooling / Figma→code | [Checkpoint](https://kkd909.github.io/portfolio/case-study-plugin.html) · [Token Governator](https://kkd909.github.io/token-governator/audit-dashboard.html) · [Meridian](https://kkd909.github.io/portfolio/case-study-meridian.html) |
-| Prototypes in code / AI-assisted design | [Billing explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) · [Checkpoint explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html) |
-| Enterprise billing / dense data UX | [Billing Intelligence](https://kkd909.github.io/portfolio/case-study-billing-refresh.html) · [billing explorer](https://kkd909.github.io/portfolio/billing_explorer_sigform.html) |
+| Windows / visual design systems | [Meridian](https://kkd909.github.io/portfolio/case-study-meridian.html) · [Visual craft tokens](https://kkd909.github.io/portfolio/guide-visual-craft-tokens.html) · [Loc guide](https://kkd909.github.io/portfolio/guide-firm-c-localization.html) |
+| Tokens / a11y tooling | [Checkpoint](https://kkd909.github.io/portfolio/case-study-plugin.html) · [Token Governator](https://kkd909.github.io/token-governator/audit-dashboard.html) |
+| Dense desktop + motion + docs | [Billing Intelligence](https://kkd909.github.io/portfolio/case-study-billing-refresh.html) · [Figma handoff](https://kkd909.github.io/portfolio/guide-figma-handoff.html) |
 
-Studio lens on the home page: `?audience=studio`
-
----
-
-## Repositories
-
-Public on GitHub (`kkd909`):
-
-[**meridian-design-system**](https://github.com/kkd909/meridian-design-system)
-Storybook component library — MatterTable, BillingSignalState, fidelity-oriented stories.
-
-[**token-governator**](https://github.com/kkd909/token-governator)
-Token governance dashboard — 3-tier schema, JSON import/export, five enforcement rules. Companion to Checkpoint (not the same project).
-
-[**portfolio**](https://github.com/kkd909/portfolio)
-This site — GitHub Pages at [kkd909.github.io/portfolio](https://kkd909.github.io/portfolio/).
-
-**Checkpoint** (Figma plugin) is documented in the [case study](https://kkd909.github.io/portfolio/case-study-plugin.html) and [explorer](https://kkd909.github.io/portfolio/plugin_explorer_sigform.html); the plugin source is not a public repo yet.
-
----
-
-## Domain Credentials
-
-Healthcare UX · Medical Product Development (UC Irvine) · HIPAA for Business Associates · FHIR R4 · Abbott Laboratories (medical device UX, ophthalmic surgical systems)
-
----
-
-## Stack
-
-React · TypeScript · Figma Plugin API · Storybook · CSS Custom Properties · Vite · esbuild · Supabase · OpenAI API · Anthropic API · WCAG AA · Claude Code · Cursor · GitHub Pages
+Studio lens: `?audience=studio`

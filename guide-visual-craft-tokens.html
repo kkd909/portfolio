@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual craft tokens · LegalOps · Firm B · Firm C · Kirsten Duell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#141828; --muted:#64748b; --rule:#e2e8f0; --fog:#F1F2F6; --gutter:4rem; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'IBM Plex Sans',sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  .dd-header { display:flex; justify-content:space-between; align-items:flex-start; padding:1.5rem var(--gutter); border-bottom:1px solid var(--rule); }
+  .dd-wordmark { font-family:'IBM Plex Mono',monospace; font-size:1.1rem; color:var(--ink); text-decoration:none; }
+  .dd-meta { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-top:0.35rem; }
+  .dd-nav { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .dd-link { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--muted); text-decoration:none; padding:0.4rem 0.85rem; border:1px solid var(--rule); border-radius:2px; }
+  main { max-width:1100px; margin:0 auto; padding:2.5rem var(--gutter) 4rem; }
+  h1 { font-size:1.75rem; font-weight:500; margin-bottom:0.5rem; letter-spacing:-0.02em; }
+  .lede { color:var(--muted); max-width:44rem; margin-bottom:1.25rem; font-size:0.95rem; }
+  .rule { font-size:0.85rem; background:var(--fog); padding:0.85rem 1rem; margin-bottom:2rem; border-left:3px solid #2B4DB8; }
+  h2 { font-size:1.1rem; margin:2rem 0 0.75rem; }
+  h3 { font-size:0.95rem; margin:1.25rem 0 0.5rem; }
+  p, li { font-size:0.88rem; color:#2a2f3d; }
+  table { width:100%; border-collapse:collapse; font-size:0.8rem; margin:0.75rem 0 1.25rem; }
+  th, td { border:1px solid var(--rule); padding:0.55rem 0.65rem; text-align:left; vertical-align:top; }
+  th { background:var(--fog); font-family:'IBM Plex Mono',monospace; font-size:0.62rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+  .swatch { display:inline-block; width:0.85rem; height:0.85rem; border-radius:2px; vertical-align:middle; margin-right:0.35rem; border:1px solid rgba(0,0,0,0.08); }
+  .shared { background:#f8fafc; }
+  .firms { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin:1rem 0 1.5rem; }
+  .firm {
+    border:1px solid var(--rule); border-radius:4px; padding:1rem; min-height:180px;
+  }
+  .firm .name { font-family:'IBM Plex Mono',monospace; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); }
+  .firm .label { font-size:1.05rem; font-weight:600; margin:0.35rem 0 0.5rem; }
+  .firm.a { background:#0f2744; color:#e8eef7; border-color:#1E4A8C; }
+  .firm.a .name { color:#8eb4e8; }
+  .firm.a .label { font-family:'IBM Plex Sans',sans-serif; }
+  .firm.b { background:#F6F1E7; color:#1a1510; border-color:#d9d0c0; border-radius:2px; }
+  .firm.b .label { font-family:'Libre Baskerville',serif; }
+  .firm.c { background:#14171A; color:#f5f6f8; border-radius:14px; border:none; box-shadow:0 12px 40px rgba(20,23,26,0.25); }
+  .firm.c .label { font-family:'Instrument Sans',sans-serif; font-size:1.2rem; letter-spacing:-0.03em; }
+  .firm.c .kpi { font-family:'IBM Plex Mono',monospace; font-size:2.4rem; font-weight:500; color:#7A9BFF; line-height:1; margin-top:0.75rem; }
+  .firm.c .kpi-label { font-family:'Instrument Sans',sans-serif; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:#9aa3ad; }
+  .btn-c { display:inline-block; margin-top:0.75rem; background:#1F4FD8; color:#fff; font-family:'Instrument Sans',sans-serif; font-size:0.75rem; padding:0.45rem 0.9rem; border-radius:8px; }
+  .chip-c { display:inline-block; margin-top:0.5rem; background:#F0647A; color:#14171A; font-size:0.65rem; font-weight:600; padding:0.2rem 0.5rem; border-radius:999px; }
+  .note { font-size:0.78rem; color:var(--muted); margin-top:0.35rem; }
+  .dd-footer { background:#111420; padding:1.5rem var(--gutter); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .dd-footer a { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#9BA3BE; text-decoration:none; }
+  @media (max-width:900px) { :root { --gutter:1.5rem; } .firms { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="dd-header">
+  <div>
+    <a class="dd-wordmark" href="index.html">kirsten duell</a>
+    <div class="dd-meta">Visual craft · three firm token systems</div>
+  </div>
+  <div class="dd-nav">
+    <a class="dd-link" href="case-study-billing-refresh.html">Billing case →</a>
+    <a class="dd-link" href="guide-firm-c-localization.html">Loc guide →</a>
+    <a class="dd-link" href="index.html">Home</a>
+  </div>
+</header>
+
+<main>
+  <h1>Visual craft tokens</h1>
+  <p class="lede">Same Billing Intelligence anatomy — regions, states, signal semantics — expressed three ways. Proof that brand and visual direction become scalable tokens without rewriting the product structure.</p>
+  <div class="rule"><strong>Shared across all three:</strong> signal semantics (amber alert + icon + label), spacing scale, table anatomy, line color for grids, calm → signal → alert motion timings (0ms / 300ms / 180ms). Firms change expression only.</div>
+
+  <div class="firms" aria-label="Three firm expressions">
+    <div class="firm a">
+      <div class="name">Firm A · LegalOps baseline</div>
+      <div class="label">Quiet enterprise</div>
+      <div style="font-size:0.8rem;opacity:0.85;">Navy shell · neo-grotesque · 4–6px radius · hairlines</div>
+    </div>
+    <div class="firm b">
+      <div class="name">Firm B · Aldridge Whitcombe LLP</div>
+      <div class="label">Formal counsel</div>
+      <div style="font-size:0.8rem;">Ivory · brass · red-violet · serif heads · 0–2px</div>
+    </div>
+    <div class="firm c">
+      <div class="name">Firm C · Northlake Partners</div>
+      <div class="label">northlake</div>
+      <div class="kpi">94.2</div>
+      <div class="kpi-label">realization · tabular</div>
+      <span class="btn-c">Primary action</span>
+      <span class="chip-c">Accent only</span>
+    </div>
+  </div>
+
+  <h2>Comparison</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Token</th>
+        <th>LegalOps (A)</th>
+        <th>Firm B</th>
+        <th>Firm C</th>
+        <th>Shared?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Shell</td>
+        <td>Navy sidebar <span class="swatch" style="background:#0f2744"></span></td>
+        <td>Ivory sidebar <span class="swatch" style="background:#F6F1E7"></span> #F6F1E7</td>
+        <td>Charcoal sidebar <span class="swatch" style="background:#14171A"></span> #14171A</td>
+        <td>Anatomy yes</td>
+      </tr>
+      <tr>
+        <td>Canvas</td>
+        <td>Cool white / light gray</td>
+        <td>Ivory #F6F1E7 (cool-neutral, no grain)</td>
+        <td>Pure / near-white; dark mode charcoal neutrals</td>
+        <td>Anatomy yes</td>
+      </tr>
+      <tr>
+        <td>Primary</td>
+        <td><span class="swatch" style="background:#1E4A8C"></span> Navy #1E4A8C</td>
+        <td><span class="swatch" style="background:#9A2D54"></span> Red-violet #9A2D54 (~6.9:1 on white / ~6.5:1 on ivory)</td>
+        <td><span class="swatch" style="background:#1F4FD8"></span> Cobalt #1F4FD8 (~6.6:1 on white) — actions &amp; focused series only</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Accent</td>
+        <td>Blue ramp</td>
+        <td>Brass #A67C2E decorative only (~3.4:1 — not body text); brass text #7A5A1A (~5.6:1)</td>
+        <td>Salmon coral #F0647A — single-moment accent, never data/status</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>On-shell link / active</td>
+        <td>Light navy tint</td>
+        <td>Red-violet or deep #78233F for small text on tints</td>
+        <td><span class="swatch" style="background:#7A9BFF"></span> #7A9BFF on charcoal (~6:1 est.)</td>
+        <td>Pattern shared</td>
+      </tr>
+      <tr>
+        <td>Type</td>
+        <td>Neo-grotesque (Plex Sans family)</td>
+        <td>Serif heads (e.g. Libre Baskerville) + humanist sans body</td>
+        <td>Instrument Sans display/UI + IBM Plex Mono tabular numerals (56–72px KPIs)</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Radius</td>
+        <td>4–6px</td>
+        <td>0–2px</td>
+        <td>Nested: 14px cards / 8px controls</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Surface</td>
+        <td>Flat, hairlines</td>
+        <td>Flat, double hairlines</td>
+        <td>Tonal separation + whitespace; soft shadow only if needed — no glass/glow/gradient</td>
+        <td>No</td>
+      </tr>
+      <tr class="shared">
+        <td>Alert / signal</td>
+        <td colspan="3">Amber #D97706 + icon + text label (never coral/brass as status). Motion: calm 0ms · signal 300ms · alert 180ms.</td>
+        <td>Yes</td>
+      </tr>
+      <tr class="shared">
+        <td>Table / spacing</td>
+        <td colspan="3">Same row anatomy, zebra/line tokens, spacing scale — brand swaps type/color/radius only.</td>
+        <td>Yes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Firm C dark mode</h2>
+  <p>Neutral charcoal surfaces with cobalt tints — not neon-on-black. Theme toggle already exists on Billing Intelligence screens; Firm C is the place to show full light/dark modes for the Windows DS portfolio argument.</p>
+
+  <h2>Contrast checklist (verified targets)</h2>
+  <ul>
+    <li>Firm B primary #9A2D54 on white ≈ 6.9:1; on ivory ≈ 6.5:1; white on primary ≈ 6.9:1 (AA body).</li>
+    <li>Firm B brass #A67C2E on ivory ≈ 3.4:1 — rules/icons/large only; text brass #7A5A1A ≈ 5.6:1.</li>
+    <li>Firm C cobalt #1F4FD8 on white ≈ 6.6:1; fails on charcoal shell — use #7A9BFF for sidebar links.</li>
+    <li>Firm C coral #F0647A chosen over #E4572E to separate from alert amber #D97706; coral never in data series.</li>
+  </ul>
+  <p class="note">Wireframe → final product structure stays LegalOps; brand plates (B/C) apply after. Build screens in Figma from these tables.</p>
+
+  <p style="margin-top:1.5rem;font-size:0.85rem;"><a href="case-study-billing-refresh.html">Billing Intelligence case →</a> · <a href="guide-firm-c-localization.html">Firm C Localization Guide →</a> · <a href="guide-figma-handoff.html">Figma handoff →</a></p>
+</main>
+
+<footer class="dd-footer">
+  <a href="index.html">← portfolio home</a>
+  <a href="case-study-billing-refresh.html">Billing case →</a>
+</footer>
+</body>
+</html>

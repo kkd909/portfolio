@@ -47,7 +47,7 @@ Dense desktop craft, BillingSignalState motion, documentation sample, finance lo
 Seed-stage EdTech. Algorithm → investor-ready product. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html)
 
 [**05 — GreenCampus**](https://kkd909.github.io/portfolio/case-study-greencampus.html)
-K-12 compliance SaaS under HSA. Jobs rebuild on Figma · design tokens · React · TypeScript · Vite · Storybook · CSS themes/modes. ~30% → 85% completion on observed window. · [Explorer](https://kkd909.github.io/portfolio/greencampus_explorer_sigform.html)
+Fictional K–12 operations dashboard for Healthy Schools Act (HSA) workflow context, with seeded data, two views of a shared job workflow, and a design-system handoff. · [React Explorer](https://kkd909.github.io/portfolio/greencampus-explorer/) · [Figma](https://www.figma.com/design/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=31-477&t=KFe2XHOiYwTA7Ver-1)
 
 [**06 — ThyroidTracker**](https://kkd909.github.io/portfolio/case-study-thyroidtracker.html)
 Timeline-first thyroid care app. Sole designer/developer. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)

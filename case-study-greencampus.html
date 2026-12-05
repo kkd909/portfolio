@@ -647,40 +647,7 @@
     color: #111827;
   }
 
-  .cs-explorer-embed {
-    width: 100%;
-    margin-bottom: 1rem;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid #2e3139;
-    background: #f0f4f8;
-  }
-
-  .cs-explorer-embed iframe {
-    display: block;
-    width: 100%;
-    height: 720px;
-    border: 0;
-  }
-
-  .cs-explorer-embed-note {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    color: #9ca3af;
-    margin: 0;
-  }
-
-  .cs-explorer-embed-note a {
-    color: var(--cs-accent);
-    text-decoration: none;
-  }
-
-  .cs-explorer-embed-note a:hover {
-    text-decoration: underline;
-  }
-
-  /* Before → after (static before; after = explorer below) */
+  /* Before → after (launch reconstructions and current explorer captures) */
   .cs-ba-intro {
     font-size: 0.92rem;
     color: var(--muted);
@@ -893,7 +860,6 @@
     }
     .cs-ba-bridge .cs-ba-arrow { transform: rotate(90deg); }
     .cs-ba-dual { grid-template-columns: 1fr; }
-    .cs-explorer-embed iframe { height: 560px; }
     header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
     .meta-grid { grid-template-columns: 1fr 1fr; }
     .meta-item { border-bottom: 1px solid var(--rule); }
@@ -983,7 +949,8 @@
   </div>
   <div class="dd-nav">
     <a class="dd-link" href="index.html">← portfolio home</a>
-    <a class="dd-link primary" href="greencampus_explorer_sigform.html" target="_blank">Open explorer →</a>
+    <a class="dd-link" href="https://www.figma.com/design/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=31-477&amp;t=KFe2XHOiYwTA7Ver-1" target="_blank" rel="noopener">View Figma ↗</a>
+    <a class="dd-link primary" href="greencampus-explorer/" target="_blank" rel="noopener">Open explorer ↗</a>
   </div>
 </header>
 
@@ -992,11 +959,11 @@
 
     <div class="eyebrow">
       <span class="cs-number">05 / 06</span>
-      <span class="cs-status">Public. K-12 compliance SaaS</span>
+      <span class="cs-status">Fictional portfolio project · K–12 operations</span>
     </div>
 
     <figure class="cs-product-hero">
-      <img src="assets/work/greencampus.png" alt="GreenCampus — Jobs tab and compliance workflow" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="assets/images/greencampus-explorer-hero.png" alt="GreenCampus React explorer in dark mode: the facility lifecycle board, sortable job queue, and selected job detail" width="1277" height="718" fetchpriority="high" decoding="async">
     </figure>
 
     <div class="meta-grid">
@@ -1013,16 +980,16 @@
         <div class="meta-value">Facility directors. School admins.</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Regulatory Environment</div>
-        <div class="meta-value">Healthy Schools Act</div>
+        <div class="meta-label">Design Focus</div>
+        <div class="meta-value">HSA-aware job tracking and documentation</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Frontend Development</div>
-        <div class="meta-value">Figma · design tokens · React · TypeScript · Vite · Storybook · CSS themes/modes</div>
+        <div class="meta-label">Tools</div>
+        <div class="meta-value">Figma · Design tokens · React · TypeScript · Vite · Storybook</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Phase</div>
-        <div class="meta-value">Post-launch. About two months.</div>
+        <div class="meta-label">Deliverables</div>
+        <div class="meta-value">Interactive demo and design-system handoff</div>
       </div>
     </div>
 
@@ -1030,82 +997,55 @@
       <span class="lens-tag tag-primary">Design Engineer</span>
       <span class="lens-tag tag-primary">Frontend Developer</span>
       <span class="lens-tag tag-secondary">Design tokens · React · Storybook</span>
-      <span class="lens-tag tag-secondary">Contextual inquiry</span>
-      <span class="lens-tag tag-secondary">HSA in the job</span>
+      <span class="lens-tag tag-secondary">Role-based workflows</span>
+      <span class="lens-tag tag-secondary">Accessible interaction states</span>
     </div>
 
     <div class="persona-orient">
       <h3>Who this is for</h3>
-      <p><strong>Primary user:</strong> K–12 facility director scheduling and closing pest-management jobs in the field; school administrator overseeing HSA compliance across sites.</p>
-      <p><strong>Whose lens:</strong> The redesign centers the facility director in the Jobs tab — lifecycle stage and “why stuck” on the job row. School admins appear as the role that needs visibility when documentation slips; district IT and auditors set the compliance frame but are not the POV of the screens shown here.</p>
+      <p><strong>Facility directors</strong> need to know what is scheduled, what is underway, and what needs action at their campus. <strong>School administrators</strong> need to spot missing records across campuses.</p>
     </div>
 
     <div class="cs-section">
-      <h3>Opening</h3>
-      <p>GreenCampus is an integrated pest management SaaS platform live in K-12 districts that was designed to automate compliance with the Healthy Schools Act in California. Two key user roles, facility directors and school admins, struggled to manage pest management jobs within the Jobs tab. Users reported that they were unclear on the function of the Jobs tab and task completion sat around 30%.</p>
+      <h3>The concept</h3>
+      <p>GreenCampus is a fictional K–12 operations dashboard. I designed and built it to explore how two roles can work from the same job records without needing the same view. The scenario’s purpose is Healthy Schools Act (HSA) compliance: notices and post-application records have to stay visible in the job, not only in a later form. The examples use seeded demo data.</p>
     </div>
 
     <div class="cs-section">
       <h3>The problem</h3>
-      <p>After the launch of GreenCampus, facility directors could not manage jobs with confidence. School administrators could not always see why a job was stuck in a phase or out of compliance and this extra friction delayed documentation. Under HSA that is an inspection and recordkeeping risk which can carry stiff post-audit penalties.</p>
-      <p>I also designed and shipped the original front end. This case is the redesign after launch, about two months in.</p>
-    </div>
-
-    <div class="cs-section">
-      <h3>Research</h3>
-      <ul class="decisions">
-        <li>I ran virtual shared-screen contextual inquiry and task modeling with facility directors and school admins after launch.</li>
-        <li>Facility directors could not use the tab to schedule. School admins could not see compliance after a completed job, or they saw a job stuck in a phase and red.</li>
-        <li>Users avoided the tab, used workarounds, and deferred documentation until a workflow stalled.</li>
-      </ul>
+      <p>A completed job can still have an open documentation task. A single status badge can hide that distinction. The design challenge was to make the stage, the outstanding work, and the next step visible without requiring someone to open every record.</p>
     </div>
 
     <div class="cs-section">
       <h3>The product decision</h3>
-      <p>The Jobs tab was already in use, so my goal was to make its purpose and the next action legible. More granular job states, and more visual urgency so users know where a job sits in the timeline. Same stages and labels in the facility view and the admin view. Admins sort and scan by campus, chemical, and application date instead of opening every record. I cut charts that add noise.</p>
-    </div>
-
-    <div class="callout">
-      <p>GreenCampus. Compliance SaaS for K-12 districts under the Healthy Schools Act (HSA).</p>
+      <p>I used a lifecycle board for the facility view and a campus rollup for the school admin view. Both lead to the same sortable queue and job detail, so the record means the same thing whichever view someone starts in.</p>
     </div>
 
     <div class="cs-section">
       <h3>What I built</h3>
       <ul class="decisions">
-        <li>Jobs tab redesign (shipped originally in HTML/CSS/jQuery; portfolio reconstruction on the token/React/Storybook lock)</li>
-        <li>Same lifecycle stages and urgency labels in both views</li>
-        <li>Tooltips, sort by campus, chemical, application date</li>
-        <li>Danger renamed to Attention, and more granular job states in place of a static green pill</li>
+        <li>A React and TypeScript explorer with two role views, a sortable queue, and shared job detail.</li>
+        <li>A Figma design system and developer handoff with components, tokens, and accessibility guidance.</li>
+        <li>Light, Dark, and High contrast themes; density and motion controls; and loading and error examples for QA.</li>
       </ul>
     </div>
 
     <div class="cs-section">
       <h3>Decisions that mattered</h3>
       <ul class="decisions">
-        <li>I renamed Danger to Attention and introduced more granular job states as labels containing field language. This clarified where in the lifecycle the job sat and the user could anticipate where it was going or why it was stalled.</li>
-        <li>I showed lifecycle stage and urgency on the job card because a static green pill had let a stuck or undocumented job look compliant.</li>
-        <li>I gave facility directors and school admins the same lifecycle stages and urgency labels because two views of one job cannot tell different compliance stories.</li>
-        <li>I let admins sort and scan by campus, chemical, and application date because a path that required opening every record hid stuck and undocumented jobs.</li>
+        <li>Show lifecycle stage separately from urgency: a job in Documented can still show Docs Required.</li>
+        <li>Use specific labels like Docs Required and Docs Overdue, with icons and color as supporting cues.</li>
+        <li>Let administrators scan the district rollup or sort the queue by campus, chemical, or application date before opening a record.</li>
       </ul>
     </div>
 
-    <div class="callout">
-      <p>I put field-language states and urgency in the job, with the same labels in both views, so the next action was visible without opening every record.</p>
-    </div>
-
-    <div class="cs-section">
-      <h3>What I kept and cut</h3>
-      <p><strong>Kept:</strong> shared stages across both views, tooltips, urgency, field language.</p>
-      <p><strong>Cut:</strong> misleading data visualizations, default Danger, a static green pill as the only signal, a path that required drilling every record.</p>
-    </div>
-
     <div class="cs-section cs-before-after-section">
-      <h3>Before and after</h3>
-      <p class="cs-ba-intro">Launch UI showed flat job lists: every row looked fine, with no campus rollup, no lifecycle, and no next action. The redesign adds stage language, compliance signals, and tooltips on key metrics. The after column is a capture of the school administrator compliance dashboard; the explorer below is the full interactive artifact—switch roles and click stages there.</p>
+      <h3>Comparing two ways to show status</h3>
+      <p class="cs-ba-intro">The left panels are illustrative flat lists; the right panels are captures from the React explorer. Compare what each pattern reveals about stage, documentation, and next actions.</p>
 
       <div class="cs-ba-compare">
         <div class="cs-ba-frame">
-          <div class="cs-ba-frame-tag">Before · launch UI</div>
+          <div class="cs-ba-frame-tag">Illustrative baseline · school admin</div>
           <div class="cs-ba-product">Green<span>Campus</span></div>
           <div class="cs-ba-panel">
             <div class="cs-ba-eyebrow">School Administrator · All campuses</div>
@@ -1126,34 +1066,36 @@
                 <tr><td>West</td><td>Field perimeter</td><td>Mar 6</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
               </tbody>
             </table>
-            <p class="cs-ba-caption">North still reads OK after treatment on Mar 14, but the HSA post-application record was missing. Admins had to open every row to find that.</p>
+            <p class="cs-ba-caption">In this example, North reads OK even though a treatment record is missing. Nothing in the row tells the administrator what to check.</p>
           </div>
         </div>
 
         <div class="cs-ba-bridge" aria-hidden="true">
           <span class="cs-ba-arrow">→</span>
-          <span>Redesign</span>
+          <span>Design</span>
         </div>
 
         <div class="cs-ba-frame">
-          <div class="cs-ba-frame-tag after-tag">After · school administrator</div>
+          <div class="cs-ba-frame-tag after-tag">School admin · React explorer</div>
           <div class="cs-ba-product">Green<span>Campus</span></div>
           <div class="cs-ba-panel cs-ba-panel-shot">
             <img
               class="cs-ba-shot"
-              src="assets/images/greencampus-after-school-admin.png?v=2"
-              alt="Redesigned GreenCampus school administrator compliance dashboard with campus rollup, Attention status on North Campus, and role view toggle under the product name"
+              src="assets/images/greencampus-explorer-school-admin.png"
+              alt="School admin view in the React explorer: Lincoln Elementary is marked Attention, with a pending Classroom 12B record and a due date of Today"
+              width="1277"
+              height="508"
               loading="lazy"
               decoding="async"
             />
-            <p class="cs-ba-caption">North Campus surfaces as Attention with pending HSA documentation visible from the campus rollup — no row-by-row drill-down. The interactive explorer below adds stage drill-in and the facility director view.</p>
+            <p class="cs-ba-caption">Lincoln Elementary is marked Attention. The campus rollup shows that the Classroom 12B record is due today, without opening individual jobs.</p>
           </div>
         </div>
       </div>
 
       <div class="cs-ba-dual">
         <div class="cs-ba-frame">
-          <div class="cs-ba-frame-tag">Before · facility director</div>
+          <div class="cs-ba-frame-tag">Illustrative baseline · facility director</div>
           <div class="cs-ba-product">Green<span>Campus</span></div>
           <div class="cs-ba-panel">
             <div class="cs-ba-eyebrow">Facilities Director · Jobs</div>
@@ -1165,68 +1107,46 @@
                 <tr><td>Cafeteria rodent</td><td>Main</td><td>Mar 17</td><td><span class="cs-ba-pill-ok">OK</span></td></tr>
               </tbody>
             </table>
-            <p class="cs-ba-caption">Completed work could still show a green pill. Notification and documentation gaps were not visible from the list.</p>
+            <p class="cs-ba-caption">OK and Active don’t tell the facility director whether a notice has been sent or a record is still due.</p>
           </div>
         </div>
 
         <div class="cs-ba-bridge" aria-hidden="true">
           <span class="cs-ba-arrow">→</span>
-          <span>Redesign</span>
+          <span>Design</span>
         </div>
 
         <div class="cs-ba-frame">
-          <div class="cs-ba-frame-tag after-tag">After · facility director</div>
+          <div class="cs-ba-frame-tag after-tag">Facility director · React explorer</div>
           <div class="cs-ba-product">Green<span>Campus</span></div>
           <div class="cs-ba-panel cs-ba-panel-shot">
             <img
               class="cs-ba-shot"
-              src="assets/images/greencampus-after-facilities-admin.png?v=1"
-              alt="Redesigned GreenCampus facility director job lifecycle view with scheduled, in progress, and documented stages and compliance status on each job card"
+              src="assets/images/greencampus-explorer-facility.png"
+              alt="Facility director view in the React explorer: Scheduled, In progress, and Documented columns show records with Notification Pending, Docs Required, and Docs Overdue labels"
+              width="1277"
+              height="436"
               loading="lazy"
               decoding="async"
             />
-            <p class="cs-ba-caption">Lifecycle stages and compliance on the job row—Classroom 12B shows docs required while the old list still read OK. Same stage language as the school admin view.</p>
+            <p class="cs-ba-caption">The board groups jobs by lifecycle stage, while each card shows its compliance signal. The selected Lincoln library job is in Documented, but still reads Docs Required: stage and compliance are separate.</p>
           </div>
         </div>
       </div>
     </div>
 
     <div class="cs-interactive-block" id="greencampus-explorer">
-      <div class="cs-interactive-label">Job lifecycle explorer · after</div>
-      <div class="cs-interactive-desc">Interactive artifact (not a static screenshot): switch facility director and school administrator, click lifecycle stages, and read compliance in context. Hover or focus the <strong>i</strong> icons on metrics and labels for field definitions. The live district dashboard is richer than this preview.</div>
-      <div class="cs-explorer-embed">
-        <iframe
-          src="greencampus_explorer_sigform.html?embed=1&v=cta2"
-          title="GreenCampus job lifecycle explorer — facilities and school administrator views"
-          loading="lazy"
-          referrerpolicy="same-origin"
-        ></iframe>
+      <div class="cs-interactive-label">Explore GreenCampus</div>
+      <div class="cs-interactive-desc">Switch between a single-campus facility board and the school admin’s district rollup. Both use the same underlying jobs, sortable queue, and job detail. The explorer uses seeded data: it demonstrates selection, status, and accessibility states, not live scheduling, filing, or export. The Figma file contains the design system and developer handoff.</div>
+      <div class="cs-interactive-buttons">
+        <a class="cs-interactive-btn cs-interactive-btn-primary" href="greencampus-explorer/" target="_blank" rel="noopener">Open React explorer ↗</a>
+        <a class="cs-interactive-btn" href="https://www.figma.com/design/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=31-477&amp;t=KFe2XHOiYwTA7Ver-1" target="_blank" rel="noopener">View Figma design system ↗</a>
       </div>
-      <p class="cs-explorer-embed-note"><a href="greencampus_explorer_sigform.html" target="_blank" rel="noopener">Open full explorer</a> in a new tab for annotations and full height.</p>
     </div>
 
     <div class="cs-section">
-      <h3>Proof</h3>
-      <p>Time to understand status and why dropped about 70% on the Jobs tab. Separately, the share of Jobs completed rose from about 30% to 85% in interviews over a two-week window after the redesign. Small observed set, not a standing analytics dashboard. Three districts were already on a contract path. The redesign cleared a blind spot. It did not close those deals from zero. The explorer is simpler than the live district dashboard.</p>
-    </div>
-
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-value">~70%</div>
-        <div class="metric-label">Less time to read status and why</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">30→85%</div>
-        <div class="metric-label">Jobs completion rate. Two-week observed window.</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">Tokens</div>
-        <div class="metric-label">React · Storybook · modes. Portfolio rebuild.</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">HSA</div>
-        <div class="metric-label">Built into the job, not a later form</div>
-      </div>
+      <h3>What to try</h3>
+      <p>Start in the facility board and open a job marked Docs Required. Switch to School admin and use the campus rollup to find a pending record. Then try the same workflow in High contrast, or set the system state to Error and use Retry.</p>
     </div>
 
   </section>

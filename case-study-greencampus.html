@@ -647,6 +647,40 @@
     color: #111827;
   }
 
+  .cs-explorer-embed {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #2e3139;
+    background: #0f1117;
+  }
+
+  .cs-explorer-embed iframe {
+    display: block;
+    width: 100%;
+    height: 780px;
+    border: 0;
+    background: #0f1117;
+  }
+
+  .cs-explorer-embed-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    color: #9ca3af;
+    margin: 0 0 1rem;
+  }
+
+  .cs-explorer-embed-note a {
+    color: var(--cs-accent);
+    text-decoration: none;
+  }
+
+  .cs-explorer-embed-note a:hover {
+    text-decoration: underline;
+  }
+
   /* Before → after (launch reconstructions and current explorer captures) */
   .cs-ba-intro {
     font-size: 0.92rem;
@@ -1136,8 +1170,17 @@
     </div>
 
     <div class="cs-interactive-block" id="greencampus-explorer">
-      <div class="cs-interactive-label">Explore GreenCampus</div>
-      <div class="cs-interactive-desc">Switch between a single-campus facility board and the school admin’s district rollup. Both use the same underlying jobs, sortable queue, and job detail. The explorer uses seeded data: it demonstrates selection, status, and accessibility states, not live scheduling, filing, or export. The Figma file contains the design system and developer handoff.</div>
+      <div class="cs-interactive-label">Job lifecycle explorer</div>
+      <div class="cs-interactive-desc">Interactive artifact (not a static screenshot): switch facility director and school administrator, open a job marked Docs Required, and follow HSA notice and recordkeeping status in context. Seeded demo data only. The Figma file holds the design system and developer handoff.</div>
+      <div class="cs-explorer-embed">
+        <iframe
+          src="greencampus-explorer/"
+          title="GreenCampus React explorer — facility and school administrator views"
+          loading="lazy"
+          referrerpolicy="same-origin"
+        ></iframe>
+      </div>
+      <p class="cs-explorer-embed-note"><a href="greencampus-explorer/" target="_blank" rel="noopener">Open full explorer</a> in a new tab for themes, density, and system states. <a href="https://www.figma.com/design/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=31-477&amp;t=KFe2XHOiYwTA7Ver-1" target="_blank" rel="noopener">View Figma design system</a>.</p>
       <div class="cs-interactive-buttons">
         <a class="cs-interactive-btn cs-interactive-btn-primary" href="greencampus-explorer/" target="_blank" rel="noopener">Open React explorer ↗</a>
         <a class="cs-interactive-btn" href="https://www.figma.com/design/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=31-477&amp;t=KFe2XHOiYwTA7Ver-1" target="_blank" rel="noopener">View Figma design system ↗</a>

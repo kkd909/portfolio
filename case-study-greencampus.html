@@ -6,7 +6,7 @@
 <title>GreenCampus — Case Study · Kirsten Duell</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
   :root {
   --page-gutter-x: 4rem;
@@ -215,6 +215,181 @@
     overflow: hidden;
     padding: 0;
     line-height: 0;
+  }
+
+  .cs-brand-cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+    gap: 2rem;
+    align-items: stretch;
+    margin: 0 0 1.5rem;
+    padding: 2.75rem 2.5rem 2.25rem;
+    background: var(--cs-accent);
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 280px;
+    box-sizing: border-box;
+  }
+
+  .cs-brand-cover-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    z-index: 1;
+  }
+
+  .cs-brand-cover-kicker {
+    margin: 0 0 1.15rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-accent-dark);
+  }
+
+  .cs-brand-cover-title {
+    margin: 0;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #111420;
+  }
+
+  .cs-brand-cover-start {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1.35rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--cs-accent-text);
+    text-decoration: none;
+    border-bottom: 2px dotted currentColor;
+    width: fit-content;
+    padding-bottom: 0.1rem;
+  }
+
+  .cs-brand-cover-start:hover,
+  .cs-brand-cover-start:focus-visible {
+    color: var(--cs-accent-dark);
+  }
+
+  .cs-brand-cover-credit {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(17, 20, 32, 0.28);
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #111420;
+  }
+
+  .cs-brand-cover-art {
+    position: relative;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 280px);
+    height: 320px;
+    padding: 1.35rem 1.15rem;
+    border-radius: 18px;
+    background: #111420;
+    box-sizing: border-box;
+    box-shadow: 0 18px 40px rgba(2, 44, 34, 0.22);
+  }
+
+  .cs-brand-cover-rail {
+    position: absolute;
+    left: 1.85rem;
+    top: 2.1rem;
+    bottom: 2.1rem;
+    width: 2px;
+    background: rgba(148, 163, 184, 0.35);
+  }
+
+  .cs-brand-cover-steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    gap: 0.85rem;
+  }
+
+  .cs-brand-cover-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .cs-brand-cover-dot {
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+    border-radius: 50%;
+    background: #1f2937;
+    border: 2px solid #64748b;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  .cs-brand-cover-card {
+    height: 58px;
+    border-radius: 10px;
+    background: #1a1e30;
+    padding: 0.85rem 0.9rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .cs-brand-cover-line {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+  }
+
+  .cs-brand-cover-line.short { width: 42%; }
+  .cs-brand-cover-line.mid { width: 68%; }
+  .cs-brand-cover-line.long { width: 88%; }
+
+  .cs-brand-cover-step.is-active .cs-brand-cover-dot {
+    background: var(--cs-accent);
+    border-color: var(--cs-accent);
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  }
+
+  .cs-brand-cover-step.is-active .cs-brand-cover-card {
+    background: var(--cs-accent);
+  }
+
+  .cs-brand-cover-step.is-active .cs-brand-cover-line {
+    background: rgba(2, 44, 34, 0.35);
+  }
+
+  @media (max-width: 820px) {
+    .cs-brand-cover {
+      grid-template-columns: 1fr;
+      padding: 2rem 1.5rem 1.75rem;
+      min-height: 0;
+    }
+    .cs-brand-cover-art {
+      justify-self: start;
+      width: min(100%, 260px);
+      height: 280px;
+    }
+    .cs-brand-cover-credit {
+      margin-top: 1.75rem;
+    }
   }
 
   .cs-product-hero img {
@@ -994,6 +1169,50 @@
     <div class="eyebrow">
       <span class="cs-number">05 / 06</span>
       <span class="cs-status">Fictional portfolio project · K–12 operations</span>
+    </div>
+
+    <div class="cs-brand-cover" aria-label="GreenCampus case study cover">
+      <div class="cs-brand-cover-copy">
+        <div>
+          <p class="cs-brand-cover-kicker">Case study: Tokens · React · Storybook</p>
+          <h1 class="cs-brand-cover-title">GreenCampus.</h1>
+          <a class="cs-brand-cover-start" href="#greencampus-explorer">Start here →</a>
+        </div>
+        <div class="cs-brand-cover-credit">kirsten duell</div>
+      </div>
+      <div class="cs-brand-cover-art" aria-hidden="true">
+        <div class="cs-brand-cover-rail"></div>
+        <div class="cs-brand-cover-steps">
+          <div class="cs-brand-cover-step">
+            <span class="cs-brand-cover-dot"></span>
+            <div class="cs-brand-cover-card">
+              <span class="cs-brand-cover-line long"></span>
+              <span class="cs-brand-cover-line mid"></span>
+            </div>
+          </div>
+          <div class="cs-brand-cover-step is-active">
+            <span class="cs-brand-cover-dot"></span>
+            <div class="cs-brand-cover-card">
+              <span class="cs-brand-cover-line long"></span>
+              <span class="cs-brand-cover-line short"></span>
+            </div>
+          </div>
+          <div class="cs-brand-cover-step">
+            <span class="cs-brand-cover-dot"></span>
+            <div class="cs-brand-cover-card">
+              <span class="cs-brand-cover-line mid"></span>
+              <span class="cs-brand-cover-line long"></span>
+            </div>
+          </div>
+          <div class="cs-brand-cover-step">
+            <span class="cs-brand-cover-dot"></span>
+            <div class="cs-brand-cover-card">
+              <span class="cs-brand-cover-line long"></span>
+              <span class="cs-brand-cover-line short"></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <figure class="cs-product-hero">

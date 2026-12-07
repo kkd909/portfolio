@@ -751,15 +751,17 @@ header.top-bar .wordmark,
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 .panel-toolbar__intro {
-  flex: 1 1 18rem;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
   min-width: 0;
-  max-width: 100%;
 }
 .panel-toolbar .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
@@ -781,7 +783,7 @@ header.top-bar .wordmark,
 .panel-toolbar .lede {
   margin: 0;
   color: var(--ash, #4A5168);
-  max-width: 40rem;
+  max-width: 48rem;
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -789,10 +791,10 @@ header.top-bar .wordmark,
   list-style: none;
   margin: 0.85rem 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  max-width: 40rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.85rem 1.5rem;
+  max-width: none;
 }
 .lede-points__label {
   margin: 0 0 0.15rem;
@@ -809,14 +811,12 @@ header.top-bar .wordmark,
   line-height: 1.45;
 }
 .panel-toolbar .controls {
-  flex: 0 1 30rem;
+  flex: 0 0 auto;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  min-width: min(100%, 18rem);
-}
-@media (min-width: 1100px) {
-  .panel-toolbar .controls { flex-basis: 32rem; }
+  min-width: 0;
 }
 .control-group {
   display: flex;
@@ -945,6 +945,7 @@ header.top-bar .wordmark,
   border: 1px solid var(--rule);
   border-radius: 8px;
   overflow: hidden;
+  width: 100%;
 }
 
 
@@ -1177,6 +1178,7 @@ header.top-bar .wordmark,
   border: 1px solid var(--rule);
   border-radius: 8px;
   overflow: hidden;
+  width: 100%;
 }
 
 

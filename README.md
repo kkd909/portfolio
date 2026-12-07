@@ -47,7 +47,7 @@ Dense desktop craft, BillingSignalState motion, documentation sample, finance lo
 Seed-stage EdTech. Algorithm → investor-ready product. · [Explorer](https://kkd909.github.io/portfolio/internmatch_explorer_sigform.html)
 
 [**05 — GreenCampus**](https://kkd909.github.io/portfolio/case-study-greencampus.html)
-Fictional K–12 operations dashboard for Healthy Schools Act (HSA) workflow context, with seeded data, two views of a shared job workflow, and a design-system handoff. · [React Explorer](https://kkd909.github.io/portfolio/greencampus-explorer/) · [Figma](https://www.figma.com/proto/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=67-1446&p=f&viewport=167%2C84%2C0.61&t=7aZi8e0SA9iY0vfX-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=67%3A519&page-id=31%3A477)
+Fictional K–12 operations dashboard for Healthy Schools Act (HSA) workflow context, with seeded data, two views of a shared job workflow, and a design-system handoff. · [React Explorer](https://kkd909.github.io/portfolio/greencampus-explorer/) · [Figma](https://www.figma.com/proto/MMiiKtt51gIBWcA8YyPj8s/GreenCampus-%C2%B7-tokens---explorer?node-id=67-519&p=f&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=67%3A519&page-id=31%3A477)
 
 [**06 — ThyroidTracker**](https://kkd909.github.io/portfolio/case-study-thyroidtracker.html)
 Timeline-first thyroid care app. Sole designer/developer. · [Explorer](https://kkd909.github.io/portfolio/thyroidtracker_explorer_sigform.html)

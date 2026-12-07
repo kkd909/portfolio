@@ -906,6 +906,34 @@ header.top-bar .wordmark,
 .panel-toolbar .replay-btn {
   align-self: flex-start;
 }
+.step-chrome {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.step-chrome__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.step-chrome .panel-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+.insight-legend--toolbar {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+}
+.control-group--insights {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--rule);
+}
+
 .signal-controls .signal-item:not(.active-signal) {
   opacity: 0.55;
 }
@@ -1020,30 +1048,30 @@ header.top-bar .wordmark,
           </div>
         </div>
 
-        <button class="replay-btn" type="button" onclick="replayFromStart()">&#8635; Replay insights</button>
+        <div class="control-group">
+          <p class="control-group__label" id="step-chrome-label">Current step</p>
+          <div class="step-chrome" aria-labelledby="step-chrome-label">
+            <div class="panel-eyebrow" id="toolbarStepEyebrow">Step 01 of 04 · Calm Default State</div>
+            <div class="step-chrome__title" id="toolbarStepTitle">Dashboard — No Threshold Crossed</div>
+            <div class="panel-nav" id="toolbarStepNav">
+              <button type="button" class="panel-nav-btn primary" id="toolbarNextBtn" onclick="goToStep(1)">Signal Detected →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group control-group--insights">
+          <div class="insight-legend insight-legend--toolbar" id="legend-bar">
+            <span class="legend-label">Insights</span>
+            <div class="legend-items" id="legend-items"></div>
+            <span class="legend-counter" id="legend-counter">1 of 2</span>
+            <button type="button" class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- STEP 0: Calm Default -->
     <div class="step-panel active" id="panel0">
-      <div class="panel-header">
-        <div class="panel-header-left">
-          <div class="panel-eyebrow">Step 01 of 04 · Calm Default State</div>
-          <div class="panel-title">Dashboard — No Threshold Crossed</div>
-        </div>
-        <div class="panel-nav">
-          <button class="panel-nav-btn primary" onclick="goToStep(1)">Signal Detected →</button>
-        </div>
-      </div>
-      <div class="insight-legend" id="legend-bar-0">
-        <span class="legend-label">Insights</span>
-        <div class="legend-items">
-      <div class="legend-item" id="legend-0-0"><span class="legend-dot"></span>Design</div>
-      <div class="legend-item" id="legend-0-1"><span class="legend-dot"></span>System</div>
-        </div>
-        <span class="legend-counter" id="legend-counter-0">1 of 2</span>
-        <button class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
-      </div>
                   <div class="screenshot-wrap">
         <div class="annotation-strip">
           <div class="annotation" id="ann-0-0">
@@ -1070,26 +1098,6 @@ header.top-bar .wordmark,
 
     <!-- STEP 1: Signal Detected -->
     <div class="step-panel" id="panel1">
-      <div class="panel-header">
-        <div class="panel-header-left">
-          <div class="panel-eyebrow">Step 02 of 04 · Signal Detected</div>
-          <div class="panel-title">3 Signals Converge — Alert Surfaced</div>
-        </div>
-        <div class="panel-nav">
-          <button class="panel-nav-btn" onclick="goToStep(0)">← Calm Default</button>
-          <button class="panel-nav-btn primary" onclick="goToStep(2)">Matter Detail →</button>
-        </div>
-      </div>
-      <div class="insight-legend" id="legend-bar-1">
-        <span class="legend-label">Insights</span>
-        <div class="legend-items">
-      <div class="legend-item" id="legend-1-0"><span class="legend-dot"></span>Design</div>
-      <div class="legend-item" id="legend-1-1"><span class="legend-dot"></span>Hierarchy</div>
-      <div class="legend-item" id="legend-1-2"><span class="legend-dot"></span>Governance</div>
-        </div>
-        <span class="legend-counter" id="legend-counter-1">1 of 3</span>
-        <button class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
-      </div>
                   <div class="screenshot-wrap">
         <div class="annotation-strip">
           <div class="annotation" id="ann-1-0">
@@ -1120,26 +1128,6 @@ header.top-bar .wordmark,
 
     <!-- STEP 2: Matter Detail -->
     <div class="step-panel" id="panel2">
-      <div class="panel-header">
-        <div class="panel-header-left">
-          <div class="panel-eyebrow">Step 03 of 04 · Matter Detail</div>
-          <div class="panel-title">Employment Dispute - Harris — Signals Reviewed</div>
-        </div>
-        <div class="panel-nav">
-          <button class="panel-nav-btn" onclick="goToStep(1)">← Signal Detected</button>
-          <button class="panel-nav-btn primary" onclick="goToStep(3)">Draft Surfaced →</button>
-        </div>
-      </div>
-      <div class="insight-legend" id="legend-bar-2">
-        <span class="legend-label">Insights</span>
-        <div class="legend-items">
-      <div class="legend-item" id="legend-2-0"><span class="legend-dot"></span>Design</div>
-      <div class="legend-item" id="legend-2-1"><span class="legend-dot"></span>Action</div>
-      <div class="legend-item" id="legend-2-2"><span class="legend-dot"></span>Hierarchy</div>
-        </div>
-        <span class="legend-counter" id="legend-counter-2">1 of 3</span>
-        <button class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
-      </div>
                   <div class="screenshot-wrap">
         <div class="annotation-strip">
           <div class="annotation" id="ann-2-0">
@@ -1170,26 +1158,6 @@ header.top-bar .wordmark,
 
     <!-- STEP 3: Draft Surfaced -->
     <div class="step-panel" id="panel3">
-      <div class="panel-header">
-        <div class="panel-header-left">
-          <div class="panel-eyebrow">Step 04 of 04 · Draft Surfaced</div>
-          <div class="panel-title">AI-Prepared Communication — Attorney Decides</div>
-        </div>
-        <div class="panel-nav">
-          <button class="panel-nav-btn" onclick="goToStep(2)">← Matter Detail</button>
-          <button class="panel-nav-btn" onclick="goToStep(0)" style="border-color:#38bdf8;color:#0369a1">↺ Restart Flow</button>
-        </div>
-      </div>
-      <div class="insight-legend" id="legend-bar-3">
-        <span class="legend-label">Insights</span>
-        <div class="legend-items">
-      <div class="legend-item" id="legend-3-0"><span class="legend-dot"></span>Governance</div>
-      <div class="legend-item" id="legend-3-1"><span class="legend-dot"></span>Design</div>
-      <div class="legend-item" id="legend-3-2"><span class="legend-dot"></span>System</div>
-        </div>
-        <span class="legend-counter" id="legend-counter-3">1 of 3</span>
-        <button class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
-      </div>
                   <div class="screenshot-wrap">
         <div class="annotation-strip">
           <div class="annotation" id="ann-3-0">
@@ -1219,16 +1187,6 @@ header.top-bar .wordmark,
 
 
     <div class="step-panel" id="panel4">
-      <div class="panel-header">
-        <div class="panel-header-left">
-          <div class="panel-eyebrow">Billing Intelligence — Motion &amp; State</div>
-          <div class="panel-title">Token-Driven State Transitions</div>
-        </div>
-        <div class="panel-nav">
-          <button class="panel-nav-btn" onclick="goToStep(3)">&#8592; Draft Surfaced</button>
-          <button class="panel-nav-btn" onclick="bssSetState('calm')" style="border-color:#38bdf8;color:#0369a1">&#8635; Reset Demo</button>
-        </div>
-      </div>
       <div style="flex:1;overflow:auto;background:var(--dark-surface);padding:24px;">
         <div style="max-width:560px;margin:0 auto 24px;font-family:system-ui,sans-serif;">
           <p style="font-size:11px;letter-spacing:0.1em;font-weight:700;color:#9ca3af;margin-bottom:8px;">MOTION TOKEN SYSTEM</p>
@@ -1335,6 +1293,87 @@ header.top-bar .wordmark,
 </div>
 
 <script>
+
+const STEP_META = [
+  {
+    eyebrow: 'Step 01 of 04 · Calm Default State',
+    title: 'Dashboard — No Threshold Crossed',
+    prev: null,
+    next: { step: 1, label: 'Signal Detected →' }
+  },
+  {
+    eyebrow: 'Step 02 of 04 · Signal Detected',
+    title: '3 Signals Converge — Alert Surfaced',
+    prev: { step: 0, label: '← Calm Default' },
+    next: { step: 2, label: 'Matter Detail →' }
+  },
+  {
+    eyebrow: 'Step 03 of 04 · Matter Detail',
+    title: 'Employment Dispute — Compressed Context',
+    prev: { step: 1, label: '← Signal Detected' },
+    next: { step: 3, label: 'Draft Surfaced →' }
+  },
+  {
+    eyebrow: 'Step 04 of 04 · Draft Surfaced',
+    title: 'AI-Prepared Communication — Attorney Controls',
+    prev: { step: 2, label: '← Matter Detail' },
+    next: null,
+    extra: { label: '↺ Restart Flow', onclick: "goToStep(0)" }
+  },
+  {
+    eyebrow: 'Step 05 · Motion System',
+    title: 'BillingSignalState — Token-Driven Motion',
+    prev: { step: 3, label: '← Draft Surfaced' },
+    next: null,
+    extra: { label: '↻ Reset Demo', onclick: "bssSetState('calm')" }
+  }
+];
+
+function renderSharedLegend(panelIndex) {
+  const spots = (typeof HOTSPOTS !== 'undefined' && HOTSPOTS[panelIndex]) ? HOTSPOTS[panelIndex] : [];
+  const itemsEl = document.getElementById('legend-items');
+  const counter = document.getElementById('legend-counter');
+  const bar = document.getElementById('legend-bar');
+  if (!itemsEl || !counter || !bar) return;
+  if (!spots.length) {
+    bar.hidden = true;
+    itemsEl.innerHTML = '';
+    counter.textContent = '';
+    return;
+  }
+  bar.hidden = false;
+  itemsEl.innerHTML = spots.map((spot, i) =>
+    '<div class="legend-item" id="legend-' + panelIndex + '-' + i + '">' +
+      '<span class="legend-dot"></span>' + spot.label +
+    '</div>'
+  ).join('');
+  counter.textContent = '1 of ' + spots.length;
+}
+
+function syncToolbar(n) {
+  const meta = STEP_META[n];
+  if (!meta) return;
+  const eyebrow = document.getElementById('toolbarStepEyebrow');
+  const title = document.getElementById('toolbarStepTitle');
+  const nav = document.getElementById('toolbarStepNav');
+  if (eyebrow) eyebrow.textContent = meta.eyebrow;
+  if (title) title.textContent = meta.title;
+  if (nav) {
+    let html = '';
+    if (meta.prev) {
+      html += '<button type="button" class="panel-nav-btn" onclick="goToStep(' + meta.prev.step + ')">' + meta.prev.label + '</button>';
+    }
+    if (meta.next) {
+      html += '<button type="button" class="panel-nav-btn primary" onclick="goToStep(' + meta.next.step + ')">' + meta.next.label + '</button>';
+    }
+    if (meta.extra) {
+      html += '<button type="button" class="panel-nav-btn" onclick="' + meta.extra.onclick + '" style="border-color:#38bdf8;color:#0369a1">' + meta.extra.label + '</button>';
+    }
+    nav.innerHTML = html;
+  }
+  renderSharedLegend(n);
+}
+
 const STEPS = 5;
 let current = 0;
 
@@ -1394,6 +1433,7 @@ function goToStep(n) {
   }
 
   current = n;
+  if (typeof syncToolbar === 'function') syncToolbar(n);
   if (typeof setExplorerSegment === 'function' && document.querySelector('#workflowSlider.segment-slider')) {
     setExplorerSegment('workflowSlider', n);
   }
@@ -1621,7 +1661,7 @@ function initInsightTour(panelIndex) {
     const item = document.getElementById('legend-' + panelIndex + '-' + i);
     if (item) { item.classList.remove('active', 'done'); }
   });
-  const counter = document.getElementById('legend-counter-' + panelIndex);
+  const counter = document.getElementById('legend-counter');
 
   // Sequence through hotspots — 5s per insight
   spots.forEach((spot, i) => {
@@ -1684,6 +1724,7 @@ function replayFromStart() {
 }
 
 // Init on load
+if (typeof syncToolbar === 'function') syncToolbar(0);
 tourTimers.push(setTimeout(() => initInsightTour(0), 500));
 
 // ── end hotspot tour

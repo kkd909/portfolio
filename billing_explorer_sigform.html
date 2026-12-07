@@ -809,14 +809,14 @@ header.top-bar .wordmark,
   line-height: 1.45;
 }
 .panel-toolbar .controls {
-  flex: 0 1 26rem;
+  flex: 0 1 30rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  min-width: min(100%, 16rem);
+  min-width: min(100%, 18rem);
 }
 @media (min-width: 1100px) {
-  .panel-toolbar .controls { flex-basis: 28rem; }
+  .panel-toolbar .controls { flex-basis: 32rem; }
 }
 .control-group {
   display: flex;
@@ -947,6 +947,129 @@ header.top-bar .wordmark,
   overflow: hidden;
 }
 
+
+/* Per-step workflow stack (GC-organized flow) */
+.workflow-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+.workflow-step {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--canvas);
+  overflow: hidden;
+}
+.workflow-step.is-active {
+  border-color: var(--accent);
+  background: #fff;
+}
+.workflow-step__btn {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+}
+.workflow-step.is-active .workflow-step__btn {
+  border-bottom-color: var(--rule);
+  background: rgba(56,189,248,0.08);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.workflow-step__body {
+  display: none;
+  padding: 0.55rem 0.65rem 0.7rem;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.workflow-step.is-active .workflow-step__body {
+  display: flex;
+}
+.workflow-step__title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.workflow-step__note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.workflow-step__signals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.workflow-step__signals .signal-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.45rem;
+  align-items: start;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.workflow-step__signals .signal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 0.3rem;
+}
+.workflow-step__signals .signal-text {
+  font-size: 0.75rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.workflow-step__signals .exp-cta {
+  grid-column: 2;
+  justify-self: start;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.workflow-step__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.insight-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: auto;
+}
+.pause-btn[aria-pressed="true"] {
+  background: rgba(56,189,248,0.12);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+/* Freeze hotspot + annotation motion while paused */
+.tour-paused .hotspot-highlight,
+.tour-paused .hotspot-callout,
+.tour-paused .annotation,
+.tour-paused .annotation.active-insight {
+  animation: none !important;
+  transition: none !important;
+}
+.tour-paused .hotspot-overlay {
+  cursor: default;
+}
 .explorer-product-brand {
   margin-bottom: 0.75rem;
 }
@@ -993,7 +1116,7 @@ header.top-bar .wordmark,
       <div class="panel-toolbar__intro">
         <p class="eyebrow">Attorney decision loop</p>
         <h1>Calm monitoring to prepared action</h1>
-        <p class="lede">This explorer walks one matter from calm monitoring to an AI-prepared draft — without ever committing on behalf of the attorney. Use Workflow to move states; use Active Signals to jump to the evidence on Matter 2887.</p>
+        <p class="lede">This explorer walks one matter from calm monitoring to an AI-prepared draft — without ever committing on behalf of the attorney. Each workflow step shows its own signals. Pause freezes insight cards and screen highlights.</p>
         <ul class="lede-points">
           <li>
             <p class="lede-points__label">Signals</p>
@@ -1012,50 +1135,102 @@ header.top-bar .wordmark,
 
       <div class="controls">
         <div class="control-group">
-          <p class="control-group__label" id="workflow-label">Workflow</p>
-          <div class="toolbar" id="workflowSlider" role="group" aria-labelledby="workflow-label">
-            <button type="button" class="chip-btn active" onclick="goToStep(0)" id="nav0" aria-pressed="true">01 Calm</button>
-            <button type="button" class="chip-btn" onclick="goToStep(1)" id="nav1" aria-pressed="false">02 Signal</button>
-            <button type="button" class="chip-btn" onclick="goToStep(2)" id="nav2" aria-pressed="false">03 Matter</button>
-            <button type="button" class="chip-btn" onclick="goToStep(3)" id="nav3" aria-pressed="false">04 Draft</button>
-            <button type="button" class="chip-btn" onclick="goToStep(4)" id="nav4" aria-pressed="false">05 Motion</button>
-          </div>
-        </div>
+          <p class="control-group__label" id="workflow-label">Workflow · Matter 2887</p>
+          <div class="workflow-stack" id="workflowStack" role="list" aria-labelledby="workflow-label">
 
-        <div class="control-group">
-          <p class="control-group__label" id="signals-label">Active Signals — Matter 2887</p>
-          <div class="signal-controls signal-list" id="signalList" role="group" aria-labelledby="signals-label">
-            <div class="signal-item signal-item-attention active-signal" id="sig0">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig1">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Communication gap 43 days</span><button type="button" class="metric-tip-trigger" aria-label="Define Communication gap">i</button><span class="metric-tip-body" role="tooltip">Days since the last logged client touch on this matter.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review communication gap →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig2">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Billing trend declining</span><button type="button" class="metric-tip-trigger" aria-label="Define Billing trend declining">i</button><span class="metric-tip-body" role="tooltip">Recent billable work trending down versus the prior period.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review billing trend →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig3">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
-        </div>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <p class="control-group__label" id="step-chrome-label">Current step</p>
-          <div class="step-chrome" aria-labelledby="step-chrome-label">
-            <div class="panel-eyebrow" id="toolbarStepEyebrow">Step 01 of 04 · Calm Default State</div>
-            <div class="step-chrome__title" id="toolbarStepTitle">Dashboard — No Threshold Crossed</div>
-            <div class="panel-nav" id="toolbarStepNav">
-              <button type="button" class="panel-nav-btn primary" id="toolbarNextBtn" onclick="goToStep(1)">Signal Detected →</button>
+            <div class="workflow-step is-active" data-step="0" id="wf0" role="listitem">
+              <button type="button" class="chip-btn workflow-step__btn active" id="nav0" aria-pressed="true" onclick="goToStep(0)">01 Calm</button>
+              <div class="workflow-step__body">
+                <p class="workflow-step__title" data-step-title>Dashboard — No Threshold Crossed</p>
+                <p class="workflow-step__note">Signals are monitored in the background. None are elevated until thresholds converge.</p>
+                <div class="workflow-step__signals" aria-label="Signals for Calm">
+                  <div class="signal-item" id="sig-calm">
+                    <div class="signal-dot" style="background:var(--muted-light)"></div>
+                    <div class="signal-text">No active signals — calm default</div>
+                  </div>
+                </div>
+                <div class="workflow-step__nav">
+                  <button type="button" class="panel-nav-btn primary" onclick="goToStep(1)">Signal Detected →</button>
+                </div>
+              </div>
             </div>
+
+            <div class="workflow-step" data-step="1" id="wf1" role="listitem">
+              <button type="button" class="chip-btn workflow-step__btn" id="nav1" aria-pressed="false" onclick="goToStep(1)">02 Signal</button>
+              <div class="workflow-step__body">
+                <p class="workflow-step__title" data-step-title>3 Signals Converge — Alert Surfaced</p>
+                <div class="workflow-step__signals signal-list" aria-label="Signals for Signal Detected">
+                  <div class="signal-item signal-item-attention active-signal" id="sig0">
+                    <div class="signal-dot"></div>
+                    <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
+                    <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
+                  </div>
+                  <div class="signal-item signal-item-attention active-signal" id="sig1">
+                    <div class="signal-dot"></div>
+                    <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Communication gap 43 days</span><button type="button" class="metric-tip-trigger" aria-label="Define Communication gap">i</button><span class="metric-tip-body" role="tooltip">Days since the last logged client touch on this matter.</span></span></div>
+                    <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review communication gap →</button>
+                  </div>
+                  <div class="signal-item signal-item-attention active-signal" id="sig2">
+                    <div class="signal-dot"></div>
+                    <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Billing trend declining</span><button type="button" class="metric-tip-trigger" aria-label="Define Billing trend declining">i</button><span class="metric-tip-body" role="tooltip">Recent billable work trending down versus the prior period.</span></span></div>
+                    <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review billing trend →</button>
+                  </div>
+                </div>
+                <div class="workflow-step__nav">
+                  <button type="button" class="panel-nav-btn" onclick="goToStep(0)">← Calm</button>
+                  <button type="button" class="panel-nav-btn primary" onclick="goToStep(2)">Matter Detail →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workflow-step" data-step="2" id="wf2" role="listitem">
+              <button type="button" class="chip-btn workflow-step__btn" id="nav2" aria-pressed="false" onclick="goToStep(2)">03 Matter</button>
+              <div class="workflow-step__body">
+                <p class="workflow-step__title" data-step-title>Employment Dispute — Compressed Context</p>
+                <div class="workflow-step__signals" aria-label="Signals for Matter Detail">
+                  <div class="signal-item signal-item-attention active-signal" id="sig-matter">
+                    <div class="signal-dot"></div>
+                    <div class="signal-text">Aging · gap · trend compressed in one matter panel</div>
+                    <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Prepare communication →</button>
+                  </div>
+                </div>
+                <div class="workflow-step__nav">
+                  <button type="button" class="panel-nav-btn" onclick="goToStep(1)">← Signal</button>
+                  <button type="button" class="panel-nav-btn primary" onclick="goToStep(3)">Draft Surfaced →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workflow-step" data-step="3" id="wf3" role="listitem">
+              <button type="button" class="chip-btn workflow-step__btn" id="nav3" aria-pressed="false" onclick="goToStep(3)">04 Draft</button>
+              <div class="workflow-step__body">
+                <p class="workflow-step__title" data-step-title>AI-Prepared Communication — Attorney Controls</p>
+                <div class="workflow-step__signals signal-list" aria-label="Signals for Draft">
+                  <div class="signal-item signal-item-attention active-signal" id="sig3">
+                    <div class="signal-dot"></div>
+                    <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
+                    <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
+                  </div>
+                </div>
+                <div class="workflow-step__nav">
+                  <button type="button" class="panel-nav-btn" onclick="goToStep(2)">← Matter</button>
+                  <button type="button" class="panel-nav-btn primary" onclick="goToStep(4)">Motion System →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workflow-step" data-step="4" id="wf4" role="listitem">
+              <button type="button" class="chip-btn workflow-step__btn" id="nav4" aria-pressed="false" onclick="goToStep(4)">05 Motion</button>
+              <div class="workflow-step__body">
+                <p class="workflow-step__title" data-step-title>BillingSignalState — Token-Driven Motion</p>
+                <p class="workflow-step__note">No matter signals here — duration and easing communicate urgency level.</p>
+                <div class="workflow-step__nav">
+                  <button type="button" class="panel-nav-btn" onclick="goToStep(3)">← Draft</button>
+                  <button type="button" class="panel-nav-btn" onclick="bssSetState('calm')" style="border-color:#38bdf8;color:#0369a1">↻ Reset Demo</button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -1064,7 +1239,10 @@ header.top-bar .wordmark,
             <span class="legend-label">Insights</span>
             <div class="legend-items" id="legend-items"></div>
             <span class="legend-counter" id="legend-counter">1 of 2</span>
-            <button type="button" class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
+            <div class="insight-controls">
+              <button type="button" class="replay-btn pause-btn" id="pauseTourBtn" aria-pressed="false" onclick="toggleTourPause()">Pause</button>
+              <button type="button" class="replay-btn" onclick="replayFromStart()">&#8635; Replay All</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1351,27 +1529,26 @@ function renderSharedLegend(panelIndex) {
 }
 
 function syncToolbar(n) {
-  const meta = STEP_META[n];
-  if (!meta) return;
-  const eyebrow = document.getElementById('toolbarStepEyebrow');
-  const title = document.getElementById('toolbarStepTitle');
-  const nav = document.getElementById('toolbarStepNav');
-  if (eyebrow) eyebrow.textContent = meta.eyebrow;
-  if (title) title.textContent = meta.title;
-  if (nav) {
-    let html = '';
-    if (meta.prev) {
-      html += '<button type="button" class="panel-nav-btn" onclick="goToStep(' + meta.prev.step + ')">' + meta.prev.label + '</button>';
+  document.querySelectorAll('.workflow-step').forEach(function (el) {
+    const step = Number(el.getAttribute('data-step'));
+    const on = step === n;
+    el.classList.toggle('is-active', on);
+    const btn = el.querySelector('.workflow-step__btn');
+    if (btn) {
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    if (meta.next) {
-      html += '<button type="button" class="panel-nav-btn primary" onclick="goToStep(' + meta.next.step + ')">' + meta.next.label + '</button>';
-    }
-    if (meta.extra) {
-      html += '<button type="button" class="panel-nav-btn" onclick="' + meta.extra.onclick + '" style="border-color:#38bdf8;color:#0369a1">' + meta.extra.label + '</button>';
-    }
-    nav.innerHTML = html;
-  }
+  });
   renderSharedLegend(n);
+  // Resume tour autoplay baseline when changing steps unless user left pause on
+  if (!tourPaused) {
+    document.body.classList.remove('tour-paused');
+    const pauseBtn = document.getElementById('pauseTourBtn');
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', 'false');
+      pauseBtn.textContent = 'Pause';
+    }
+  }
 }
 
 const STEPS = 5;
@@ -1420,18 +1597,6 @@ function goToStep(n) {
   // Progress bar
   document.getElementById('progressFill').style.width = ((n + 1) / STEPS * 100) + '%';
 
-  // Activate signals progressively
-  for (let i = 0; i < STEPS; i++) {
-    const sig = document.getElementById('sig' + i);
-    if (sig) {
-      if (i <= n) {
-        sig.classList.add('active-signal');
-      } else {
-        sig.classList.remove('active-signal');
-      }
-    }
-  }
-
   current = n;
   if (typeof syncToolbar === 'function') syncToolbar(n);
   if (typeof setExplorerSegment === 'function' && document.querySelector('#workflowSlider.segment-slider')) {
@@ -1444,7 +1609,8 @@ function goToStep(n) {
   const panelEl = document.getElementById('panel' + n);
   if (panelEl) { const sw = panelEl.querySelector('.screenshot-wrap'); if (sw) sw.scrollTop = 0; }
 
-  // Reset and replay insight tour
+  // Reset and replay insight tour (step change clears pause)
+  if (typeof setTourPaused === 'function') setTourPaused(false);
   if (typeof clearTourTimers === 'function') {
     clearTourTimers();
     for (let i = 0; i < STEPS; i++) { if (typeof hideHotspot === 'function') hideHotspot(i); }
@@ -1546,6 +1712,84 @@ const HOTSPOTS = {
 };
 
 let tourTimers = [];
+
+let tourPaused = false;
+let pauseResumeIndex = 0;
+
+function setTourPaused(paused) {
+  tourPaused = paused;
+  document.body.classList.toggle('tour-paused', paused);
+  const pauseBtn = document.getElementById('pauseTourBtn');
+  if (pauseBtn) {
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+  }
+}
+
+function toggleTourPause() {
+  if (tourPaused) {
+    setTourPaused(false);
+    // Resume from the frozen insight
+    resumeInsightTour(currentPanelIndex, pauseResumeIndex);
+  } else {
+    pauseResumeIndex = currentHotspotIndex;
+    clearTourTimers();
+    setTourPaused(true);
+    // Keep current hotspot/cards visible — do not hide
+  }
+}
+
+function resumeInsightTour(panelIndex, fromIndex) {
+  const spots = HOTSPOTS[panelIndex];
+  if (!spots || !spots.length) return;
+  clearTourTimers();
+  const start = Math.min(fromIndex, spots.length - 1);
+  const total = spots.length;
+  const counter = document.getElementById('legend-counter');
+
+  // Show current frozen frame immediately
+  currentHotspotIndex = start;
+  showHotspot(panelIndex, start);
+  spots.forEach((_, j) => {
+    const item = document.getElementById('legend-' + panelIndex + '-' + j);
+    if (!item) return;
+    item.classList.remove('active', 'done');
+    if (j < start) item.classList.add('done');
+    if (j === start) item.classList.add('active');
+  });
+  if (counter) counter.textContent = (start + 1) + ' of ' + total;
+
+  // Continue remaining spots after a beat
+  for (let i = start + 1; i < spots.length; i++) {
+    const delay = 5000 + ((i - start - 1) * 5000);
+    tourTimers.push(setTimeout(() => {
+      if (tourPaused) return;
+      currentHotspotIndex = i;
+      pauseResumeIndex = i;
+      showHotspot(panelIndex, i);
+      spots.forEach((_, j) => {
+        const item = document.getElementById('legend-' + panelIndex + '-' + j);
+        if (!item) return;
+        item.classList.remove('active', 'done');
+        if (j < i) item.classList.add('done');
+        if (j === i) item.classList.add('active');
+      });
+      if (counter) counter.textContent = (i + 1) + ' of ' + total;
+    }, delay));
+  }
+
+  const finalDelay = 5000 + ((spots.length - start - 1) * 5000);
+  tourTimers.push(setTimeout(() => {
+    if (tourPaused) return;
+    hideHotspot(panelIndex);
+    spots.forEach((_, i) => {
+      const item = document.getElementById('legend-' + panelIndex + '-' + i);
+      if (item) { item.classList.remove('active'); item.classList.add('done'); }
+    });
+  }, finalDelay));
+}
+
+
 let currentHotspotIndex = 0;
 let currentPanelIndex = 0;
 
@@ -1640,6 +1884,7 @@ function initInsightTour(panelIndex) {
   clearTourTimers();
   currentPanelIndex = panelIndex;
   currentHotspotIndex = 0;
+  pauseResumeIndex = 0;
 
   // Hide all overlays
   for (let i = 0; i < 4; i++) hideHotspot(i);
@@ -1667,7 +1912,9 @@ function initInsightTour(panelIndex) {
   spots.forEach((spot, i) => {
     const delay = 800 + (i * 5000);
     tourTimers.push(setTimeout(() => {
+      if (tourPaused) return;
       currentHotspotIndex = i;
+      pauseResumeIndex = i;
       showHotspot(panelIndex, i);
 
       // Update legend
@@ -1720,6 +1967,7 @@ function initInsightTour(panelIndex) {
 
 
 function replayFromStart() {
+  setTourPaused(false);
   initInsightTour(current);
 }
 

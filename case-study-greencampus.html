@@ -2,10 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#111420">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GreenCampus — Case Study · Kirsten Duell</title>
 <style>
@@ -275,12 +271,21 @@
   }
 
   .cs-brand-cover-art {
+    /* Shared geometry: rail and dots share one vertical centerline */
+    --cover-pad-x: 1.15rem;
+    --cover-pad-y: 1.35rem;
+    --cover-dot-col: 18px;
+    --cover-dot-size: 14px;
+    --cover-rail-width: 2px;
+    --cover-rail-left: calc(
+      var(--cover-pad-x) + (var(--cover-dot-col) / 2) - (var(--cover-rail-width) / 2)
+    );
     position: relative;
     align-self: center;
     justify-self: end;
     width: min(100%, 280px);
     height: 320px;
-    padding: 1.35rem 1.15rem;
+    padding: var(--cover-pad-y) var(--cover-pad-x);
     border-radius: 18px;
     background: #111420;
     box-sizing: border-box;
@@ -289,10 +294,10 @@
 
   .cs-brand-cover-rail {
     position: absolute;
-    left: 1.85rem;
+    left: var(--cover-rail-left);
     top: 2.1rem;
     bottom: 2.1rem;
-    width: 2px;
+    width: var(--cover-rail-width);
     /* Match DS cover + explorer timeline: lighter mint stroke */
     background: var(--cs-accent-mid, #6ee7c7);
   }
@@ -309,15 +314,16 @@
   .cs-brand-cover-step {
     position: relative;
     display: grid;
-    grid-template-columns: 18px 1fr;
+    grid-template-columns: var(--cover-dot-col) 1fr;
     gap: 0.85rem;
     align-items: center;
   }
 
   .cs-brand-cover-dot {
-    width: 14px;
-    height: 14px;
-    margin-left: 2px;
+    width: var(--cover-dot-size);
+    height: var(--cover-dot-size);
+    margin-left: 0;
+    justify-self: center;
     border-radius: 50%;
     background: #1f2937;
     border: 2px solid #64748b;

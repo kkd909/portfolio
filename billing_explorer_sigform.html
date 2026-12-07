@@ -154,7 +154,7 @@ body {
 /* ── MAIN LAYOUT ──────────────────────────────────────────── */
 .main {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
   min-height: 0;
 }
 
@@ -363,6 +363,7 @@ body {
   background: #f0f4f8;
   display: flex;
   flex-direction: column;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 2rem;
 }
 
 /* Step panels */
@@ -742,38 +743,184 @@ header.top-bar .wordmark,
   :root { --page-gutter-x: 1.5rem !important; }
 }
 
-/* Content orientation lede (GC-inspired; not a second tour control) */
-.explorer-lede {
-  max-width: 40rem;
-  margin: 0 0 1.25rem;
+/* GC-style panel toolbar: orientation lede + explorer controls */
+.panel-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
-.explorer-lede__text {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--ash, #4A5168);
-  margin: 0 0 0.85rem;
+.panel-toolbar__intro {
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-width: 100%;
 }
-.explorer-lede-points {
-  list-style: none;
-  display: grid;
-  gap: 0.65rem;
-  margin: 0;
-  padding: 0;
-  max-width: 40rem;
-}
-.explorer-lede-points__label {
+.panel-toolbar .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-text);
-  margin: 0 0 0.15rem;
+  margin: 0 0 0.2rem;
 }
-.explorer-lede-points__body {
+.panel-toolbar h1 {
+  margin: 0 0 0.35rem;
+  font-family: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.panel-toolbar .lede {
+  margin: 0;
+  color: var(--ash, #4A5168);
+  max-width: 40rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.lede-points {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 40rem;
+}
+.lede-points__label {
+  margin: 0 0 0.15rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.lede-points__body {
+  margin: 0;
+  color: var(--ash, #4A5168);
   font-size: 0.82rem;
   line-height: 1.45;
+}
+.panel-toolbar .controls {
+  flex: 0 1 26rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: min(100%, 16rem);
+}
+@media (min-width: 1100px) {
+  .panel-toolbar .controls { flex-basis: 28rem; }
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.control-group__label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip-btn {
+  appearance: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.chip-btn[aria-pressed="true"],
+.chip-btn.active {
+  background: var(--accent);
+  color: #0c2a3d;
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.signal-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.signal-controls .signal-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.5rem;
+  align-items: start;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--canvas);
+}
+.signal-controls .signal-item .signal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted-light);
+  margin-top: 0.35rem;
+}
+.signal-controls .signal-item.active-signal .signal-dot,
+.signal-controls .signal-item.signal-item-attention .signal-dot {
+  background: var(--accent);
+}
+.signal-controls .signal-text {
+  font-size: 0.78rem;
   color: var(--ink);
-  margin: 0;
+  line-height: 1.3;
+}
+.signal-controls .exp-cta {
+  grid-column: 2;
+  justify-self: start;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.signal-controls .exp-cta:hover { text-decoration: underline; }
+.panel-toolbar .replay-btn {
+  align-self: flex-start;
+}
+.signal-controls .signal-item:not(.active-signal) {
+  opacity: 0.55;
+}
+.signal-controls .signal-item:not(.active-signal) .signal-dot {
+  background: var(--muted-light);
+}
+.step-panel.active {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.explorer-product-brand {
+  margin-bottom: 0.75rem;
 }
 </style>
 <link rel="stylesheet" href="assets/explorer-chrome.css">
@@ -810,18 +957,47 @@ header.top-bar .wordmark,
 <!-- MAIN -->
 <div class="main">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-heading">About this explorer</div>
-      <div class="sidebar-title">The attorney decision loop</div>
-      <div class="sidebar-desc" style="margin-top:0.4rem">Four states show how the system moves from calm monitoring to AI-prepared action — without ever committing on behalf of the attorney.</div>
-    </div>
+  <!-- CONTENT -->
+  <main class="content">
+    <div class="explorer-product-brand">Billing <span class="brand-accent">Intelligence</span></div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Active Signals — Matter 2887</div>
-      <div class="signal-list" id="signalList">
-        <div class="signal-item signal-item-attention" id="sig0">
+    <div class="panel-toolbar">
+      <div class="panel-toolbar__intro">
+        <p class="eyebrow">Attorney decision loop</p>
+        <h1>Calm monitoring to prepared action</h1>
+        <p class="lede">This explorer walks one matter from calm monitoring to an AI-prepared draft — without ever committing on behalf of the attorney. Use Workflow to move states; use Active Signals to jump to the evidence on Matter 2887.</p>
+        <ul class="lede-points">
+          <li>
+            <p class="lede-points__label">Signals</p>
+            <p class="lede-points__body">Invoice aging, communication gap, and billing trend only elevate together — not as a single traffic-light score.</p>
+          </li>
+          <li>
+            <p class="lede-points__label">AI is allowed to</p>
+            <p class="lede-points__body">Surface converging signals · compress context into a single view · prepare a draft communication · intervene at threshold.</p>
+          </li>
+          <li>
+            <p class="lede-points__label">AI is not allowed to</p>
+            <p class="lede-points__body">Send client communications · determine tone autonomously · escalate without attorney approval · act on incomplete context.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <p class="control-group__label" id="workflow-label">Workflow</p>
+          <div class="toolbar" id="workflowSlider" role="group" aria-labelledby="workflow-label">
+            <button type="button" class="chip-btn active" onclick="goToStep(0)" id="nav0" aria-pressed="true">01 Calm</button>
+            <button type="button" class="chip-btn" onclick="goToStep(1)" id="nav1" aria-pressed="false">02 Signal</button>
+            <button type="button" class="chip-btn" onclick="goToStep(2)" id="nav2" aria-pressed="false">03 Matter</button>
+            <button type="button" class="chip-btn" onclick="goToStep(3)" id="nav3" aria-pressed="false">04 Draft</button>
+            <button type="button" class="chip-btn" onclick="goToStep(4)" id="nav4" aria-pressed="false">05 Motion</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <p class="control-group__label" id="signals-label">Active Signals — Matter 2887</p>
+          <div class="signal-controls signal-list" id="signalList" role="group" aria-labelledby="signals-label">
+            <div class="signal-item signal-item-attention active-signal" id="sig0">
           <div class="signal-dot"></div>
           <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
           <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
@@ -841,95 +1017,10 @@ header.top-bar .wordmark,
           <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
           <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
         </div>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Workflow Steps</div>
-      <div class="step-list">
-        <div class="step-item active" onclick="goToStep(0)" id="side0">
-          <span class="step-num">01</span>
-          <div class="step-info">
-            <div class="step-name">Calm Default</div>
-            <div class="step-caption">Dashboard in resting state — signals monitored, no threshold crossed</div>
           </div>
         </div>
-        <div class="step-item" onclick="goToStep(1)" id="side1">
-          <span class="step-num">02</span>
-          <div class="step-info">
-            <div class="step-name">Signal Detected</div>
-            <div class="step-caption">3 signals converge — AI surfaces alert, attorney remains in control</div>
-          </div>
-        </div>
-        <div class="step-item" onclick="goToStep(2)" id="side2">
-          <span class="step-num">03</span>
-          <div class="step-info">
-            <div class="step-name">Matter Detail</div>
-            <div class="step-caption">Attorney drills into Employment Dispute — billing trend, aging, timeline visible</div>
-          </div>
-        </div>
-        <div class="step-item" onclick="goToStep(3)" id="side3">
-          <span class="step-num">04</span>
-          <div class="step-info">
-            <div class="step-name">Draft Surfaced</div>
-            <div class="step-caption">AI prepares communication — attorney edits, dismisses, or defers</div>
-          </div>
-        </div>
-        <div class="step-item" onclick="goToStep(4)" id="side4">
-          <span class="step-num">05</span>
-          <div class="step-info">
-            <div class="step-name">Motion System</div>
-            <div class="step-caption">Token-driven state transitions — duration and easing as governance decisions</div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Governance Model</div>
-      <div class="gov-card">
-        <div class="gov-card-label">✓ AI is allowed to</div>
-        <div class="gov-card-text">Surface converging signals · compress context into a single view · prepare a draft communication · intervene at threshold</div>
-      </div>
-      <div class="gov-card" style="background:#1a0a0a;border-color:#7f1d1d">
-        <div class="gov-card-label" style="color:#fca5a5">✗ AI is not allowed to</div>
-        <div class="gov-card-text">Send client communications · determine tone autonomously · escalate without attorney approval · act on incomplete context</div>
-      </div>
-    </div>
-
-  </aside>
-
-  <!-- CONTENT -->
-  <main class="content">
-    <div class="explorer-product-brand">Billing <span class="brand-accent">Intelligence</span></div>
-
-    <div class="explorer-lede">
-      <p class="explorer-lede__text">This explorer walks one matter from calm monitoring to an AI-prepared draft. Use the workflow steps to move states; use Active Signals when you want to jump straight to the evidence on Matter 2887.</p>
-      <ul class="explorer-lede-points">
-        <li>
-          <p class="explorer-lede-points__label">Signals</p>
-          <p class="explorer-lede-points__body">Invoice aging, communication gap, and billing trend only elevate together — not as a single traffic-light score.</p>
-        </li>
-        <li>
-          <p class="explorer-lede-points__label">Control</p>
-          <p class="explorer-lede-points__body">AI prepares context and a draft; the attorney edits, defers, or sends. Nothing sends on its own.</p>
-        </li>
-        <li>
-          <p class="explorer-lede-points__label">Progression</p>
-          <p class="explorer-lede-points__body">Calm → signal → matter → draft. Active Signals in the sidebar jump you to the step that owns each piece of evidence.</p>
-        </li>
-      </ul>
-    </div>
-
-    <div class="view-bar">
-      <span class="view-label">Workflow view</span>
-      <div class="segment-slider segment-compact" id="workflowSlider" style="--segment-count: 5" role="group" aria-label="Workflow view">
-        <span class="segment-slider-thumb" aria-hidden="true"></span>
-        <button type="button" class="segment-slider-btn active" onclick="goToStep(0)" id="nav0" aria-pressed="true">01 Calm</button>
-        <button type="button" class="segment-slider-btn" onclick="goToStep(1)" id="nav1" aria-pressed="false">02 Signal</button>
-        <button type="button" class="segment-slider-btn" onclick="goToStep(2)" id="nav2" aria-pressed="false">03 Matter</button>
-        <button type="button" class="segment-slider-btn" onclick="goToStep(3)" id="nav3" aria-pressed="false">04 Draft</button>
-        <button type="button" class="segment-slider-btn" onclick="goToStep(4)" id="nav4" aria-pressed="false">05 Motion</button>
+        <button class="replay-btn" type="button" onclick="replayFromStart()">&#8635; Replay insights</button>
       </div>
     </div>
 
@@ -1271,19 +1362,21 @@ function goToStep(n) {
   for (let i = 0; i < STEPS; i++) {
     const p = document.getElementById('panel' + i);
     const nav = document.getElementById('nav' + i);
-    const side = document.getElementById('side' + i);
     if (p) p.classList.remove('active');
-    if (nav) nav.classList.remove('active');
-    if (side) side.classList.remove('active');
+    if (nav) {
+      nav.classList.remove('active');
+      nav.setAttribute('aria-pressed', 'false');
+    }
   }
 
   // Activate target
   const targetPanel = document.getElementById('panel' + n);
   const targetNav = document.getElementById('nav' + n);
-  const targetSide = document.getElementById('side' + n);
   if (targetPanel) targetPanel.classList.add('active');
-  if (targetNav) targetNav.classList.add('active');
-  if (targetSide) targetSide.classList.add('active');
+  if (targetNav) {
+    targetNav.classList.add('active');
+    targetNav.setAttribute('aria-pressed', 'true');
+  }
 
   // Progress bar
   document.getElementById('progressFill').style.width = ((n + 1) / STEPS * 100) + '%';
@@ -1301,7 +1394,9 @@ function goToStep(n) {
   }
 
   current = n;
-  setExplorerSegment('workflowSlider', n);
+  if (typeof setExplorerSegment === 'function' && document.querySelector('#workflowSlider.segment-slider')) {
+    setExplorerSegment('workflowSlider', n);
+  }
 
   // Reset all scroll containers on tab change
   window.scrollTo({ top: 0, behavior: 'auto' });

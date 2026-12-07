@@ -9,7 +9,7 @@
 <title>Billing Intelligence — AI-assisted convergence for Am Law 100 billing · Kirsten Duell</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
   :root {
   --page-gutter-x: 4rem;
@@ -1029,6 +1029,134 @@
     }
   }
 
+
+  /* Firm token plates · LegalOps shell + B/C extension */
+  .firm-plates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.15rem 0 0.85rem;
+  }
+  .firm-plate {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1rem 1.05rem 1.1rem;
+    min-height: 188px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .firm-plate .fp-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .firm-plate .fp-label {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .firm-plate .fp-meta {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    opacity: 0.88;
+  }
+  .firm-plate .fp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.55rem;
+  }
+  .firm-plate .fp-swatch {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.1);
+    flex: 0 0 auto;
+  }
+  .firm-plate .fp-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.4rem;
+    border-radius: 2px;
+  }
+  .firm-plate .fp-btn {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+  }
+  .firm-plate.is-a {
+    background: #0f2744;
+    color: #e8eef7;
+    border-color: #1E4A8C;
+  }
+  .firm-plate.is-a .fp-name { color: #8eb4e8; }
+  .firm-plate.is-a .fp-label { font-family: 'IBM Plex Sans', sans-serif; }
+  .firm-plate.is-a .fp-btn { background: #1E4A8C; color: #e8eef7; border-radius: 5px; }
+  .firm-plate.is-a .fp-chip { background: rgba(217,119,6,0.2); color: #fbbf24; }
+  .firm-plate.is-b {
+    background: #F6F1E7;
+    color: #1a1510;
+    border-color: #d9d0c0;
+    border-radius: 2px;
+  }
+  .firm-plate.is-b .fp-label { font-family: 'Libre Baskerville', serif; font-weight: 700; }
+  .firm-plate.is-b .fp-btn { background: #9A2D54; color: #fff; border-radius: 2px; }
+  .firm-plate.is-b .fp-chip { background: #A67C2E; color: #F6F1E7; }
+  .firm-plate.is-b .fp-rule {
+    height: 1px;
+    width: 100%;
+    background: #A67C2E;
+    opacity: 0.55;
+    margin: 0.15rem 0 0.1rem;
+  }
+  .firm-plate.is-c {
+    background: #14171A;
+    color: #f5f6f8;
+    border: none;
+    border-radius: 14px;
+  }
+  .firm-plate.is-c .fp-name { color: #9aa3ad; }
+  .firm-plate.is-c .fp-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+  }
+  .firm-plate.is-c .fp-kpi {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: #7A9BFF;
+    line-height: 1;
+  }
+  .firm-plate.is-c .fp-btn { background: #1F4FD8; color: #fff; border-radius: 8px; }
+  .firm-plate.is-c .fp-chip {
+    background: #F0647A;
+    color: #14171A;
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+  }
+  .firm-plates-note {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .firm-plates { grid-template-columns: 1fr; }
+  }
+
   /* SHIPPED SCREENSHOT PLACEHOLDERS */
   .screenshot-grid {
     display: grid;
@@ -1660,6 +1788,43 @@
     <div class="cs-section" id="visual-craft">
       <h3>Extended case · shell + two firm layers</h3>
       <p><strong>LegalOps is the product shell</strong> (Firm&nbsp;A baseline) — quiet navy, neo-grotesque, 4–6px — the shipped Billing Intelligence look in the explorer. It is not a firm brand. <strong>Firm&nbsp;B · Aldridge Whitcombe</strong> (formal: ivory, brass, red-violet #9A2D54, serif heads, 0–2px) and <strong>Firm&nbsp;C · Northlake Partners</strong> (bold modern: charcoal, cobalt #1F4FD8, salmon coral #F0647A, Instrument Sans + tabular KPIs, nested 14/8 radii, dark mode) are invented global firm token layers on that same anatomy.</p>
+      <div class="firm-plates" aria-label="LegalOps shell and Firm B / Firm C token plates">
+        <div class="firm-plate is-a">
+          <div class="fp-name">A · LegalOps shell</div>
+          <div class="fp-label">Quiet product baseline</div>
+          <div class="fp-meta">Navy shell · neo-grotesque · 4–6px radius · hairlines. Shipped BI look in the explorer screens above.</div>
+          <div class="fp-row">
+            <span class="fp-swatch" style="background:#1E4A8C" title="Primary"></span>
+            <span class="fp-swatch" style="background:#0f2744;border-color:#8eb4e8" title="Shell"></span>
+            <span class="fp-btn">Primary</span>
+            <span class="fp-chip">Alert shared</span>
+          </div>
+        </div>
+        <div class="firm-plate is-b">
+          <div class="fp-name">Firm B · Aldridge Whitcombe LLP</div>
+          <div class="fp-label">Formal counsel</div>
+          <div class="fp-meta">Ivory · brass · red-violet · serif heads · 0–2px. Same regions and signal semantics; brand expression only.</div>
+          <div class="fp-rule" aria-hidden="true"></div>
+          <div class="fp-row">
+            <span class="fp-swatch" style="background:#9A2D54" title="Primary #9A2D54"></span>
+            <span class="fp-swatch" style="background:#A67C2E" title="Brass"></span>
+            <span class="fp-swatch" style="background:#F6F1E7;border-color:#d9d0c0" title="Ivory"></span>
+            <span class="fp-btn">Primary</span>
+            <span class="fp-chip">Alert shared</span>
+          </div>
+        </div>
+        <div class="firm-plate is-c">
+          <div class="fp-name">Firm C · Northlake Partners</div>
+          <div class="fp-label">northlake</div>
+          <div class="fp-kpi">94.2</div>
+          <div class="fp-meta">Tabular KPI · cobalt / coral accents · nested radii. Loc chrome documented in the Firm C guide.</div>
+          <div class="fp-row">
+            <span class="fp-btn">Primary action</span>
+            <span class="fp-chip">Accent only</span>
+          </div>
+        </div>
+      </div>
+      <p class="firm-plates-note">In-page proof for the extension: LegalOps stays the product screens; Firm&nbsp;B is the first invented firm plate on that anatomy (Firm&nbsp;C shown for the same comparison as the token guide). Full tables and AA pairs: <a href="guide-visual-craft-tokens.html">visual craft tokens</a>.</p>
       <p>Plates swap type, color, radius, and surface — not regions, states, or signal semantics (amber alert stays shared; coral/brass never carry status). Localization lives in this extension: system alerts stay red/amber/green globally; <strong>financial KPI chrome inverts for zh-CN when localized</strong> (red = up / prosperity, green = down / loss) on aging colors and Client Billing Activity heatmaps. Multilingual page templates, locale stress-test frames, and audience-targeted News/Quick Links travel with the design system; SPO admins still enable theme JSON and the multilingual engine.</p>
       <p>This extension is also where desktop productivity craft is explicit: density (comfortable / compact), themes and accessibility modes, interaction states, icon + label pairing, and token collections that bind the Figma library to production HTML/CSS. Walk the criteria map, then the Figma frames, then the docs.</p>
       <p><a href="guide-bi-craft-walkthrough.html"><strong>BI craft walkthrough →</strong></a> · <a href="guide-visual-craft-tokens.html"><strong>Token tables →</strong></a> · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs"><strong>Figma library →</strong></a> · <a href="guide-firm-c-localization.html"><strong>Localization Guide →</strong></a> · <a href="guide-figma-handoff.html"><strong>Handoff placemat →</strong></a></p>

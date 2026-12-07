@@ -2,10 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#111420">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Billing Intelligence — Interactive Design Explorer · kirsten duell</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Condensed:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
@@ -745,6 +741,40 @@ header.top-bar .wordmark,
 @media (max-width: 768px) {
   :root { --page-gutter-x: 1.5rem !important; }
 }
+
+/* Content orientation lede (GC-inspired; not a second tour control) */
+.explorer-lede {
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+}
+.explorer-lede__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ash, #4A5168);
+  margin: 0 0 0.85rem;
+}
+.explorer-lede-points {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  max-width: 40rem;
+}
+.explorer-lede-points__label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 0.15rem;
+}
+.explorer-lede-points__body {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
 </style>
 <link rel="stylesheet" href="assets/explorer-chrome.css">
 <link rel="stylesheet" href="assets/explorer-metric-tips.css">
@@ -786,6 +816,32 @@ header.top-bar .wordmark,
       <div class="sidebar-heading">About this explorer</div>
       <div class="sidebar-title">The attorney decision loop</div>
       <div class="sidebar-desc" style="margin-top:0.4rem">Four states show how the system moves from calm monitoring to AI-prepared action — without ever committing on behalf of the attorney.</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Active Signals — Matter 2887</div>
+      <div class="signal-list" id="signalList">
+        <div class="signal-item signal-item-attention" id="sig0">
+          <div class="signal-dot"></div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
+        </div>
+        <div class="signal-item signal-item-attention" id="sig1">
+          <div class="signal-dot"></div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Communication gap 43 days</span><button type="button" class="metric-tip-trigger" aria-label="Define Communication gap">i</button><span class="metric-tip-body" role="tooltip">Days since the last logged client touch on this matter.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review communication gap →</button>
+        </div>
+        <div class="signal-item signal-item-attention" id="sig2">
+          <div class="signal-dot"></div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Billing trend declining</span><button type="button" class="metric-tip-trigger" aria-label="Define Billing trend declining">i</button><span class="metric-tip-body" role="tooltip">Recent billable work trending down versus the prior period.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review billing trend →</button>
+        </div>
+        <div class="signal-item signal-item-attention" id="sig3">
+          <div class="signal-dot"></div>
+          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
+          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
+        </div>
+      </div>
     </div>
 
     <div class="sidebar-section">
@@ -841,36 +897,29 @@ header.top-bar .wordmark,
       </div>
     </div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-heading">Active Signals — Matter 2887</div>
-      <div class="signal-list" id="signalList">
-        <div class="signal-item signal-item-attention" id="sig0">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Invoice aging 90+ days</span><button type="button" class="metric-tip-trigger" aria-label="Define Invoice aging 90+ days">i</button><span class="metric-tip-body" role="tooltip">Oldest unpaid invoice on this matter crossed the firm aging threshold.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Open matter detail →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig1">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Communication gap 43 days</span><button type="button" class="metric-tip-trigger" aria-label="Define Communication gap">i</button><span class="metric-tip-body" role="tooltip">Days since the last logged client touch on this matter.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review communication gap →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig2">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Billing trend declining</span><button type="button" class="metric-tip-trigger" aria-label="Define Billing trend declining">i</button><span class="metric-tip-body" role="tooltip">Recent billable work trending down versus the prior period.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 2)">Review billing trend →</button>
-        </div>
-        <div class="signal-item signal-item-attention" id="sig3">
-          <div class="signal-dot"></div>
-          <div class="signal-text"><span class="metric-tip"><span class="metric-tip-label">Draft communication prepared</span><button type="button" class="metric-tip-trigger" aria-label="Define Draft communication prepared">i</button><span class="metric-tip-body" role="tooltip">AI draft ready for attorney review; nothing is sent automatically.</span></span></div>
-          <button type="button" class="exp-cta" onclick="billingSignalCta(event, 3)">Review draft →</button>
-        </div>
-      </div>
-    </div>
   </aside>
 
   <!-- CONTENT -->
   <main class="content">
     <div class="explorer-product-brand">Billing <span class="brand-accent">Intelligence</span></div>
+
+    <div class="explorer-lede">
+      <p class="explorer-lede__text">This explorer walks one matter from calm monitoring to an AI-prepared draft. Use the workflow steps to move states; use Active Signals when you want to jump straight to the evidence on Matter 2887.</p>
+      <ul class="explorer-lede-points">
+        <li>
+          <p class="explorer-lede-points__label">Signals</p>
+          <p class="explorer-lede-points__body">Invoice aging, communication gap, and billing trend only elevate together — not as a single traffic-light score.</p>
+        </li>
+        <li>
+          <p class="explorer-lede-points__label">Control</p>
+          <p class="explorer-lede-points__body">AI prepares context and a draft; the attorney edits, defers, or sends. Nothing sends on its own.</p>
+        </li>
+        <li>
+          <p class="explorer-lede-points__label">Progression</p>
+          <p class="explorer-lede-points__body">Calm → signal → matter → draft. Active Signals in the sidebar jump you to the step that owns each piece of evidence.</p>
+        </li>
+      </ul>
+    </div>
 
     <div class="view-bar">
       <span class="view-label">Workflow view</span>

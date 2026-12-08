@@ -367,6 +367,10 @@ body {
   display: flex;
   flex-direction: column;
   padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 2rem;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 /* Step panels */
@@ -431,7 +435,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  align-items: center;
+  align-items: stretch;
 }
 .screenshot-wrap img {
   width: 100%;
@@ -447,6 +451,7 @@ body {
   max-width: 900px;
   display: grid;
   gap: 0.5rem;
+  align-self: flex-start;
 }
 .annotation {
   background: #fff;
@@ -497,6 +502,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 900px;
+  align-self: flex-start;
 }
 .img-wrap img {
   width: 100%;
@@ -754,17 +760,16 @@ header.top-bar .wordmark,
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 1.25rem;
-  width: 100%;
   box-sizing: border-box;
 }
 .panel-toolbar__intro {
-  flex: 0 0 auto;
-  width: 100%;
-  max-width: none;
+  flex: 1 1 18rem;
   min-width: 0;
+  max-width: 100%;
 }
 .panel-toolbar .eyebrow {
   font-family: 'IBM Plex Mono', monospace;
@@ -786,7 +791,7 @@ header.top-bar .wordmark,
 .panel-toolbar .lede {
   margin: 0;
   color: var(--ash, #4A5168);
-  max-width: 48rem;
+  max-width: 40rem;
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -794,10 +799,10 @@ header.top-bar .wordmark,
   list-style: none;
   margin: 0.85rem 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 0.85rem 1.5rem;
-  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 40rem;
 }
 .lede-points__label {
   margin: 0 0 0.15rem;
@@ -814,12 +819,14 @@ header.top-bar .wordmark,
   line-height: 1.45;
 }
 .panel-toolbar .controls {
-  flex: 0 0 auto;
-  width: 100%;
+  flex: 0 1 30rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  min-width: 0;
+  min-width: min(100%, 18rem);
+}
+@media (min-width: 1100px) {
+  .panel-toolbar .controls { flex-basis: 32rem; }
 }
 .control-group {
   display: flex;
@@ -949,6 +956,7 @@ header.top-bar .wordmark,
   border-radius: 8px;
   overflow: hidden;
   width: 100%;
+  max-width: 100%;
 }
 
 

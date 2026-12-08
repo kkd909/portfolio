@@ -7,983 +7,983 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#111420">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meridian Design System — Case Study · Kirsten Duell</title>
+<title>Meridian Design System - Case Study · Kirsten Duell</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
-
-  :root {
-  --page-gutter-x: 4rem;
-
-    --ink: #0f1117;
-    --paper: #ffffff;
-    --warm-mid: #f1f5f9;
-    --muted: #64748b;
-    --rule: #e2e8f0;
-    --tag-bg: #0f172a;
-    --tag-text: #f8fafc;
-    /* Meridian CS6 amber — this page is a single case study */
-    --cs-accent:      #f59e0b;
-    --cs-accent-soft: #fffbeb;
-    --cs-accent-mid:  #fde68a;
-    --cs-accent-text: #92400e;
-    --cs-accent-dark: #451a03;
-  }
-
-  /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
-  #cs1 {
-    --cs-accent:      #a3e635;
-    --cs-accent-soft: #f7fee7;
-    --cs-accent-mid:  #d9f99d;
-    --cs-accent-text: #3a7a00;
-    --cs-accent-dark: #1a2e05;
-  }
-  #cs2 {
-    --cs-accent:      #38bdf8;
-    --cs-accent-soft: #f0f9ff;
-    --cs-accent-mid:  #bae6fd;
-    --cs-accent-text: #0369a1;
-    --cs-accent-dark: #0c2a3d;
-  }
-  #cs3 {
-    --cs-accent:      #a78bfa;
-    --cs-accent-soft: #f5f3ff;
-    --cs-accent-mid:  #ddd6fe;
-    --cs-accent-text: #5b21b6;
-    --cs-accent-dark: #2e1065;
-  }
-  #cs4 {
-    --cs-accent:      #34d399;
-    --cs-accent-soft: #f0fdf9;
-    --cs-accent-mid:  #6ee7c7;
-    --cs-accent-text: #065f46;
-    --cs-accent-dark: #022c22;
-  }
-  #cs5 {
-    --cs-accent:      #f472b6;
-    --cs-accent-soft: #fdf2f8;
-    --cs-accent-mid:  #fbcfe8;
-    --cs-accent-text: #9d174d;
-    --cs-accent-dark: #500724;
-  }
-  #cs6 {
-    --cs-accent:      #f59e0b;
-    --cs-accent-soft: #fffbeb;
-    --cs-accent-mid:  #fde68a;
-    --cs-accent-text: #92400e;
-    --cs-accent-dark: #451a03;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: #ffffff;
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  /* HEADER */
-  header {
-    border-bottom: 1px solid var(--rule);
-    padding: 3rem var(--page-gutter-x) 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .header-left h1 {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-  }
-
-  .header-left p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .role-tags {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .role-tag {
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-  }
-
-  /* NAV */
-  nav {
-    padding: 1rem var(--page-gutter-x);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    gap: 2rem;
-    overflow-x: auto;
-  }
-
-  nav a {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-
-  nav a:hover { color: #3a7a00; }
-
-  /* MAIN */
-  main {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 var(--page-gutter-x) 6rem;
-    overflow-x: hidden;
-  }
-
-  /* CASE STUDY */
-  .case-study {
-    padding: 5rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .case-study:last-child { border-bottom: none; }
-
-  /* EYEBROW */
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .cs-number {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--cs-accent-text);
-    letter-spacing: 0.1em;
-  }
-
-  .cs-status {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-  }
-
-  /* TITLE */
-  .case-study h2 {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-  }
-
-  .case-study h2 em {
-    font-style: italic;
-    color: var(--cs-accent-text);
-  }
-
-  .cs-subtitle {
-    color: var(--muted);
-    font-size: 1rem;
-    margin-bottom: 2.5rem;
-  }
-
-  /* META GRID */
-  .meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 3rem;
-  }
-
-  .meta-item {
-    padding: 1rem 1.25rem;
-    border-right: 1px solid var(--rule);
-  }
-
-  .meta-item:last-child { border-right: none; }
-
-  .meta-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-  }
-
-  .meta-value {
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  /* ROLE LENS TAGS */
-  .role-lens {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-
-  .lens-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    padding: 0.3rem 0.7rem;
-    border-radius: 2px;
-    background: var(--cs-accent-soft);
-    color: var(--cs-accent-text);
-    border: 1px solid var(--cs-accent-mid);
-  }
-
-  .lens-tag.tag-primary {
-    background: var(--cs-accent-dark);
-    color: var(--cs-accent);
-    border-color: var(--cs-accent-mid);
-  }
-
-  .lens-tag.tag-secondary {
-    background: #ffffff;
-    color: #374151;
-    border-color: #e2e4e9;
-  }
-
-  .persona-orient {
-    margin-bottom: 2.5rem;
-    padding: 1.15rem 1.25rem;
-    background: var(--cs-accent-soft);
-    border: 1px solid var(--cs-accent-mid);
-    border-left: 3px solid var(--cs-accent);
-    border-radius: 0 6px 6px 0;
-  }
-
-  .persona-orient h3 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.65rem;
-  }
-
-  .persona-orient p {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-  }
-
-  .persona-orient p:last-child { margin-bottom: 0; }
-
-  .cs-product-hero {
-    margin: 0 0 2.75rem;
-    background: #111420;
-    border-radius: 6px;
-    overflow: hidden;
-    padding: 0;
-    line-height: 0;
-  }
-
-  .cs-product-hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* CONTENT SECTIONS */
-  .cs-section {
-    margin-bottom: 2.5rem;
-  }
-
-  .cs-section h3 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .cs-section p {
-    color: #2a2520;
-    font-size: 0.975rem;
-    line-height: 1.8;
-    margin-bottom: 0.75rem;
-    overflow-wrap: break-word;
-  }
-
-  .two-col .cs-section {
-    min-width: 0;
-  }
-
-  .cs-section p:last-child { margin-bottom: 0; }
-
-  /* TWO COLUMN */
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (max-width: 680px) {
-    .two-col { grid-template-columns: 1fr; }
-  }
-
-  /* CALLOUT */
-  .callout {
-    background: var(--cs-accent-soft);
-    border-left: 3px solid var(--cs-accent);
-    padding: 1.25rem 1.5rem;
-    border-radius: 0 4px 4px 0;
-    margin-bottom: 2.5rem;
-  }
-
-  .callout p {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.15rem;
-    line-height: 1.5;
-    color: var(--ink);
-    max-width: none;
-  }
-
-  /* OUTCOME METRICS */
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 2.5rem;
-  }
-
-  .metric {
-    background: #ffffff;
-    padding: 1.5rem 1.25rem;
-    text-align: center;
-  }
-
-  .metric-value {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 2rem;
-    color: var(--cs-accent-text);
-    line-height: 1;
-    margin-bottom: 0.35rem;
-  }
-
-  .metric-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.4;
-  }
-
-  /* DESIGN DECISIONS LIST */
-  .decisions {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .decisions li {
-    position: relative;
-    padding-left: 2.25rem;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #2a2520;
-    overflow-wrap: break-word;
-  }
-
-  .decisions li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    top: 0.1rem;
-    width: 1.5rem;
-    color: var(--cs-accent-text);
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  /* ROLE LENS BREAKDOWN */
-  .lens-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .lens-item {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 1rem;
-    align-items: start;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .lens-label-pill {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    padding: 0.3rem 0.7rem;
-    border-radius: 2px;
-    background: #1e2028;
-    color: #e2e8f0;
-    border: 1px solid #2e3139;
-    text-align: center;
-    letter-spacing: 0.04em;
-    align-self: start;
-    margin-top: 0.15rem;
-  }
-
-  .lens-label-pill.pill-primary {
-    background: var(--cs-accent-dark);
-    color: var(--cs-accent);
-    border-color: var(--cs-accent-text);
-  }
-
-  /* VISUAL PLACEHOLDER */
-  .visual-placeholder {
-    margin-bottom: 2.5rem;
-    border: 1.5px dashed var(--cs-accent-text);
-    border-radius: 4px;
-    background: var(--cs-accent-soft);
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 200px;
-    text-align: center;
-    position: relative;
-  }
-
-  .visual-placeholder::before {
-    content: '↑ INSERT SCREENSHOT OR DIAGRAM HERE ↑';
-    position: absolute;
-    top: 0.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.12em;
-    color: #3a7a00;
-    white-space: nowrap;
-    background: var(--cs-accent-mid);
-    padding: 0.15rem 0.5rem;
-    border-radius: 0 0 2px 2px;
-  }
-
-  .visual-placeholder-icon {
-    font-size: 1.75rem;
-    margin-bottom: 0.25rem;
-    opacity: 0.5;
-  }
-
-  .visual-placeholder-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.25rem;
-  }
-
-  .visual-placeholder-title {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.05rem;
-    color: #1e2028;
-    margin-bottom: 0.35rem;
-  }
-
-  .visual-placeholder-desc {
-    font-size: 0.825rem;
-    color: #4b5563;
-    max-width: 500px;
-    line-height: 1.6;
-  }
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .principle-card {
-    background: #ffffff;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 1.25rem;
-    border-top: 3px solid var(--cs-accent);
-  }
-
-  .principle-card strong {
-    display: block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.5rem;
-  }
-
-  .principle-card p {
-    font-size: 0.9rem;
-    color: #374151;
-    line-height: 1.6;
-    margin: 0;
-  }
-  .nda-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    padding: 0.25rem 0.6rem;
-    border: 1px dashed var(--rule);
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-  }
-
-  /* INTERACTIVE ARTIFACT BLOCK */
-  .cs-interactive-block {
-    margin-top: 2rem;
-    margin-bottom: 2.5rem;
-    padding: 1.5rem;
-    background: var(--ink);
-    border-radius: 4px;
-    border-left: 3px solid var(--cs-accent);
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .cs-interactive-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cs-accent);
-    margin-bottom: 0.5rem;
-  }
-
-  .cs-interactive-desc {
-    font-size: 0.975rem;
-    color: #9ca3af;
-    line-height: 1.8;
-    margin-bottom: 1.25rem;
-    max-width: none;
-    width: 100%;
-  }
-
-  .cs-interactive-buttons {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .cs-interactive-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    padding: 0.55rem 1rem;
-    border-radius: 2px;
-    text-decoration: none;
-    border: 1px solid #2e3139;
-    color: #9ca3af;
-    background: transparent;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .cs-interactive-btn:hover {
-    border-color: var(--cs-accent);
-    color: var(--cs-accent-text);
-  }
-
-  .cs-interactive-btn-primary {
-    background: var(--cs-accent);
-    border-color: var(--cs-accent);
-    color: #111827;
-  }
-
-  .cs-interactive-btn-primary:hover {
-    background: var(--cs-accent-mid);
-    border-color: var(--cs-accent-mid);
-    color: #111827;
-  }
-  @media (max-width: 768px) {
-    header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
-    .meta-grid { grid-template-columns: 1fr 1fr; }
-    .meta-item { border-bottom: 1px solid var(--rule); }
-    .lens-item { grid-template-columns: 1fr; }
-    .role-tags { justify-content: flex-start; }
-  }
-
-
-  .dd-header {
-    background: #111420;
-    border-bottom: 1px solid #2E3450;
-    padding: 1.1rem var(--page-gutter-x);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .dd-wordmark {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 1rem;
-    color: #E8EAF2;
-    text-decoration: none;
-    letter-spacing: -0.02em;
-  }
-  .dd-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    color: #9BA3BE;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.2rem;
-  }
-  .dd-nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-  .dd-link {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: #9BA3BE;
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid #2E3450;
-    border-radius: 2px;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .dd-link:hover { color: var(--cs-accent); border-color: var(--cs-accent); }
-  .dd-link.primary { background: var(--cs-accent); border-color: var(--cs-accent); color: #111420; }
-  .dd-link.primary:hover { background: var(--cs-accent-mid); border-color: var(--cs-accent-mid); color: #111420; }
-  .dd-footer {
-    background: #111420;
-    border-top: 1px solid #2E3450;
-    padding: 1.5rem var(--page-gutter-x);
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .dd-footer a {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: #9BA3BE;
-    text-decoration: none;
-  }
-  .dd-footer a:hover { color: var(--cs-accent); }
-  body { background: #ffffff; }
-  .case-study { padding-top: 3.5rem; }
-  @media (max-width: 768px) {
-    .dd-header, .dd-footer { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
-  }
+ @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+ :root {
+ --page-gutter-x: 4rem;
+
+ --ink: #0f1117;
+ --paper: #ffffff;
+ --warm-mid: #f1f5f9;
+ --muted: #64748b;
+ --rule: #e2e8f0;
+ --tag-bg: #0f172a;
+ --tag-text: #f8fafc;
+ /* Meridian CS6 amber - this page is a single case study */
+ --cs-accent: #f59e0b;
+ --cs-accent-soft: #fffbeb;
+ --cs-accent-mid: #fde68a;
+ --cs-accent-text: #92400e;
+ --cs-accent-dark: #451a03;
+ }
+
+ /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
+ #cs1 {
+ --cs-accent: #a3e635;
+ --cs-accent-soft: #f7fee7;
+ --cs-accent-mid: #d9f99d;
+ --cs-accent-text: #3a7a00;
+ --cs-accent-dark: #1a2e05;
+ }
+ #cs2 {
+ --cs-accent: #38bdf8;
+ --cs-accent-soft: #f0f9ff;
+ --cs-accent-mid: #bae6fd;
+ --cs-accent-text: #0369a1;
+ --cs-accent-dark: #0c2a3d;
+ }
+ #cs3 {
+ --cs-accent: #a78bfa;
+ --cs-accent-soft: #f5f3ff;
+ --cs-accent-mid: #ddd6fe;
+ --cs-accent-text: #5b21b6;
+ --cs-accent-dark: #2e1065;
+ }
+ #cs4 {
+ --cs-accent: #34d399;
+ --cs-accent-soft: #f0fdf9;
+ --cs-accent-mid: #6ee7c7;
+ --cs-accent-text: #065f46;
+ --cs-accent-dark: #022c22;
+ }
+ #cs5 {
+ --cs-accent: #f472b6;
+ --cs-accent-soft: #fdf2f8;
+ --cs-accent-mid: #fbcfe8;
+ --cs-accent-text: #9d174d;
+ --cs-accent-dark: #500724;
+ }
+ #cs6 {
+ --cs-accent: #f59e0b;
+ --cs-accent-soft: #fffbeb;
+ --cs-accent-mid: #fde68a;
+ --cs-accent-text: #92400e;
+ --cs-accent-dark: #451a03;
+ }
+
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: 'IBM Plex Sans', sans-serif;
+ background: #ffffff;
+ color: var(--ink);
+ font-size: 16px;
+ line-height: 1.7;
+ }
+
+ /* HEADER */
+ header {
+ border-bottom: 1px solid var(--rule);
+ padding: 3rem var(--page-gutter-x) 2.5rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ gap: 2rem;
+ flex-wrap: wrap;
+ }
+
+ .header-left h1 {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(2rem, 4vw, 3rem);
+ line-height: 1.1;
+ letter-spacing: -0.02em;
+ margin-bottom: 0.5rem;
+ }
+
+ .header-left p {
+ color: var(--muted);
+ font-size: 0.9rem;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ }
+
+ .role-tags {
+ display: flex;
+ gap: 0.5rem;
+ flex-wrap: wrap;
+ justify-content: flex-end;
+ }
+
+ .role-tag {
+ background: var(--tag-bg);
+ color: var(--tag-text);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ padding: 0.35rem 0.75rem;
+ border-radius: 2px;
+ letter-spacing: 0.05em;
+ }
+
+ /* NAV */
+ nav {
+ padding: 1rem var(--page-gutter-x);
+ border-bottom: 1px solid var(--rule);
+ display: flex;
+ gap: 2rem;
+ overflow-x: auto;
+ }
+
+ nav a {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.75rem;
+ color: var(--muted);
+ text-decoration: none;
+ letter-spacing: 0.06em;
+ white-space: nowrap;
+ transition: color 0.2s;
+ }
+
+ nav a:hover { color: #3a7a00; }
+
+ /* MAIN */
+ main {
+ max-width: 1100px;
+ width: 100%;
+ margin: 0 auto;
+ padding: 0 var(--page-gutter-x) 6rem;
+ overflow-x: hidden;
+ }
+
+ /* CASE STUDY */
+ .case-study {
+ padding: 5rem 0;
+ border-bottom: 1px solid var(--rule);
+ }
+
+ .case-study:last-child { border-bottom: none; }
+
+ /* EYEBROW */
+ .eyebrow {
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ margin-bottom: 1.25rem;
+ }
+
+ .cs-number {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: var(--cs-accent-text);
+ letter-spacing: 0.1em;
+ }
+
+ .cs-status {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: var(--muted);
+ letter-spacing: 0.06em;
+ padding: 0.2rem 0.6rem;
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ }
+
+ /* TITLE */
+ .case-study h2 {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+ line-height: 1.15;
+ letter-spacing: -0.02em;
+ margin-bottom: 0.5rem;
+ }
+
+ .case-study h2 em {
+ font-style: italic;
+ color: var(--cs-accent-text);
+ }
+
+ .cs-subtitle {
+ color: var(--muted);
+ font-size: 1rem;
+ margin-bottom: 2.5rem;
+ }
+
+ /* META GRID */
+ .meta-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+ gap: 0;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ overflow: hidden;
+ margin-bottom: 3rem;
+ }
+
+ .meta-item {
+ padding: 1rem 1.25rem;
+ border-right: 1px solid var(--rule);
+ }
+
+ .meta-item:last-child { border-right: none; }
+
+ .meta-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ margin-bottom: 0.35rem;
+ }
+
+ .meta-value {
+ font-size: 0.875rem;
+ font-weight: 500;
+ line-height: 1.3;
+ }
+
+ /* ROLE LENS TAGS */
+ .role-lens {
+ display: flex;
+ gap: 0.4rem;
+ flex-wrap: wrap;
+ margin-bottom: 2.5rem;
+ }
+
+ .lens-tag {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ letter-spacing: 0.06em;
+ padding: 0.3rem 0.7rem;
+ border-radius: 2px;
+ background: var(--cs-accent-soft);
+ color: var(--cs-accent-text);
+ border: 1px solid var(--cs-accent-mid);
+ }
+
+ .lens-tag.tag-primary {
+ background: var(--cs-accent-dark);
+ color: var(--cs-accent);
+ border-color: var(--cs-accent-mid);
+ }
+
+ .lens-tag.tag-secondary {
+ background: #ffffff;
+ color: #374151;
+ border-color: #e2e4e9;
+ }
+
+ .persona-orient {
+ margin-bottom: 2.5rem;
+ padding: 1.15rem 1.25rem;
+ background: var(--cs-accent-soft);
+ border: 1px solid var(--cs-accent-mid);
+ border-left: 3px solid var(--cs-accent);
+ border-radius: 0 6px 6px 0;
+ }
+
+ .persona-orient h3 {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.65rem;
+ }
+
+ .persona-orient p {
+ font-size: 0.95rem;
+ line-height: 1.55;
+ color: var(--ink);
+ margin-bottom: 0.5rem;
+ }
+
+ .persona-orient p:last-child { margin-bottom: 0; }
+
+ .cs-product-hero {
+ margin: 0 0 2.75rem;
+ background: #111420;
+ border-radius: 6px;
+ overflow: hidden;
+ padding: 0;
+ line-height: 0;
+ }
+
+ .cs-product-hero img {
+ display: block;
+ width: 100%;
+ height: auto;
+ }
+
+ /* CONTENT SECTIONS */
+ .cs-section {
+ margin-bottom: 2.5rem;
+ }
+
+ .cs-section h3 {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--muted);
+ margin-bottom: 1rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid var(--rule);
+ }
+
+ .cs-section p {
+ color: #2a2520;
+ font-size: 0.975rem;
+ line-height: 1.8;
+ margin-bottom: 0.75rem;
+ overflow-wrap: break-word;
+ }
+
+ .two-col .cs-section {
+ min-width: 0;
+ }
+
+ .cs-section p:last-child { margin-bottom: 0; }
+
+ /* TWO COLUMN */
+ .two-col {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 2rem;
+ margin-bottom: 2.5rem;
+ }
+
+ @media (max-width: 680px) {
+ .two-col { grid-template-columns: 1fr; }
+ }
+
+ /* CALLOUT */
+ .callout {
+ background: var(--cs-accent-soft);
+ border-left: 3px solid var(--cs-accent);
+ padding: 1.25rem 1.5rem;
+ border-radius: 0 4px 4px 0;
+ margin-bottom: 2.5rem;
+ }
+
+ .callout p {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 1.15rem;
+ line-height: 1.5;
+ color: var(--ink);
+ max-width: none;
+ }
+
+ /* OUTCOME METRICS */
+ .metrics {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+ gap: 1px;
+ background: var(--rule);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ overflow: hidden;
+ margin-bottom: 2.5rem;
+ }
+
+ .metric {
+ background: #ffffff;
+ padding: 1.5rem 1.25rem;
+ text-align: center;
+ }
+
+ .metric-value {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 2rem;
+ color: var(--cs-accent-text);
+ line-height: 1;
+ margin-bottom: 0.35rem;
+ }
+
+ .metric-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ line-height: 1.4;
+ }
+
+ /* DESIGN DECISIONS LIST */
+ .decisions {
+ list-style: none;
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+ }
+
+ .decisions li {
+ position: relative;
+ padding-left: 2.25rem;
+ font-size: 0.95rem;
+ line-height: 1.6;
+ color: #2a2520;
+ overflow-wrap: break-word;
+ }
+
+ .decisions li::before {
+ content: '→';
+ position: absolute;
+ left: 0;
+ top: 0.1rem;
+ width: 1.5rem;
+ color: var(--cs-accent-text);
+ font-family: 'IBM Plex Mono', monospace;
+ }
+
+ /* ROLE LENS BREAKDOWN */
+ .lens-breakdown {
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+ }
+
+ .lens-item {
+ display: grid;
+ grid-template-columns: 160px 1fr;
+ gap: 1rem;
+ align-items: start;
+ font-size: 0.9rem;
+ line-height: 1.6;
+ }
+
+ .lens-label-pill {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ padding: 0.3rem 0.7rem;
+ border-radius: 2px;
+ background: #1e2028;
+ color: #e2e8f0;
+ border: 1px solid #2e3139;
+ text-align: center;
+ letter-spacing: 0.04em;
+ align-self: start;
+ margin-top: 0.15rem;
+ }
+
+ .lens-label-pill.pill-primary {
+ background: var(--cs-accent-dark);
+ color: var(--cs-accent);
+ border-color: var(--cs-accent-text);
+ }
+
+ /* VISUAL PLACEHOLDER */
+ .visual-placeholder {
+ margin-bottom: 2.5rem;
+ border: 1.5px dashed var(--cs-accent-text);
+ border-radius: 4px;
+ background: var(--cs-accent-soft);
+ padding: 2rem 1.5rem;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 0.5rem;
+ min-height: 200px;
+ text-align: center;
+ position: relative;
+ }
+
+ .visual-placeholder::before {
+ content: '↑ INSERT SCREENSHOT OR DIAGRAM HERE ↑';
+ position: absolute;
+ top: 0.5rem;
+ left: 50%;
+ transform: translateX(-50%);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ letter-spacing: 0.12em;
+ color: #3a7a00;
+ white-space: nowrap;
+ background: var(--cs-accent-mid);
+ padding: 0.15rem 0.5rem;
+ border-radius: 0 0 2px 2px;
+ }
+
+ .visual-placeholder-icon {
+ font-size: 1.75rem;
+ margin-bottom: 0.25rem;
+ opacity: 0.5;
+ }
+
+ .visual-placeholder-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.25rem;
+ }
+
+ .visual-placeholder-title {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 1.05rem;
+ color: #1e2028;
+ margin-bottom: 0.35rem;
+ }
+
+ .visual-placeholder-desc {
+ font-size: 0.825rem;
+ color: #4b5563;
+ max-width: 500px;
+ line-height: 1.6;
+ }
+ .principles {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+
+ .principle-card {
+ background: #ffffff;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 1.25rem;
+ border-top: 3px solid var(--cs-accent);
+ }
+
+ .principle-card strong {
+ display: block;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.5rem;
+ }
+
+ .principle-card p {
+ font-size: 0.9rem;
+ color: #374151;
+ line-height: 1.6;
+ margin: 0;
+ }
+ .nda-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.06em;
+ padding: 0.25rem 0.6rem;
+ border: 1px dashed var(--rule);
+ border-radius: 2px;
+ margin-bottom: 1.5rem;
+ }
+
+ /* INTERACTIVE ARTIFACT BLOCK */
+ .cs-interactive-block {
+ margin-top: 2rem;
+ margin-bottom: 2.5rem;
+ padding: 1.5rem;
+ background: var(--ink);
+ border-radius: 4px;
+ border-left: 3px solid var(--cs-accent);
+ width: 100%;
+ box-sizing: border-box;
+ }
+
+ .cs-interactive-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--cs-accent);
+ margin-bottom: 0.5rem;
+ }
+
+ .cs-interactive-desc {
+ font-size: 0.975rem;
+ color: #9ca3af;
+ line-height: 1.8;
+ margin-bottom: 1.25rem;
+ max-width: none;
+ width: 100%;
+ }
+
+ .cs-interactive-buttons {
+ display: flex;
+ gap: 0.75rem;
+ flex-wrap: wrap;
+ }
+
+ .cs-interactive-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.72rem;
+ letter-spacing: 0.04em;
+ padding: 0.55rem 1rem;
+ border-radius: 2px;
+ text-decoration: none;
+ border: 1px solid #2e3139;
+ color: #9ca3af;
+ background: transparent;
+ transition: all 0.2s;
+ white-space: nowrap;
+ }
+
+ .cs-interactive-btn:hover {
+ border-color: var(--cs-accent);
+ color: var(--cs-accent-text);
+ }
+
+ .cs-interactive-btn-primary {
+ background: var(--cs-accent);
+ border-color: var(--cs-accent);
+ color: #111827;
+ }
+
+ .cs-interactive-btn-primary:hover {
+ background: var(--cs-accent-mid);
+ border-color: var(--cs-accent-mid);
+ color: #111827;
+ }
+ @media (max-width: 768px) {
+ header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
+ .meta-grid { grid-template-columns: 1fr 1fr; }
+ .meta-item { border-bottom: 1px solid var(--rule); }
+ .lens-item { grid-template-columns: 1fr; }
+ .role-tags { justify-content: flex-start; }
+ }
+
+
+ .dd-header {
+ background: #111420;
+ border-bottom: 1px solid #2E3450;
+ padding: 1.1rem var(--page-gutter-x);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 1.5rem;
+ flex-wrap: wrap;
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ .dd-wordmark {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 1rem;
+ color: #E8EAF2;
+ text-decoration: none;
+ letter-spacing: -0.02em;
+ }
+ .dd-meta {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ color: #9BA3BE;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ margin-top: 0.2rem;
+ }
+ .dd-nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+ .dd-link {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: #9BA3BE;
+ text-decoration: none;
+ letter-spacing: 0.06em;
+ padding: 0.4rem 0.85rem;
+ border: 1px solid #2E3450;
+ border-radius: 2px;
+ transition: all 0.2s;
+ white-space: nowrap;
+ }
+ .dd-link:hover { color: var(--cs-accent); border-color: var(--cs-accent); }
+ .dd-link.primary { background: var(--cs-accent); border-color: var(--cs-accent); color: #111420; }
+ .dd-link.primary:hover { background: var(--cs-accent-mid); border-color: var(--cs-accent-mid); color: #111420; }
+ .dd-footer {
+ background: #111420;
+ border-top: 1px solid #2E3450;
+ padding: 1.5rem var(--page-gutter-x);
+ display: flex;
+ justify-content: space-between;
+ gap: 1rem;
+ flex-wrap: wrap;
+ }
+ .dd-footer a {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: #9BA3BE;
+ text-decoration: none;
+ }
+ .dd-footer a:hover { color: var(--cs-accent); }
+ body { background: #ffffff; }
+ .case-study { padding-top: 3.5rem; }
+ @media (max-width: 768px) {
+ .dd-header, .dd-footer { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
+ }
 
 
 @media (max-width: 768px) {
-  :root { --page-gutter-x: 1.5rem !important; }
+ :root { --page-gutter-x: 1.5rem !important; }
 }
 </style>
 </head>
 <body>
 
 <header class="dd-header">
-  <div>
-    <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · system.build · 01 — Meridian Design System</div>
-  </div>
-  <div class="dd-nav">
-    <a class="dd-link" href="index.html">← portfolio home</a>
-    <a class="dd-link primary" href="meridian_explorer_sigform.html">Open explorer →</a>
-  </div>
+ <div>
+ <a class="dd-wordmark" href="index.html">kirsten duell</a>
+ <div class="dd-meta">Case study deep dive · system.build · 01 - Meridian Design System</div>
+ </div>
+ <div class="dd-nav">
+ <a class="dd-link" href="index.html">← portfolio home</a>
+ <a class="dd-link primary" href="meridian_explorer_sigform.html">Open explorer →</a>
+ </div>
 </header>
 
 <main>
 <section class="case-study" id="cs6">
 
-    <div class="eyebrow">
-      <span class="cs-number">01 / 06</span>
-      <span class="cs-status">Internal Tooling - LegalTech Consultancy</span>
-    </div>
+ <div class="eyebrow">
+ <span class="cs-number">01 / 06</span>
+ <span class="cs-status">Internal Tooling - LegalTech Consultancy</span>
+ </div>
 
-    <figure class="cs-product-hero">
-      <img src="assets/work/meridian.png" alt="Meridian Design System — multi-fidelity Figma components" width="1600" height="900" loading="lazy" decoding="async">
-    </figure>
+ <figure class="cs-product-hero">
+ <img src="assets/work/meridian.png" alt="Meridian Design System - multi-fidelity Figma components" width="1600" height="900" loading="lazy" decoding="async">
+ </figure>
 
-    <div class="nda-badge">Consultancy name anonymized</div>
+ <div class="nda-badge">Consultancy name anonymized</div>
 
-    <div class="meta-grid">
-      <div class="meta-item">
-        <div class="meta-label">My Role</div>
-        <div class="meta-value">Sole design systems engineer · visual language &amp; Figma library</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Users</div>
-        <div class="meta-value">3 consultants. Agency runs toggles.</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Replaces</div>
-        <div class="meta-value">Balsamiq. Lives in Figma.</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Architecture</div>
-        <div class="meta-value">8 components. 3 fidelities. One instance.</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Stack</div>
-        <div class="meta-value">Figma · Storybook · React · TypeScript · Vite</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Adoption</div>
-        <div class="meta-value">No upgrade asks in first 3 months</div>
-      </div>
-    </div>
+ <div class="meta-grid">
+ <div class="meta-item">
+ <div class="meta-label">My Role</div>
+ <div class="meta-value">Sole design systems engineer · visual language &amp; Figma library</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Users</div>
+ <div class="meta-value">3 consultants. Agency runs toggles.</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Replaces</div>
+ <div class="meta-value">Balsamiq. Lives in Figma.</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Architecture</div>
+ <div class="meta-value">8 components. 3 fidelities. One instance.</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Stack</div>
+ <div class="meta-value">Figma · Storybook · React · TypeScript · Vite</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Adoption</div>
+ <div class="meta-value">No upgrade asks in first 3 months</div>
+ </div>
+ </div>
 
-    <div class="role-lens">
-      <span class="lens-tag tag-primary">Visual Design</span>
-      <span class="lens-tag tag-primary">Design Systems</span>
-      <span class="lens-tag tag-secondary">Typography · color · density</span>
-      <span class="lens-tag tag-secondary">Figma library</span>
-      <span class="lens-tag tag-secondary">Tokens</span>
-      <span class="lens-tag tag-secondary">Mentorship</span>
-    </div>
+ <div class="role-lens">
+ <span class="lens-tag tag-primary">Visual Design</span>
+ <span class="lens-tag tag-primary">Design Systems</span>
+ <span class="lens-tag tag-secondary">Typography · color · density</span>
+ <span class="lens-tag tag-secondary">Figma library</span>
+ <span class="lens-tag tag-secondary">Tokens</span>
+ <span class="lens-tag tag-secondary">Mentorship</span>
+ </div>
 
-    <div class="persona-orient">
-      <h3>Who this is for</h3>
-      <p><strong>Primary user:</strong> Discovery consultants (legal, legal IT, design tech) running client workshops in Figma.</p>
-      <p><strong>Whose lens:</strong> The product is operated in the room by consultants toggling fidelity with a partner in the meeting. This case is told from the systems engineer who authored the visual language — typography, color, density tokens, multi-fidelity components — and later ships production UI on 20+ legal platforms.</p>
-    </div>
+ <div class="persona-orient">
+ <h3>Who this is for</h3>
+ <p><strong>Primary user:</strong> Discovery consultants (legal, legal IT, design tech) running client workshops in Figma.</p>
+ <p><strong>Whose lens:</strong> The product is operated in the room by consultants toggling fidelity with a partner in the meeting. This case is told from the systems engineer who authored the visual language (typography, color, density tokens, multi-fidelity components) and later ships production UI on 20+ legal platforms.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>Opening</h3>
-      <p>Client discovery is where visual direction becomes a system. Three consultants (law, legal IT, design tech) walked into those rooms with wireframes that could not move — wrong polish closed functional talk, and brand swaps meant starting over. Extra meetings, or a session that never went deep enough.</p>
-    </div>
+ <div class="cs-section">
+ <h3>Opening</h3>
+ <p>Client discovery is where visual direction becomes a system. Three consultants (law, legal IT, design tech) walked into those rooms with wireframes that could not move - wrong polish closed functional talk, and brand swaps meant starting over. Extra meetings, or a session that never went deep enough.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>The problem</h3>
-      <p>Balsamiq was fine for low-fi sketching. When the review cycle compressed, it could not step from a placeholder grid to "what does overdue look like" to "search across 200 matters" in the same file. High fidelity was worse in a different way: clients obsessed over look, not function. Low fidelity stays a valid tool. The default just cannot be a static polish pass.</p>
-      <p>I also live with the output. I design and develop 20+ legal platforms. A wireframe that cannot hand off is my problem the next week.</p>
-    </div>
+ <div class="cs-section">
+ <h3>The problem</h3>
+ <p>Balsamiq was fine for low-fi sketching. When the review cycle compressed, it could not step from a placeholder grid to "what does overdue look like" to "search across 200 matters" in the same file. High fidelity was worse in a different way: clients obsessed over look, not function. Low fidelity stays a valid tool. The default just cannot be a static polish pass.</p>
+ <p>I also live with the output. I design and develop 20+ legal platforms. A wireframe that cannot hand off is my problem the next week.</p>
+ </div>
 
-    <div class="callout">
-      <p>Fidelity is a product decision. One Figma frame. Consultants toggle. I consume what they leave.</p>
-    </div>
+ <div class="callout">
+ <p>Fidelity is a product decision. One Figma frame. Consultants toggle. I consume what they leave.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>The product decision</h3>
-      <p>Eight core components. Three fidelity levels in one instance. Toggle layers, do not swap frames. Default low. Step to mid or high when the question needs it. Phase one stops at the eight most-used patterns. Custom components are allowed. If a custom piece shows up on more than one client wireframe, it joins the library.</p>
-      <p>The first pass was too polished. I pulled back color, type, images, and table fidelity so the room stays on structure.</p>
-    </div>
+ <div class="cs-section">
+ <h3>The product decision</h3>
+ <p>Eight core components. Three fidelity levels in one instance. Toggle layers, do not swap frames. Default low. Step to mid or high when the question needs it. Phase one stops at the eight most-used patterns. Custom components are allowed. If a custom piece shows up on more than one client wireframe, it joins the library.</p>
+ <p>The first pass was too polished. I pulled back color, type, images, and table fidelity so the room stays on structure.</p>
+ </div>
 
-    <div class="callout">
-      <p>Meridian Design System. Multi-fidelity Figma architecture for legal discovery. White-label variants per client brand. Consultancy name anonymized.</p>
-    </div>
+ <div class="callout">
+ <p>Meridian Design System. Multi-fidelity Figma architecture for legal discovery. White-label variants per client brand. Consultancy name anonymized.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>What I built</h3>
-      <ul class="decisions">
-        <li>Figma library with visibility toggles as the interaction model</li>
-        <li>One instance per component: placeholder to status to filter, same file</li>
-        <li>Layer structure consultants can run without naming discipline</li>
-        <li>2 to 3 working sessions so the agency team toggles in client meetings</li>
-        <li>Governance: eight core, custom when needed, promote repeats</li>
-      </ul>
-    </div>
+ <div class="cs-section">
+ <h3>What I built</h3>
+ <ul class="decisions">
+ <li>Figma library with visibility toggles as the interaction model</li>
+ <li>One instance per component: placeholder to status to filter, same file</li>
+ <li>Layer structure consultants can run without naming discipline</li>
+ <li>2 to 3 working sessions so the agency team toggles in client meetings</li>
+ <li>Governance: eight core, custom when needed, promote repeats</li>
+ </ul>
+ </div>
 
-    <div class="cs-section">
-      <h3>White-label and platform handoff</h3>
-      <p>The eight components are the stable core; each global firm still needs its own typography, color, and table density. Slot-style variants and token swaps let consultants run discovery in one firm’s brand without forking the library. I also implement downstream on 20+ legal platforms, so the same matter rows, status pills, and billing patterns in wireframes are the components I ship in production.</p>
-      <p>Companion system docs (Firm C / Northlake invented host): <a href="guide-firm-c-localization.html">Localization Guide</a> · <a href="guide-figma-handoff.html">Figma handoff</a> · <a href="guide-visual-craft-tokens.html">Visual craft tokens</a>.</p>
-    </div>
+ <div class="cs-section">
+ <h3>White-label and platform handoff</h3>
+ <p>The eight components are the stable core; each global firm still needs its own typography, color, and table density. Slot-style variants and token swaps let consultants run discovery in one firm’s brand without forking the library. I also implement downstream on 20+ legal platforms, so the same matter rows, status pills, and billing patterns in wireframes are the components I ship in production.</p>
+ <p>Companion system docs (Firm C / Northlake invented host): <a href="guide-firm-c-localization.html">Localization Guide</a> · <a href="guide-figma-handoff.html">Figma handoff</a> · <a href="guide-visual-craft-tokens.html">Visual craft tokens</a>.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>Decisions that mattered</h3>
-      <ul class="decisions">
-        <li>I put three fidelities in one instance because rebuilding mid-meeting is how discovery dies when the client asks a deeper question.</li>
-        <li>I capped the library at eight because adoption depends on what consultants remember in the room, not catalog breadth.</li>
-        <li>I train non-designers to run it because the win is repeatable discovery, not a library only I can maintain.</li>
-      </ul>
-    </div>
+ <div class="cs-section">
+ <h3>Decisions that mattered</h3>
+ <ul class="decisions">
+ <li>I put three fidelities in one instance because rebuilding mid-meeting is how discovery dies when the client asks a deeper question.</li>
+ <li>I capped the library at eight because adoption depends on what consultants remember in the room, not catalog breadth.</li>
+ <li>I train non-designers to run it because the win is repeatable discovery, not a library only I can maintain.</li>
+ </ul>
+ </div>
 
-    <div class="cs-section">
-      <h3>What I kept and cut</h3>
-      <p><strong>Kept:</strong> toggle architecture, single-instance components, custom-plus-pipeline, hands-on training.</p>
-      <p><strong>Cut:</strong> default high-fi, extra library components in phase one, any pattern that required a designer in every pitch.</p>
-    </div>
+ <div class="cs-section">
+ <h3>What I kept and cut</h3>
+ <p><strong>Kept:</strong> toggle architecture, single-instance components, custom-plus-pipeline, hands-on training.</p>
+ <p><strong>Cut:</strong> default high-fi, extra library components in phase one, any pattern that required a designer in every pitch.</p>
+ </div>
 
-    <div class="cs-interactive-block">
-      <div class="cs-interactive-label">The Toggle Architecture</div>
-      <p style="font-size:0.875rem;color:#9ca3af;line-height:1.6;margin-bottom:1.75rem;max-width:620px">One Figma frame per component. Consultants toggle layers, they do not swap frames. Fidelity steps in the same file while the client is talking.</p>
+ <div class="cs-interactive-block">
+ <div class="cs-interactive-label">The Toggle Architecture</div>
+ <p style="font-size:0.875rem;color:#9ca3af;line-height:1.6;margin-bottom:1.75rem;max-width:620px">One Figma frame per component. Consultants toggle layers, they do not swap frames. Fidelity steps in the same file while the client is talking.</p>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem">
 
-        <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
-          <div style="background:#fef3c7;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
-            <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">LOW FIDELITY</span>
-            <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #fde68a;border-radius:2px;color:#92400e">Default</span>
-          </div>
-          <div style="padding:0.75rem">
-            <div style="background:#f4f4f6;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;border:1px solid #e2e4e9">
-              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;color:#9ca3af">Header row placeholder</div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.25rem">
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
-            </div>
-            <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#9ca3af">Image: off · Text: lorem · Status: off</div>
-          </div>
-        </div>
+ <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
+ <div style="background:#fef3c7;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
+ <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">LOW FIDELITY</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #fde68a;border-radius:2px;color:#92400e">Default</span>
+ </div>
+ <div style="padding:0.75rem">
+ <div style="background:#f4f4f6;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;border:1px solid #e2e4e9">
+ <div style="font-family:'DM Mono',monospace;font-size:0.55rem;color:#9ca3af">Header row placeholder</div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:0.25rem">
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;font-family:'DM Mono',monospace;font-size:0.52rem;color:#d1d5db">████ ███████ ██████</div>
+ </div>
+ <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#9ca3af">Image: off · Text: lorem · Status: off</div>
+ </div>
+ </div>
 
-        <div style="background:#fff;border:1px solid #f59e0b;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px rgba(245,158,11,0.15)">
-          <div style="background:#fffbeb;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
-            <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">MID FIDELITY</span>
-            <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f59e0b;border-radius:2px;color:#fff">Active</span>
-          </div>
-          <div style="padding:0.75rem">
-            <div style="background:#1e2028;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;display:flex;gap:0.5rem">
-              <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Matter</span>
-              <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Status</span>
-              <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Due</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.25rem">
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.6rem;color:#374151">Richardson v. Apex</span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fefce8;color:#a16207;border-radius:2px">PENDING</span>
-              </div>
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.6rem;color:#374151">Westbrook Acquisition</span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#f0fdf4;color:#15803d;border-radius:2px">CURRENT</span>
-              </div>
-            </div>
-            <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#92400e">Image: off · Text: real · Status: on</div>
-          </div>
-        </div>
+ <div style="background:#fff;border:1px solid #f59e0b;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px rgba(245,158,11,0.15)">
+ <div style="background:#fffbeb;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
+ <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">MID FIDELITY</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f59e0b;border-radius:2px;color:#fff">Active</span>
+ </div>
+ <div style="padding:0.75rem">
+ <div style="background:#1e2028;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;display:flex;gap:0.5rem">
+ <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Matter</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Status</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Due</span>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:0.25rem">
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
+ <span style="font-size:0.6rem;color:#374151">Richardson v. Apex</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fefce8;color:#a16207;border-radius:2px">PENDING</span>
+ </div>
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
+ <span style="font-size:0.6rem;color:#374151">Westbrook Acquisition</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#f0fdf4;color:#15803d;border-radius:2px">CURRENT</span>
+ </div>
+ </div>
+ <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#92400e">Image: off · Text: real · Status: on</div>
+ </div>
+ </div>
 
-        <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
-          <div style="background:#fef3c7;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
-            <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">HIGH FIDELITY</span>
-            <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #fde68a;border-radius:2px;color:#92400e">Toggle on</span>
-          </div>
-          <div style="padding:0.75rem">
-            <div style="background:#1e2028;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;display:flex;justify-content:space-between;align-items:center">
-              <div style="display:flex;gap:0.5rem">
-                <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Matter</span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Status</span>
-              </div>
-              <div style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f59e0b;color:#1c1917;border-radius:2px">Filter ▾</div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.25rem">
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-left:3px solid #dc2626;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.6rem;color:#374151">Employment Dispute</span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fef2f2;color:#dc2626;border-radius:2px">OVERDUE</span>
-              </div>
-              <div style="background:#f9fafb;border:1px solid #e2e4e9;border-left:3px solid #f59e0b;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.6rem;color:#374151">IP License - TechCorp</span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fffbeb;color:#d97706;border-radius:2px">DUE SOON</span>
-              </div>
-            </div>
-            <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#92400e">Image: on · Text: real · Filter: on · Status: full</div>
-          </div>
-        </div>
+ <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
+ <div style="background:#fef3c7;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
+ <span style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:600;color:#92400e">HIGH FIDELITY</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #fde68a;border-radius:2px;color:#92400e">Toggle on</span>
+ </div>
+ <div style="padding:0.75rem">
+ <div style="background:#1e2028;border-radius:3px;padding:0.35rem 0.5rem;margin-bottom:0.4rem;display:flex;justify-content:space-between;align-items:center">
+ <div style="display:flex;gap:0.5rem">
+ <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Matter</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#9ca3af">Status</span>
+ </div>
+ <div style="font-family:'DM Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f59e0b;color:#1c1917;border-radius:2px">Filter ▾</div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:0.25rem">
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-left:3px solid #dc2626;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
+ <span style="font-size:0.6rem;color:#374151">Employment Dispute</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fef2f2;color:#dc2626;border-radius:2px">OVERDUE</span>
+ </div>
+ <div style="background:#f9fafb;border:1px solid #e2e4e9;border-left:3px solid #f59e0b;border-radius:2px;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center">
+ <span style="font-size:0.6rem;color:#374151">IP License - TechCorp</span>
+ <span style="font-family:'DM Mono',monospace;font-size:0.48rem;padding:0.06rem 0.25rem;background:#fffbeb;color:#d97706;border-radius:2px">DUE SOON</span>
+ </div>
+ </div>
+ <div style="margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:0.5rem;color:#92400e">Image: on · Text: real · Filter: on · Status: full</div>
+ </div>
+ </div>
 
-      </div>
+ </div>
 
-      <div style="background:#1e2028;border:1px solid #2e3139;border-radius:4px;padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem">
-        <div style="font-family:'DM Mono',monospace;font-size:0.58rem;color:#f59e0b;letter-spacing:0.06em;white-space:nowrap">ARCHITECTURE PRINCIPLE</div>
-        <div style="font-size:0.72rem;color:#9ca3af;line-height:1.5">One Figma frame per component. Consultants toggle layers, they do not swap frames. Any fidelity from the same file, in the meeting.</div>
-      </div>
+ <div style="background:#1e2028;border:1px solid #2e3139;border-radius:4px;padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem">
+ <div style="font-family:'DM Mono',monospace;font-size:0.58rem;color:#f59e0b;letter-spacing:0.06em;white-space:nowrap">ARCHITECTURE PRINCIPLE</div>
+ <div style="font-size:0.72rem;color:#9ca3af;line-height:1.5">One Figma frame per component. Consultants toggle layers, they do not swap frames. Any fidelity from the same file, in the meeting.</div>
+ </div>
 
-      <div style="margin-top:1.5rem">
-        <div class="cs-interactive-label" style="margin-bottom:0.5rem">Interactive Artifacts</div>
-        <div class="cs-interactive-desc">Explore all eight components across three fidelity levels: matter table, invoice table, time entry calendar, timekeeper dashboard, news, leadership message, key documents, and key contacts. Toggle Low, Mid, and High to see the layers consultants switch in a live meeting. High-fidelity table headers use <strong>i</strong> icons for billing and activity definitions.</div>
-        <div class="cs-interactive-buttons">
-          <a class="cs-interactive-btn cs-interactive-btn-primary" href="meridian_explorer_sigform.html" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Open Component Explorer →
-          </a>
-        </div>
-      </div>
+ <div style="margin-top:1.5rem">
+ <div class="cs-interactive-label" style="margin-bottom:0.5rem">Interactive Artifacts</div>
+ <div class="cs-interactive-desc">Explore all eight components across three fidelity levels: matter table, invoice table, time entry calendar, timekeeper dashboard, news, leadership message, key documents, and key contacts. Toggle Low, Mid, and High to see the layers consultants switch in a live meeting. High-fidelity table headers use <strong>i</strong> icons for billing and activity definitions.</div>
+ <div class="cs-interactive-buttons">
+ <a class="cs-interactive-btn cs-interactive-btn-primary" href="meridian_explorer_sigform.html" target="_blank">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+ Open Component Explorer →
+ </a>
+ </div>
+ </div>
 
-    </div>
+ </div>
 
-    <div class="cs-section">
-      <h3>Proof</h3>
-      <p>Branding the eight instead of rebuilding one-offs cut about 97% of that time. Taking a platform wireframe from low to high dropped from about eight hours to one. No requests to upgrade or modify the set in the first three months. The explorer shows the full toggle range. Live pitches stay scoped to the meeting. A later Storybook per client brand is separate. It is not the pitch library.</p>
-    </div>
+ <div class="cs-section">
+ <h3>Proof</h3>
+ <p>Branding the eight instead of rebuilding one-offs cut about 97% of that time. Taking a platform wireframe from low to high dropped from about eight hours to one. No requests to upgrade or modify the set in the first three months. The explorer shows the full toggle range. Live pitches stay scoped to the meeting. A later Storybook per client brand is separate. It is not the pitch library.</p>
+ </div>
 
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-value">8</div>
-        <div class="metric-label">Core components. Three fidelities. One instance.</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">~97%</div>
-        <div class="metric-label">Less branding time vs one-off rebuilds</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">8h→1h</div>
-        <div class="metric-label">Platform wireframe, low to high</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">3 mo</div>
-        <div class="metric-label">No upgrade or modification asks</div>
-      </div>
-    </div>
+ <div class="metrics">
+ <div class="metric">
+ <div class="metric-value">8</div>
+ <div class="metric-label">Core components. Three fidelities. One instance.</div>
+ </div>
+ <div class="metric">
+ <div class="metric-value">~97%</div>
+ <div class="metric-label">Less branding time vs one-off rebuilds</div>
+ </div>
+ <div class="metric">
+ <div class="metric-value">8h→1h</div>
+ <div class="metric-label">Platform wireframe, low to high</div>
+ </div>
+ <div class="metric">
+ <div class="metric-value">3 mo</div>
+ <div class="metric-label">No upgrade or modification asks</div>
+ </div>
+ </div>
 
-  </section>
+ </section>
 </main>
 
 <footer class="dd-footer">
-  <a href="index.html">← kirsten duell</a>
-  <a href="case-studies.html">all case studies</a>
-  <a href="mailto:duellkirsten@gmail.com">duellkirsten@gmail.com</a>
+ <a href="index.html">← kirsten duell</a>
+ <a href="case-studies.html">all case studies</a>
+ <a href="mailto:duellkirsten@gmail.com">duellkirsten@gmail.com</a>
 </footer>
 
 </body>

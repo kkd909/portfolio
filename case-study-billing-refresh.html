@@ -6,1911 +6,1911 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Billing Intelligence — AI-assisted convergence for Am Law 100 billing · Kirsten Duell</title>
+<title>Billing Intelligence - AI-assisted convergence for Am Law 100 billing · Kirsten Duell</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap');
-
-  :root {
-  --page-gutter-x: 4rem;
-
-    --ink: #0f1117;
-    --paper: #ffffff;
-    --warm-mid: #f1f5f9;
-    --muted: #64748b;
-    --rule: #e2e8f0;
-    --tag-bg: #0f172a;
-    --tag-text: #f8fafc;
-    /* Default CS brand — overridden per section */
-    --cs-accent:      #2563eb;
-    --cs-accent-soft: #eff6ff;
-    --cs-accent-mid:  #bfdbfe;
-    --cs-accent-text: #1d4ed8;
-    --cs-accent-dark: #1e3a8a;
-  }
-
-  /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
-  #cs1 {
-    --cs-accent:      #a3e635;
-    --cs-accent-soft: #f7fee7;
-    --cs-accent-mid:  #d9f99d;
-    --cs-accent-text: #3a7a00;
-    --cs-accent-dark: #1a2e05;
-  }
-  #cs2 {
-    --cs-accent:      #38bdf8;
-    --cs-accent-soft: #f0f9ff;
-    --cs-accent-mid:  #bae6fd;
-    --cs-accent-text: #0369a1;
-    --cs-accent-dark: #0c2a3d;
-  }
-  #cs3 {
-    --cs-accent:      #a78bfa;
-    --cs-accent-soft: #f5f3ff;
-    --cs-accent-mid:  #ddd6fe;
-    --cs-accent-text: #5b21b6;
-    --cs-accent-dark: #2e1065;
-  }
-  #cs4 {
-    --cs-accent:      #34d399;
-    --cs-accent-soft: #f0fdf9;
-    --cs-accent-mid:  #6ee7c7;
-    --cs-accent-text: #065f46;
-    --cs-accent-dark: #022c22;
-  }
-  #cs5 {
-    --cs-accent:      #f472b6;
-    --cs-accent-soft: #fdf2f8;
-    --cs-accent-mid:  #fbcfe8;
-    --cs-accent-text: #9d174d;
-    --cs-accent-dark: #500724;
-  }
-  #cs6 {
-    --cs-accent:      #f59e0b;
-    --cs-accent-soft: #fffbeb;
-    --cs-accent-mid:  #fde68a;
-    --cs-accent-text: #92400e;
-    --cs-accent-dark: #451a03;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: #ffffff;
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  /* HEADER */
-  header {
-    border-bottom: 1px solid var(--rule);
-    padding: 3rem var(--page-gutter-x) 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .header-left h1 {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-  }
-
-  .header-left p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .role-tags {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .role-tag {
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-  }
-
-  /* NAV */
-  nav {
-    padding: 1rem var(--page-gutter-x);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    gap: 2rem;
-    overflow-x: auto;
-  }
-
-  nav a {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-
-  nav a:hover { color: #3a7a00; }
-
-  /* MAIN */
-  main {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 var(--page-gutter-x) 6rem;
-    overflow-x: hidden;
-  }
-
-  /* CASE STUDY */
-  .case-study {
-    padding: 5rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .case-study:last-child { border-bottom: none; }
-
-  /* EYEBROW */
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .cs-number {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--cs-accent-text);
-    letter-spacing: 0.1em;
-  }
-
-  .cs-status {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-  }
-
-  /* TITLE */
-  .project-name {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 1rem;
-  }
-
-  .case-study h1 {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 5.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    max-width: 13em;
-    margin-bottom: 1.25rem;
-    text-wrap: balance;
-  }
-
-  .case-study h1 em {
-    font-style: italic;
-    color: var(--cs-accent-text);
-  }
-
-  .cs-subtitle {
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 2.5rem;
-  }
-
-  .story-lede {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-
-  .scenario-note {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-top: 0.75rem;
-    line-height: 1.6;
-  }
-
-  /* META GRID */
-  .meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 3rem;
-  }
-
-  .meta-item {
-    padding: 1rem 1.25rem;
-    border-right: 1px solid var(--rule);
-  }
-
-  .meta-item:last-child { border-right: none; }
-
-  .meta-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-  }
-
-  .meta-value {
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  /* ROLE LENS TAGS */
-  .role-lens {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-  }
-
-  .lens-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    padding: 0.3rem 0.7rem;
-    border-radius: 2px;
-    background: var(--cs-accent-soft);
-    color: var(--cs-accent-text);
-    border: 1px solid var(--cs-accent-mid);
-  }
-
-  .lens-tag.tag-primary {
-    background: var(--cs-accent-dark);
-    color: var(--cs-accent);
-    border-color: var(--cs-accent-mid);
-  }
-
-  .lens-tag.tag-secondary {
-    background: #ffffff;
-    color: #374151;
-    border-color: #e2e4e9;
-  }
-
-  .persona-orient {
-    margin-bottom: 2.5rem;
-    padding: 1.15rem 1.25rem;
-    background: var(--cs-accent-soft);
-    border: 1px solid var(--cs-accent-mid);
-    border-left: 3px solid var(--cs-accent);
-    border-radius: 0 6px 6px 0;
-  }
-
-  .persona-orient h3 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.65rem;
-  }
-
-  .persona-orient p {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-  }
-
-  .persona-orient p:last-child { margin-bottom: 0; }
-
-  .cs-product-hero {
-    margin: 0 0 2.75rem;
-    background: #111420;
-    border-radius: 6px;
-    overflow: hidden;
-    padding: 0;
-    line-height: 0;
-  }
-
-  .cs-product-hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* CONTENT SECTIONS */
-  .cs-section {
-    margin-bottom: 2.5rem;
-  }
-
-  .cs-section h3 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .cs-section p {
-    color: #2a2520;
-    font-size: 0.975rem;
-    line-height: 1.8;
-    margin-bottom: 0.75rem;
-    overflow-wrap: break-word;
-  }
-
-  .cs-section p:last-child { margin-bottom: 0; }
-
-  /* TWO COLUMN */
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (max-width: 680px) {
-    .two-col { grid-template-columns: 1fr; }
-  }
-
-  /* CALLOUT */
-  .callout {
-    background: var(--cs-accent-soft);
-    border-left: 3px solid var(--cs-accent);
-    padding: 1.25rem 1.5rem;
-    border-radius: 0 4px 4px 0;
-    margin-bottom: 2.5rem;
-  }
-
-  .callout p {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.15rem;
-    line-height: 1.5;
-    color: var(--ink);
-    max-width: none;
-  }
-
-  /* OUTCOME METRICS */
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 2.5rem;
-  }
-
-  .metric {
-    background: #ffffff;
-    padding: 1.5rem 1.25rem;
-    text-align: center;
-  }
-
-  .metric-value {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 2rem;
-    color: var(--cs-accent-text);
-    line-height: 1;
-    margin-bottom: 0.35rem;
-  }
-
-  .metric-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.4;
-  }
-
-  .metric-method {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 0.72rem;
-    color: var(--muted);
-    line-height: 1.45;
-    margin-top: 0.55rem;
-    text-transform: none;
-    letter-spacing: normal;
-    text-align: left;
-  }
-
-  .metrics-intro {
-    font-size: 0.875rem;
-    color: var(--muted);
-    line-height: 1.55;
-    margin-bottom: 1rem;
-    max-width: 40rem;
-  }
-
-  .metric--pending .metric-value {
-    font-size: 1.35rem;
-    color: var(--muted);
-  }
-
-  /* DESIGN DECISIONS LIST */
-  .decisions {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .decisions li {
-    position: relative;
-    padding-left: 2.25rem;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #2a2520;
-  }
-
-  .decisions li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    top: 0.1rem;
-    width: 1.5rem;
-    color: var(--cs-accent-text);
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .two-col .cs-section {
-    min-width: 0;
-  }
-
-  /* ROLE LENS BREAKDOWN */
-  .lens-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .lens-item {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 1rem;
-    align-items: start;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .lens-label-pill {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    padding: 0.3rem 0.7rem;
-    border-radius: 2px;
-    background: #1e2028;
-    color: #e2e8f0;
-    border: 1px solid #2e3139;
-    text-align: center;
-    letter-spacing: 0.04em;
-    align-self: start;
-    margin-top: 0.15rem;
-  }
-
-  .lens-label-pill.pill-primary {
-    background: var(--cs-accent-dark);
-    color: var(--cs-accent);
-    border-color: var(--cs-accent-text);
-  }
-
-  /* VISUAL PLACEHOLDER */
-  .visual-placeholder {
-    margin-bottom: 2.5rem;
-    border: 1.5px dashed var(--cs-accent-text);
-    border-radius: 4px;
-    background: var(--cs-accent-soft);
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 200px;
-    text-align: center;
-    position: relative;
-  }
-
-  .visual-placeholder::before {
-    content: '↑ INSERT SCREENSHOT OR DIAGRAM HERE ↑';
-    position: absolute;
-    top: 0.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.12em;
-    color: #3a7a00;
-    white-space: nowrap;
-    background: var(--cs-accent-mid);
-    padding: 0.15rem 0.5rem;
-    border-radius: 0 0 2px 2px;
-  }
-
-  .visual-placeholder-icon {
-    font-size: 1.75rem;
-    margin-bottom: 0.25rem;
-    opacity: 0.5;
-  }
-
-  .visual-placeholder-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.25rem;
-  }
-
-  .visual-placeholder-title {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.05rem;
-    color: #1e2028;
-    margin-bottom: 0.35rem;
-  }
-
-  .visual-placeholder-desc {
-    font-size: 0.825rem;
-    color: #4b5563;
-    max-width: 500px;
-    line-height: 1.6;
-  }
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .principle-card {
-    background: #ffffff;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 1.25rem;
-    border-top: 3px solid var(--cs-accent);
-  }
-
-  .principle-card strong {
-    display: block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--cs-accent-text);
-    margin-bottom: 0.5rem;
-  }
-
-  .principle-card p {
-    font-size: 0.9rem;
-    color: #374151;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  /* SIGNAL CONVERGENCE TIMELINES */
-  .signal-rails {
-    max-width: 100%;
-    --blue: #0369a1;
-    --blue-bright: #38bdf8;
-    --blue-soft: #f0f9ff;
-    --amber-bright: #f59e0b;
-    --violet-bright: #a78bfa;
-    --dark: #111420;
-    --dark-surface: #1a1e30;
-    --dark-rule: #2e3450;
-    --dark-text: #e8eaf2;
-    --dark-muted: #9ba3be;
-    overflow: hidden;
-    margin-top: 1rem;
-    border-radius: 4px;
-    background: var(--dark);
-  }
-  .signal-rails-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--dark-rule);
-    color: var(--dark-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-  }
-  .signal-rails-replay {
-    border: 1px solid var(--dark-rule);
-    border-radius: 2px;
-    background: transparent;
-    color: var(--blue-bright);
-    cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    padding: 0.35rem 0.55rem;
-  }
-  .signal-rails-replay:hover,
-  .signal-rails-replay:focus-visible {
-    border-color: var(--blue-bright);
-    outline: none;
-  }
-  .rails-board {
-    padding: 2rem;
-    background: var(--dark);
-  }
-  .rails-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px 240px;
-    gap: 1rem;
-    align-items: center;
-    min-height: 500px;
-  }
-  .rail-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .shared-time {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    margin-bottom: 0.6rem;
-  }
-  .shared-time-label {
-    display: flex;
-    align-items: flex-end;
-    color: var(--blue-bright);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.07em;
-  }
-  .time-ruler {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0 1rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--blue-bright);
-    color: var(--dark-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.5rem;
-  }
-  .time-ruler span { text-align: center; }
-  .time-ruler span:first-child { text-align: left; }
-  .time-ruler span:last-child { color: var(--blue-bright); text-align: right; }
-  .time-ruler::after {
-    content: '→';
-    position: absolute;
-    right: -0.25rem;
-    bottom: -0.38rem;
-    color: var(--blue-bright);
-    font-size: 0.72rem;
-  }
-  .rail-tile {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    overflow: hidden;
-    border: 1px solid var(--dark-rule);
-    border-radius: 4px;
-    background: var(--dark-surface);
-  }
-  .rail-title {
-    padding: 1rem;
-    border-right: 1px solid var(--dark-rule);
-  }
-  .rail-title strong {
-    display: block;
-    color: var(--dark-text);
-    font-size: 0.78rem;
-  }
-  .rail-title span {
-    color: var(--dark-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.53rem;
-  }
-  .rail-tile.financial .rail-title span {
-    display: block;
-    line-height: 1.5;
-  }
-  .rail-title p {
-    margin: 0.45rem 0 0;
-    color: var(--dark-muted);
-    font-size: 0.62rem;
-    line-height: 1.35;
-  }
-  .rail {
-    position: relative;
-    min-height: 108px;
-    padding: 1rem;
-  }
-  .rail-guides {
-    position: absolute;
-    inset: 0 1rem;
-    pointer-events: none;
-  }
-  .rail-guide {
-    position: absolute;
-    top: 32px;
-    bottom: 30px;
-    width: 1px;
-    background: rgba(155,163,190,0.18);
-  }
-  .rail-guide.start { left: 0; transform: translateX(-50%); }
-  .rail-guide.middle { left: 50%; transform: translateX(-50%); }
-  .rail-guide.end { right: 0; transform: translateX(50%); background: rgba(56,189,248,0.28); }
-  .rail-unit {
-    position: absolute;
-    left: 1rem;
-    right: 1rem;
-    top: 0.65rem;
-    overflow: hidden;
-    color: var(--dark-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.49rem;
-    letter-spacing: 0.04em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .rail-axis {
-    position: absolute;
-    left: 1rem;
-    right: 1rem;
-    top: 51px;
-    height: 2px;
-    background: var(--dark-rule);
-  }
-  .rail-progress {
-    position: absolute;
-    left: 1rem;
-    top: 51px;
-    width: 0;
-    height: 2px;
-    background: var(--rail-color);
-  }
-  .signal-rails.run .rail-progress { animation: railGrow 1.3s ease forwards var(--delay); }
-  .rail-node {
-    position: absolute;
-    top: 52px;
-    width: 12px;
-    height: 12px;
-    transform: translate(-50%, -50%);
-    border: 0;
-    border-radius: 50%;
-    background: var(--dark-muted);
-  }
-  .rail-node.past {
-    left: 1rem;
-    border: 2px solid var(--rail-color);
-    background: var(--dark-surface);
-  }
-  .rail-node.shift { left: 50%; background: var(--rail-color); }
-  .rail-node.now {
-    left: calc(100% - 1rem);
-    background: var(--rail-color);
-  }
-  .rail-node.now::after {
-    content: '';
-    position: absolute;
-    inset: -7px;
-    border: 4px solid var(--rail-halo);
-    border-radius: 50%;
-    opacity: 0;
-    transform: scale(0.35);
-    pointer-events: none;
-  }
-  .signal-rails.run .rail-node.now::after {
-    animation: convergencePulse 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards calc(var(--delay) + 1.3s);
-  }
-  .rail-note {
-    position: absolute;
-    right: 1rem;
-    bottom: 0.6rem;
-    left: 1rem;
-    overflow: hidden;
-    color: var(--rail-color);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.52rem;
-    text-align: right;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .rail-tile.financial { --rail-color: var(--amber-bright); --rail-halo: rgba(245,158,11,0.45); --delay: 0.1s; }
-  .rail-tile.relationship { --rail-color: var(--blue-bright); --rail-halo: rgba(56,189,248,0.45); --delay: 0.35s; }
-  .rail-tile.matter { --rail-color: var(--violet-bright); --rail-halo: rgba(167,139,250,0.45); --delay: 0.6s; }
-  .relationship .rail-axis {
-    left: 1rem;
-    right: 50%;
-    height: 1px;
-  }
-  .relationship .rail-progress { left: 50%; }
-  .relationship .rail-node.past { display: none; }
-  .relationship .rail-node.shift {
-    border: 2px solid var(--rail-color);
-    background: var(--dark-surface);
-  }
-  .signal-rails.run .relationship .rail-progress { animation-name: relationshipRailGrow; }
-  .converge-arrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--blue-bright);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.55rem;
-    text-align: center;
-  }
-  .converge-arrow > span { opacity: 0; }
-  .converge-arrow svg { display: block; }
-  .converge-desktop { width: 120px; height: 260px; }
-  .converge-responsive { display: none !important; }
-  .converge-arrow line,
-  .converge-arrow polyline,
-  .converge-arrow circle {
-    fill: none;
-    stroke: var(--blue-bright);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .converge-arrow circle {
-    fill: var(--dark-surface);
-    stroke-width: 2;
-  }
-  .converge-input,
-  .converge-spine,
-  .converge-output,
-  .converge-head {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  .converge-node {
-    opacity: 0;
-    transform: scale(0.35);
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .signal-rails.run .converge-input { animation: connectorDraw 0.4s ease forwards 1.9s; }
-  .signal-rails.run .converge-spine { animation: connectorDraw 0.45s ease forwards 2.15s; }
-  .signal-rails.run .converge-arrow > span { animation: connectorLabel 0.25s ease forwards 2.35s; }
-  .signal-rails.run .converge-node { animation: connectorNode 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards 2.5s; }
-  .signal-rails.run .converge-output { animation: connectorDraw 0.3s ease forwards 2.65s; }
-  .signal-rails.run .converge-head { animation: connectorDraw 0.2s ease forwards 2.9s; }
-  .attorney-card {
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper);
-  }
-  .attorney-head {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.7rem;
-    border-bottom: 1px solid #bae6fd;
-    background: var(--blue-soft);
-    color: var(--blue);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.56rem;
-  }
-  .attorney-body { padding: 1rem; }
-  .attorney-body h3 {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    color: var(--ink);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .attorney-body p {
-    margin: 0.5rem 0 0.85rem;
-    color: var(--muted);
-    font-size: 0.72rem;
-    line-height: 1.5;
-  }
-  .why-now {
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--rule);
-  }
-  .why-now small {
-    color: var(--blue);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.52rem;
-    letter-spacing: 0.07em;
-  }
-  .why-now div {
-    margin-top: 0.35rem;
-    color: var(--ink);
-    font-size: 0.68rem;
-    line-height: 1.45;
-  }
-  .signal-rails .action {
-    width: 100%;
-    margin-top: 0.8rem;
-    padding: 0.65rem;
-    border: 1px solid var(--blue);
-    border-radius: 3px;
-    background: var(--blue);
-    color: white;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.58rem;
-  }
-  .rails-layout .attorney-card {
-    opacity: 0;
-    transform: translateX(12px);
-  }
-  .signal-rails.run .rails-layout .attorney-card { animation: surfaceIn 0.5s ease forwards 3.05s; }
-
-  @keyframes railGrow {
-    from { width: 0; }
-    to { width: calc(100% - 2rem); }
-  }
-  @keyframes relationshipRailGrow {
-    from { width: 0; }
-    to { width: calc(50% - 1rem); }
-  }
-  @keyframes surfaceIn {
-    to { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes convergencePulse {
-    0% { opacity: 0; transform: scale(0.35); }
-    25% { opacity: 1; }
-    75% { opacity: 0.9; transform: scale(1.15); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  @keyframes connectorDraw {
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes connectorLabel {
-    to { opacity: 1; }
-  }
-  @keyframes connectorNode {
-    0% { opacity: 0; transform: scale(0.35); }
-    70% { opacity: 1; transform: scale(1.2); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  @media (max-width: 1100px) {
-    .rails-layout { grid-template-columns: 1fr; }
-    .converge-arrow { width: 100%; padding: 0.25rem 0; }
-    .converge-desktop { display: none !important; }
-    .converge-responsive { display: block !important; width: min(280px, 70vw); height: 70px; }
-  }
-  @media (max-width: 600px) {
-    .signal-rails-toolbar { align-items: flex-start; }
-    .rails-board { padding: 1rem; }
-    .shared-time {
-      display: block;
-      margin-bottom: 0.75rem;
-    }
-    .shared-time-label { margin-bottom: 0.55rem; }
-    .rail-tile { grid-template-columns: 1fr; }
-    .rail-title {
-      padding: 0.85rem;
-      border-right: 0;
-      border-bottom: 1px solid var(--dark-rule);
-    }
-    .rail-title p { max-width: 34rem; }
-    .rail { min-height: 102px; }
-    .converge-responsive { width: min(240px, 78vw); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .signal-rails *, .signal-rails *::before, .signal-rails *::after {
-      animation-duration: 0.01ms !important;
-      transition: none !important;
-    }
-  }
-
-
-  /* Firm token plates · LegalOps shell + B/C extension */
-  .firm-plates {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin: 1.15rem 0 0.85rem;
-  }
-  .firm-plate {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 1rem 1.05rem 1.1rem;
-    min-height: 188px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-  .firm-plate .fp-name {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .firm-plate .fp-label {
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-  .firm-plate .fp-meta {
-    font-size: 0.78rem;
-    line-height: 1.45;
-    opacity: 0.88;
-  }
-  .firm-plate .fp-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 0.55rem;
-  }
-  .firm-plate .fp-swatch {
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 2px;
-    border: 1px solid rgba(0,0,0,0.1);
-    flex: 0 0 auto;
-  }
-  .firm-plate .fp-chip {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.18rem 0.4rem;
-    border-radius: 2px;
-  }
-  .firm-plate .fp-btn {
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.35rem 0.7rem;
-    border: 0;
-  }
-  .firm-plate.is-a {
-    background: #0f2744;
-    color: #e8eef7;
-    border-color: #1E4A8C;
-  }
-  .firm-plate.is-a .fp-name { color: #8eb4e8; }
-  .firm-plate.is-a .fp-label { font-family: 'IBM Plex Sans', sans-serif; }
-  .firm-plate.is-a .fp-btn { background: #1E4A8C; color: #e8eef7; border-radius: 5px; }
-  .firm-plate.is-a .fp-chip { background: rgba(217,119,6,0.2); color: #fbbf24; }
-  .firm-plate.is-b {
-    background: #F6F1E7;
-    color: #1a1510;
-    border-color: #d9d0c0;
-    border-radius: 2px;
-  }
-  .firm-plate.is-b .fp-label { font-family: 'Libre Baskerville', serif; font-weight: 700; }
-  .firm-plate.is-b .fp-btn { background: #9A2D54; color: #fff; border-radius: 2px; }
-  .firm-plate.is-b .fp-chip { background: #A67C2E; color: #F6F1E7; }
-  .firm-plate.is-b .fp-rule {
-    height: 1px;
-    width: 100%;
-    background: #A67C2E;
-    opacity: 0.55;
-    margin: 0.15rem 0 0.1rem;
-  }
-  .firm-plate.is-c {
-    background: #14171A;
-    color: #f5f6f8;
-    border: none;
-    border-radius: 14px;
-  }
-  .firm-plate.is-c .fp-name { color: #9aa3ad; }
-  .firm-plate.is-c .fp-label {
-    font-family: 'Instrument Sans', sans-serif;
-    font-size: 1.15rem;
-    letter-spacing: -0.03em;
-  }
-  .firm-plate.is-c .fp-kpi {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 2rem;
-    font-weight: 500;
-    color: #7A9BFF;
-    line-height: 1;
-  }
-  .firm-plate.is-c .fp-btn { background: #1F4FD8; color: #fff; border-radius: 8px; }
-  .firm-plate.is-c .fp-chip {
-    background: #F0647A;
-    color: #14171A;
-    border-radius: 999px;
-    text-transform: none;
-    letter-spacing: 0;
-    font-family: 'Instrument Sans', sans-serif;
-    font-weight: 600;
-  }
-  .firm-plates-note {
-    margin: 0 0 1rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  @media (max-width: 900px) {
-    .firm-plates { grid-template-columns: 1fr; }
-  }
-
-  /* SHIPPED SCREENSHOT PLACEHOLDERS */
-  .screenshot-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .screenshot-slot {
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: #ffffff;
-  }
-  .screenshot-slot-wide {
-    grid-column: 1 / -1;
-  }
-  .screenshot-frame {
-    border-bottom: 1px solid var(--rule);
-    background: #f8fafc;
-    line-height: 0;
-  }
-
-  .screenshot-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .screenshot-slot-wide .screenshot-frame {
-    min-height: 0;
-  }
-  .screenshot-caption {
-    padding: 0.9rem 1rem 1rem;
-  }
-  .screenshot-caption strong {
-    display: block;
-    margin-bottom: 0.3rem;
-    color: var(--ink);
-    font-size: 0.82rem;
-  }
-  .screenshot-caption p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.5;
-  }
-  @media (max-width: 680px) {
-    .screenshot-grid { grid-template-columns: 1fr; }
-    .screenshot-slot-wide { grid-column: auto; }
-  }
-
-  .nda-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    padding: 0.25rem 0.6rem;
-    border: 1px dashed var(--rule);
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-  }
-
-  /* INTERACTIVE ARTIFACT BLOCK */
-  .cs-interactive-block {
-    margin-top: 2rem;
-    margin-bottom: 2.5rem;
-    padding: 1.5rem;
-    background: var(--ink);
-    border-radius: 4px;
-    border-left: 3px solid var(--cs-accent);
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .cs-interactive-block[hidden] {
-    display: none !important;
-  }
-
-  @media (max-width: 820px) {
-    .signal-architecture-flow {
-      grid-template-columns: 1fr !important;
-      gap: 0.75rem !important;
-    }
-    .signal-architecture-flow > div:nth-child(even) svg {
-      transform: rotate(90deg);
-    }
-    .signal-boundaries {
-      grid-template-columns: 1fr !important;
-    }
-  }
-
-  .cs-interactive-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cs-accent);
-    margin-bottom: 0.5rem;
-  }
-
-  .cs-interactive-desc {
-    font-size: 0.975rem;
-    color: #9ca3af;
-    line-height: 1.8;
-    margin-bottom: 1.25rem;
-    max-width: none;
-    width: 100%;
-  }
-
-  .cs-interactive-buttons {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .cs-interactive-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    padding: 0.55rem 1rem;
-    border-radius: 2px;
-    text-decoration: none;
-    border: 1px solid #2e3139;
-    color: #9ca3af;
-    background: transparent;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .cs-interactive-btn:hover {
-    border-color: var(--cs-accent);
-    color: var(--cs-accent-text);
-  }
-
-  .cs-interactive-btn-primary {
-    background: var(--cs-accent);
-    border-color: var(--cs-accent);
-    color: #111827;
-  }
-
-  .cs-interactive-btn-primary:hover {
-    background: var(--cs-accent-mid);
-    border-color: var(--cs-accent-mid);
-    color: #111827;
-  }
-  @media (max-width: 768px) {
-    header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
-    .meta-grid { grid-template-columns: 1fr 1fr; }
-    .meta-item { border-bottom: 1px solid var(--rule); }
-    .lens-item { grid-template-columns: 1fr; }
-    .role-tags { justify-content: flex-start; }
-  }
-
-
-  .dd-header {
-    background: #111420;
-    border-bottom: 1px solid #2E3450;
-    padding: 1.1rem var(--page-gutter-x);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .dd-wordmark {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 1rem;
-    color: #E8EAF2;
-    text-decoration: none;
-    letter-spacing: -0.02em;
-  }
-  .dd-meta {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.62rem;
-    color: #9BA3BE;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.2rem;
-  }
-  .dd-nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-  .dd-link {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
-    color: #9BA3BE;
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid #2E3450;
-    border-radius: 2px;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .dd-link:hover { color: #7B9AE8; border-color: #7B9AE8; }
-  .dd-link.primary { background: #7B9AE8; border-color: #7B9AE8; color: #111420; }
-  .dd-link.primary:hover { background: #9880E0; border-color: #9880E0; color: #111420; }
-  .dd-footer {
-    background: #111420;
-    border-top: 1px solid #2E3450;
-    padding: 1.5rem var(--page-gutter-x);
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .dd-footer a {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    color: #9BA3BE;
-    text-decoration: none;
-  }
-  .dd-footer a:hover { color: #7B9AE8; }
-  body { background: #ffffff; }
-  .case-study { padding-top: 3.5rem; }
-  @media (max-width: 768px) {
-    .dd-header, .dd-footer { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
-  }
+ @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+ :root {
+ --page-gutter-x: 4rem;
+
+ --ink: #0f1117;
+ --paper: #ffffff;
+ --warm-mid: #f1f5f9;
+ --muted: #64748b;
+ --rule: #e2e8f0;
+ --tag-bg: #0f172a;
+ --tag-text: #f8fafc;
+ /* Default CS brand - overridden per section */
+ --cs-accent: #2563eb;
+ --cs-accent-soft: #eff6ff;
+ --cs-accent-mid: #bfdbfe;
+ --cs-accent-text: #1d4ed8;
+ --cs-accent-dark: #1e3a8a;
+ }
+
+ /* ── PER-CASE-STUDY BRAND COLORS ──────────────────────────── */
+ #cs1 {
+ --cs-accent: #a3e635;
+ --cs-accent-soft: #f7fee7;
+ --cs-accent-mid: #d9f99d;
+ --cs-accent-text: #3a7a00;
+ --cs-accent-dark: #1a2e05;
+ }
+ #cs2 {
+ --cs-accent: #38bdf8;
+ --cs-accent-soft: #f0f9ff;
+ --cs-accent-mid: #bae6fd;
+ --cs-accent-text: #0369a1;
+ --cs-accent-dark: #0c2a3d;
+ }
+ #cs3 {
+ --cs-accent: #a78bfa;
+ --cs-accent-soft: #f5f3ff;
+ --cs-accent-mid: #ddd6fe;
+ --cs-accent-text: #5b21b6;
+ --cs-accent-dark: #2e1065;
+ }
+ #cs4 {
+ --cs-accent: #34d399;
+ --cs-accent-soft: #f0fdf9;
+ --cs-accent-mid: #6ee7c7;
+ --cs-accent-text: #065f46;
+ --cs-accent-dark: #022c22;
+ }
+ #cs5 {
+ --cs-accent: #f472b6;
+ --cs-accent-soft: #fdf2f8;
+ --cs-accent-mid: #fbcfe8;
+ --cs-accent-text: #9d174d;
+ --cs-accent-dark: #500724;
+ }
+ #cs6 {
+ --cs-accent: #f59e0b;
+ --cs-accent-soft: #fffbeb;
+ --cs-accent-mid: #fde68a;
+ --cs-accent-text: #92400e;
+ --cs-accent-dark: #451a03;
+ }
+
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: 'IBM Plex Sans', sans-serif;
+ background: #ffffff;
+ color: var(--ink);
+ font-size: 16px;
+ line-height: 1.7;
+ }
+
+ /* HEADER */
+ header {
+ border-bottom: 1px solid var(--rule);
+ padding: 3rem var(--page-gutter-x) 2.5rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ gap: 2rem;
+ flex-wrap: wrap;
+ }
+
+ .header-left h1 {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(2rem, 4vw, 3rem);
+ line-height: 1.1;
+ letter-spacing: -0.02em;
+ margin-bottom: 0.5rem;
+ }
+
+ .header-left p {
+ color: var(--muted);
+ font-size: 0.9rem;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ }
+
+ .role-tags {
+ display: flex;
+ gap: 0.5rem;
+ flex-wrap: wrap;
+ justify-content: flex-end;
+ }
+
+ .role-tag {
+ background: var(--tag-bg);
+ color: var(--tag-text);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ padding: 0.35rem 0.75rem;
+ border-radius: 2px;
+ letter-spacing: 0.05em;
+ }
+
+ /* NAV */
+ nav {
+ padding: 1rem var(--page-gutter-x);
+ border-bottom: 1px solid var(--rule);
+ display: flex;
+ gap: 2rem;
+ overflow-x: auto;
+ }
+
+ nav a {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.75rem;
+ color: var(--muted);
+ text-decoration: none;
+ letter-spacing: 0.06em;
+ white-space: nowrap;
+ transition: color 0.2s;
+ }
+
+ nav a:hover { color: #3a7a00; }
+
+ /* MAIN */
+ main {
+ max-width: 1100px;
+ width: 100%;
+ margin: 0 auto;
+ padding: 0 var(--page-gutter-x) 6rem;
+ overflow-x: hidden;
+ }
+
+ /* CASE STUDY */
+ .case-study {
+ padding: 5rem 0;
+ border-bottom: 1px solid var(--rule);
+ }
+
+ .case-study:last-child { border-bottom: none; }
+
+ /* EYEBROW */
+ .eyebrow {
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ margin-bottom: 1.25rem;
+ }
+
+ .cs-number {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: var(--cs-accent-text);
+ letter-spacing: 0.1em;
+ }
+
+ .cs-status {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: var(--muted);
+ letter-spacing: 0.06em;
+ padding: 0.2rem 0.6rem;
+ border: 1px solid var(--rule);
+ border-radius: 2px;
+ }
+
+ /* TITLE */
+ .project-name {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.72rem;
+ font-weight: 500;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 1rem;
+ }
+
+ .case-study h1 {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(2.5rem, 6vw, 5.25rem);
+ line-height: 1.08;
+ letter-spacing: -0.02em;
+ max-width: 13em;
+ margin-bottom: 1.25rem;
+ text-wrap: balance;
+ }
+
+ .case-study h1 em {
+ font-style: italic;
+ color: var(--cs-accent-text);
+ }
+
+ .cs-subtitle {
+ color: var(--muted);
+ font-size: 1.05rem;
+ line-height: 1.7;
+ margin-bottom: 2.5rem;
+ }
+
+ .story-lede {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+ line-height: 1.5;
+ color: var(--ink);
+ }
+
+ .scenario-note {
+ font-size: 0.875rem;
+ color: var(--muted);
+ margin-top: 0.75rem;
+ line-height: 1.6;
+ }
+
+ /* META GRID */
+ .meta-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+ gap: 0;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ overflow: hidden;
+ margin-bottom: 3rem;
+ }
+
+ .meta-item {
+ padding: 1rem 1.25rem;
+ border-right: 1px solid var(--rule);
+ }
+
+ .meta-item:last-child { border-right: none; }
+
+ .meta-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ margin-bottom: 0.35rem;
+ }
+
+ .meta-value {
+ font-size: 0.875rem;
+ font-weight: 500;
+ line-height: 1.3;
+ }
+
+ /* ROLE LENS TAGS */
+ .role-lens {
+ display: flex;
+ gap: 0.4rem;
+ flex-wrap: wrap;
+ margin-bottom: 2.5rem;
+ }
+
+ .lens-tag {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ letter-spacing: 0.06em;
+ padding: 0.3rem 0.7rem;
+ border-radius: 2px;
+ background: var(--cs-accent-soft);
+ color: var(--cs-accent-text);
+ border: 1px solid var(--cs-accent-mid);
+ }
+
+ .lens-tag.tag-primary {
+ background: var(--cs-accent-dark);
+ color: var(--cs-accent);
+ border-color: var(--cs-accent-mid);
+ }
+
+ .lens-tag.tag-secondary {
+ background: #ffffff;
+ color: #374151;
+ border-color: #e2e4e9;
+ }
+
+ .persona-orient {
+ margin-bottom: 2.5rem;
+ padding: 1.15rem 1.25rem;
+ background: var(--cs-accent-soft);
+ border: 1px solid var(--cs-accent-mid);
+ border-left: 3px solid var(--cs-accent);
+ border-radius: 0 6px 6px 0;
+ }
+
+ .persona-orient h3 {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.65rem;
+ }
+
+ .persona-orient p {
+ font-size: 0.95rem;
+ line-height: 1.55;
+ color: var(--ink);
+ margin-bottom: 0.5rem;
+ }
+
+ .persona-orient p:last-child { margin-bottom: 0; }
+
+ .cs-product-hero {
+ margin: 0 0 2.75rem;
+ background: #111420;
+ border-radius: 6px;
+ overflow: hidden;
+ padding: 0;
+ line-height: 0;
+ }
+
+ .cs-product-hero img {
+ display: block;
+ width: 100%;
+ height: auto;
+ }
+
+ /* CONTENT SECTIONS */
+ .cs-section {
+ margin-bottom: 2.5rem;
+ }
+
+ .cs-section h3 {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--muted);
+ margin-bottom: 1rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid var(--rule);
+ }
+
+ .cs-section p {
+ color: #2a2520;
+ font-size: 0.975rem;
+ line-height: 1.8;
+ margin-bottom: 0.75rem;
+ overflow-wrap: break-word;
+ }
+
+ .cs-section p:last-child { margin-bottom: 0; }
+
+ /* TWO COLUMN */
+ .two-col {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 2rem;
+ margin-bottom: 2.5rem;
+ }
+
+ @media (max-width: 680px) {
+ .two-col { grid-template-columns: 1fr; }
+ }
+
+ /* CALLOUT */
+ .callout {
+ background: var(--cs-accent-soft);
+ border-left: 3px solid var(--cs-accent);
+ padding: 1.25rem 1.5rem;
+ border-radius: 0 4px 4px 0;
+ margin-bottom: 2.5rem;
+ }
+
+ .callout p {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 1.15rem;
+ line-height: 1.5;
+ color: var(--ink);
+ max-width: none;
+ }
+
+ /* OUTCOME METRICS */
+ .metrics {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+ gap: 1px;
+ background: var(--rule);
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ overflow: hidden;
+ margin-bottom: 2.5rem;
+ }
+
+ .metric {
+ background: #ffffff;
+ padding: 1.5rem 1.25rem;
+ text-align: center;
+ }
+
+ .metric-value {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 2rem;
+ color: var(--cs-accent-text);
+ line-height: 1;
+ margin-bottom: 0.35rem;
+ }
+
+ .metric-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ line-height: 1.4;
+ }
+
+ .metric-method {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 0.72rem;
+ color: var(--muted);
+ line-height: 1.45;
+ margin-top: 0.55rem;
+ text-transform: none;
+ letter-spacing: normal;
+ text-align: left;
+ }
+
+ .metrics-intro {
+ font-size: 0.875rem;
+ color: var(--muted);
+ line-height: 1.55;
+ margin-bottom: 1rem;
+ max-width: 40rem;
+ }
+
+ .metric--pending .metric-value {
+ font-size: 1.35rem;
+ color: var(--muted);
+ }
+
+ /* DESIGN DECISIONS LIST */
+ .decisions {
+ list-style: none;
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+ }
+
+ .decisions li {
+ position: relative;
+ padding-left: 2.25rem;
+ font-size: 0.95rem;
+ line-height: 1.6;
+ color: #2a2520;
+ }
+
+ .decisions li::before {
+ content: '→';
+ position: absolute;
+ left: 0;
+ top: 0.1rem;
+ width: 1.5rem;
+ color: var(--cs-accent-text);
+ font-family: 'IBM Plex Mono', monospace;
+ }
+
+ .two-col .cs-section {
+ min-width: 0;
+ }
+
+ /* ROLE LENS BREAKDOWN */
+ .lens-breakdown {
+ display: flex;
+ flex-direction: column;
+ gap: 1rem;
+ }
+
+ .lens-item {
+ display: grid;
+ grid-template-columns: 160px 1fr;
+ gap: 1rem;
+ align-items: start;
+ font-size: 0.9rem;
+ line-height: 1.6;
+ }
+
+ .lens-label-pill {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ padding: 0.3rem 0.7rem;
+ border-radius: 2px;
+ background: #1e2028;
+ color: #e2e8f0;
+ border: 1px solid #2e3139;
+ text-align: center;
+ letter-spacing: 0.04em;
+ align-self: start;
+ margin-top: 0.15rem;
+ }
+
+ .lens-label-pill.pill-primary {
+ background: var(--cs-accent-dark);
+ color: var(--cs-accent);
+ border-color: var(--cs-accent-text);
+ }
+
+ /* VISUAL PLACEHOLDER */
+ .visual-placeholder {
+ margin-bottom: 2.5rem;
+ border: 1.5px dashed var(--cs-accent-text);
+ border-radius: 4px;
+ background: var(--cs-accent-soft);
+ padding: 2rem 1.5rem;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 0.5rem;
+ min-height: 200px;
+ text-align: center;
+ position: relative;
+ }
+
+ .visual-placeholder::before {
+ content: '↑ INSERT SCREENSHOT OR DIAGRAM HERE ↑';
+ position: absolute;
+ top: 0.5rem;
+ left: 50%;
+ transform: translateX(-50%);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ letter-spacing: 0.12em;
+ color: #3a7a00;
+ white-space: nowrap;
+ background: var(--cs-accent-mid);
+ padding: 0.15rem 0.5rem;
+ border-radius: 0 0 2px 2px;
+ }
+
+ .visual-placeholder-icon {
+ font-size: 1.75rem;
+ margin-bottom: 0.25rem;
+ opacity: 0.5;
+ }
+
+ .visual-placeholder-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.25rem;
+ }
+
+ .visual-placeholder-title {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 1.05rem;
+ color: #1e2028;
+ margin-bottom: 0.35rem;
+ }
+
+ .visual-placeholder-desc {
+ font-size: 0.825rem;
+ color: #4b5563;
+ max-width: 500px;
+ line-height: 1.6;
+ }
+ .principles {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+
+ .principle-card {
+ background: #ffffff;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 1.25rem;
+ border-top: 3px solid var(--cs-accent);
+ }
+
+ .principle-card strong {
+ display: block;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 0.5rem;
+ }
+
+ .principle-card p {
+ font-size: 0.9rem;
+ color: #374151;
+ line-height: 1.6;
+ margin: 0;
+ }
+
+ /* SIGNAL CONVERGENCE TIMELINES */
+ .signal-rails {
+ max-width: 100%;
+ --blue: #0369a1;
+ --blue-bright: #38bdf8;
+ --blue-soft: #f0f9ff;
+ --amber-bright: #f59e0b;
+ --violet-bright: #a78bfa;
+ --dark: #111420;
+ --dark-surface: #1a1e30;
+ --dark-rule: #2e3450;
+ --dark-text: #e8eaf2;
+ --dark-muted: #9ba3be;
+ overflow: hidden;
+ margin-top: 1rem;
+ border-radius: 4px;
+ background: var(--dark);
+ }
+ .signal-rails-toolbar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 1rem;
+ padding: 0.7rem 1rem;
+ border-bottom: 1px solid var(--dark-rule);
+ color: var(--dark-muted);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ letter-spacing: 0.07em;
+ text-transform: uppercase;
+ }
+ .signal-rails-replay {
+ border: 1px solid var(--dark-rule);
+ border-radius: 2px;
+ background: transparent;
+ color: var(--blue-bright);
+ cursor: pointer;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ padding: 0.35rem 0.55rem;
+ }
+ .signal-rails-replay:hover,
+ .signal-rails-replay:focus-visible {
+ border-color: var(--blue-bright);
+ outline: none;
+ }
+ .rails-board {
+ padding: 2rem;
+ background: var(--dark);
+ }
+ .rails-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 120px 240px;
+ gap: 1rem;
+ align-items: center;
+ min-height: 500px;
+ }
+ .rail-stack {
+ display: flex;
+ flex-direction: column;
+ gap: 0.75rem;
+ }
+ .shared-time {
+ display: grid;
+ grid-template-columns: 180px 1fr;
+ margin-bottom: 0.6rem;
+ }
+ .shared-time-label {
+ display: flex;
+ align-items: flex-end;
+ color: var(--blue-bright);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ letter-spacing: 0.07em;
+ }
+ .time-ruler {
+ position: relative;
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ margin: 0 1rem;
+ padding-bottom: 0.55rem;
+ border-bottom: 1px solid var(--blue-bright);
+ color: var(--dark-muted);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.5rem;
+ }
+ .time-ruler span { text-align: center; }
+ .time-ruler span:first-child { text-align: left; }
+ .time-ruler span:last-child { color: var(--blue-bright); text-align: right; }
+ .time-ruler::after {
+ content: '→';
+ position: absolute;
+ right: -0.25rem;
+ bottom: -0.38rem;
+ color: var(--blue-bright);
+ font-size: 0.72rem;
+ }
+ .rail-tile {
+ display: grid;
+ grid-template-columns: 180px 1fr;
+ overflow: hidden;
+ border: 1px solid var(--dark-rule);
+ border-radius: 4px;
+ background: var(--dark-surface);
+ }
+ .rail-title {
+ padding: 1rem;
+ border-right: 1px solid var(--dark-rule);
+ }
+ .rail-title strong {
+ display: block;
+ color: var(--dark-text);
+ font-size: 0.78rem;
+ }
+ .rail-title span {
+ color: var(--dark-muted);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.53rem;
+ }
+ .rail-tile.financial .rail-title span {
+ display: block;
+ line-height: 1.5;
+ }
+ .rail-title p {
+ margin: 0.45rem 0 0;
+ color: var(--dark-muted);
+ font-size: 0.62rem;
+ line-height: 1.35;
+ }
+ .rail {
+ position: relative;
+ min-height: 108px;
+ padding: 1rem;
+ }
+ .rail-guides {
+ position: absolute;
+ inset: 0 1rem;
+ pointer-events: none;
+ }
+ .rail-guide {
+ position: absolute;
+ top: 32px;
+ bottom: 30px;
+ width: 1px;
+ background: rgba(155,163,190,0.18);
+ }
+ .rail-guide.start { left: 0; transform: translateX(-50%); }
+ .rail-guide.middle { left: 50%; transform: translateX(-50%); }
+ .rail-guide.end { right: 0; transform: translateX(50%); background: rgba(56,189,248,0.28); }
+ .rail-unit {
+ position: absolute;
+ left: 1rem;
+ right: 1rem;
+ top: 0.65rem;
+ overflow: hidden;
+ color: var(--dark-muted);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.49rem;
+ letter-spacing: 0.04em;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ }
+ .rail-axis {
+ position: absolute;
+ left: 1rem;
+ right: 1rem;
+ top: 51px;
+ height: 2px;
+ background: var(--dark-rule);
+ }
+ .rail-progress {
+ position: absolute;
+ left: 1rem;
+ top: 51px;
+ width: 0;
+ height: 2px;
+ background: var(--rail-color);
+ }
+ .signal-rails.run .rail-progress { animation: railGrow 1.3s ease forwards var(--delay); }
+ .rail-node {
+ position: absolute;
+ top: 52px;
+ width: 12px;
+ height: 12px;
+ transform: translate(-50%, -50%);
+ border: 0;
+ border-radius: 50%;
+ background: var(--dark-muted);
+ }
+ .rail-node.past {
+ left: 1rem;
+ border: 2px solid var(--rail-color);
+ background: var(--dark-surface);
+ }
+ .rail-node.shift { left: 50%; background: var(--rail-color); }
+ .rail-node.now {
+ left: calc(100% - 1rem);
+ background: var(--rail-color);
+ }
+ .rail-node.now::after {
+ content: '';
+ position: absolute;
+ inset: -7px;
+ border: 4px solid var(--rail-halo);
+ border-radius: 50%;
+ opacity: 0;
+ transform: scale(0.35);
+ pointer-events: none;
+ }
+ .signal-rails.run .rail-node.now::after {
+ animation: convergencePulse 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards calc(var(--delay) + 1.3s);
+ }
+ .rail-note {
+ position: absolute;
+ right: 1rem;
+ bottom: 0.6rem;
+ left: 1rem;
+ overflow: hidden;
+ color: var(--rail-color);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.52rem;
+ text-align: right;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ }
+ .rail-tile.financial { --rail-color: var(--amber-bright); --rail-halo: rgba(245,158,11,0.45); --delay: 0.1s; }
+ .rail-tile.relationship { --rail-color: var(--blue-bright); --rail-halo: rgba(56,189,248,0.45); --delay: 0.35s; }
+ .rail-tile.matter { --rail-color: var(--violet-bright); --rail-halo: rgba(167,139,250,0.45); --delay: 0.6s; }
+ .relationship .rail-axis {
+ left: 1rem;
+ right: 50%;
+ height: 1px;
+ }
+ .relationship .rail-progress { left: 50%; }
+ .relationship .rail-node.past { display: none; }
+ .relationship .rail-node.shift {
+ border: 2px solid var(--rail-color);
+ background: var(--dark-surface);
+ }
+ .signal-rails.run .relationship .rail-progress { animation-name: relationshipRailGrow; }
+ .converge-arrow {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 0.35rem;
+ color: var(--blue-bright);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.55rem;
+ text-align: center;
+ }
+ .converge-arrow > span { opacity: 0; }
+ .converge-arrow svg { display: block; }
+ .converge-desktop { width: 120px; height: 260px; }
+ .converge-responsive { display: none !important; }
+ .converge-arrow line,
+ .converge-arrow polyline,
+ .converge-arrow circle {
+ fill: none;
+ stroke: var(--blue-bright);
+ stroke-width: 1.5;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ }
+ .converge-arrow circle {
+ fill: var(--dark-surface);
+ stroke-width: 2;
+ }
+ .converge-input,
+ .converge-spine,
+ .converge-output,
+ .converge-head {
+ stroke-dasharray: 1;
+ stroke-dashoffset: 1;
+ }
+ .converge-node {
+ opacity: 0;
+ transform: scale(0.35);
+ transform-box: fill-box;
+ transform-origin: center;
+ }
+ .signal-rails.run .converge-input { animation: connectorDraw 0.4s ease forwards 1.9s; }
+ .signal-rails.run .converge-spine { animation: connectorDraw 0.45s ease forwards 2.15s; }
+ .signal-rails.run .converge-arrow > span { animation: connectorLabel 0.25s ease forwards 2.35s; }
+ .signal-rails.run .converge-node { animation: connectorNode 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards 2.5s; }
+ .signal-rails.run .converge-output { animation: connectorDraw 0.3s ease forwards 2.65s; }
+ .signal-rails.run .converge-head { animation: connectorDraw 0.2s ease forwards 2.9s; }
+ .attorney-card {
+ overflow: hidden;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ background: var(--paper);
+ }
+ .attorney-head {
+ display: flex;
+ justify-content: space-between;
+ padding: 0.7rem;
+ border-bottom: 1px solid #bae6fd;
+ background: var(--blue-soft);
+ color: var(--blue);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.56rem;
+ }
+ .attorney-body { padding: 1rem; }
+ .attorney-body h3 {
+ margin: 0;
+ padding: 0;
+ border: 0;
+ color: var(--ink);
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 1rem;
+ letter-spacing: 0;
+ text-transform: none;
+ }
+ .attorney-body p {
+ margin: 0.5rem 0 0.85rem;
+ color: var(--muted);
+ font-size: 0.72rem;
+ line-height: 1.5;
+ }
+ .why-now {
+ padding-top: 0.7rem;
+ border-top: 1px solid var(--rule);
+ }
+ .why-now small {
+ color: var(--blue);
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.52rem;
+ letter-spacing: 0.07em;
+ }
+ .why-now div {
+ margin-top: 0.35rem;
+ color: var(--ink);
+ font-size: 0.68rem;
+ line-height: 1.45;
+ }
+ .signal-rails .action {
+ width: 100%;
+ margin-top: 0.8rem;
+ padding: 0.65rem;
+ border: 1px solid var(--blue);
+ border-radius: 3px;
+ background: var(--blue);
+ color: white;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.58rem;
+ }
+ .rails-layout .attorney-card {
+ opacity: 0;
+ transform: translateX(12px);
+ }
+ .signal-rails.run .rails-layout .attorney-card { animation: surfaceIn 0.5s ease forwards 3.05s; }
+
+ @keyframes railGrow {
+ from { width: 0; }
+ to { width: calc(100% - 2rem); }
+ }
+ @keyframes relationshipRailGrow {
+ from { width: 0; }
+ to { width: calc(50% - 1rem); }
+ }
+ @keyframes surfaceIn {
+ to { opacity: 1; transform: translateX(0); }
+ }
+ @keyframes convergencePulse {
+ 0% { opacity: 0; transform: scale(0.35); }
+ 25% { opacity: 1; }
+ 75% { opacity: 0.9; transform: scale(1.15); }
+ 100% { opacity: 1; transform: scale(1); }
+ }
+ @keyframes connectorDraw {
+ to { stroke-dashoffset: 0; }
+ }
+ @keyframes connectorLabel {
+ to { opacity: 1; }
+ }
+ @keyframes connectorNode {
+ 0% { opacity: 0; transform: scale(0.35); }
+ 70% { opacity: 1; transform: scale(1.2); }
+ 100% { opacity: 1; transform: scale(1); }
+ }
+
+ @media (max-width: 1100px) {
+ .rails-layout { grid-template-columns: 1fr; }
+ .converge-arrow { width: 100%; padding: 0.25rem 0; }
+ .converge-desktop { display: none !important; }
+ .converge-responsive { display: block !important; width: min(280px, 70vw); height: 70px; }
+ }
+ @media (max-width: 600px) {
+ .signal-rails-toolbar { align-items: flex-start; }
+ .rails-board { padding: 1rem; }
+ .shared-time {
+ display: block;
+ margin-bottom: 0.75rem;
+ }
+ .shared-time-label { margin-bottom: 0.55rem; }
+ .rail-tile { grid-template-columns: 1fr; }
+ .rail-title {
+ padding: 0.85rem;
+ border-right: 0;
+ border-bottom: 1px solid var(--dark-rule);
+ }
+ .rail-title p { max-width: 34rem; }
+ .rail { min-height: 102px; }
+ .converge-responsive { width: min(240px, 78vw); }
+ }
+ @media (prefers-reduced-motion: reduce) {
+ .signal-rails *, .signal-rails *::before, .signal-rails *::after {
+ animation-duration: 0.01ms !important;
+ transition: none !important;
+ }
+ }
+
+
+ /* Firm token plates · LegalOps shell + B/C extension */
+ .firm-plates {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 0.75rem;
+ margin: 1.15rem 0 0.85rem;
+ }
+ .firm-plate {
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ padding: 1rem 1.05rem 1.1rem;
+ min-height: 188px;
+ display: flex;
+ flex-direction: column;
+ gap: 0.45rem;
+ }
+ .firm-plate .fp-name {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ color: var(--muted);
+ }
+ .firm-plate .fp-label {
+ font-size: 1.05rem;
+ font-weight: 600;
+ line-height: 1.25;
+ letter-spacing: -0.015em;
+ }
+ .firm-plate .fp-meta {
+ font-size: 0.78rem;
+ line-height: 1.45;
+ opacity: 0.88;
+ }
+ .firm-plate .fp-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.4rem;
+ align-items: center;
+ margin-top: auto;
+ padding-top: 0.55rem;
+ }
+ .firm-plate .fp-swatch {
+ width: 0.85rem;
+ height: 0.85rem;
+ border-radius: 2px;
+ border: 1px solid rgba(0,0,0,0.1);
+ flex: 0 0 auto;
+ }
+ .firm-plate .fp-chip {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.58rem;
+ letter-spacing: 0.04em;
+ text-transform: uppercase;
+ padding: 0.18rem 0.4rem;
+ border-radius: 2px;
+ }
+ .firm-plate .fp-btn {
+ font-size: 0.72rem;
+ font-weight: 600;
+ padding: 0.35rem 0.7rem;
+ border: 0;
+ }
+ .firm-plate.is-a {
+ background: #0f2744;
+ color: #e8eef7;
+ border-color: #1E4A8C;
+ }
+ .firm-plate.is-a .fp-name { color: #8eb4e8; }
+ .firm-plate.is-a .fp-label { font-family: 'IBM Plex Sans', sans-serif; }
+ .firm-plate.is-a .fp-btn { background: #1E4A8C; color: #e8eef7; border-radius: 5px; }
+ .firm-plate.is-a .fp-chip { background: rgba(217,119,6,0.2); color: #fbbf24; }
+ .firm-plate.is-b {
+ background: #F6F1E7;
+ color: #1a1510;
+ border-color: #d9d0c0;
+ border-radius: 2px;
+ }
+ .firm-plate.is-b .fp-label { font-family: 'Libre Baskerville', serif; font-weight: 700; }
+ .firm-plate.is-b .fp-btn { background: #9A2D54; color: #fff; border-radius: 2px; }
+ .firm-plate.is-b .fp-chip { background: #A67C2E; color: #F6F1E7; }
+ .firm-plate.is-b .fp-rule {
+ height: 1px;
+ width: 100%;
+ background: #A67C2E;
+ opacity: 0.55;
+ margin: 0.15rem 0 0.1rem;
+ }
+ .firm-plate.is-c {
+ background: #14171A;
+ color: #f5f6f8;
+ border: none;
+ border-radius: 14px;
+ }
+ .firm-plate.is-c .fp-name { color: #9aa3ad; }
+ .firm-plate.is-c .fp-label {
+ font-family: 'Instrument Sans', sans-serif;
+ font-size: 1.15rem;
+ letter-spacing: -0.03em;
+ }
+ .firm-plate.is-c .fp-kpi {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 2rem;
+ font-weight: 500;
+ color: #7A9BFF;
+ line-height: 1;
+ }
+ .firm-plate.is-c .fp-btn { background: #1F4FD8; color: #fff; border-radius: 8px; }
+ .firm-plate.is-c .fp-chip {
+ background: #F0647A;
+ color: #14171A;
+ border-radius: 999px;
+ text-transform: none;
+ letter-spacing: 0;
+ font-family: 'Instrument Sans', sans-serif;
+ font-weight: 600;
+ }
+ .firm-plates-note {
+ margin: 0 0 1rem;
+ font-size: 0.8rem;
+ color: var(--muted);
+ line-height: 1.5;
+ }
+ @media (max-width: 900px) {
+ .firm-plates { grid-template-columns: 1fr; }
+ }
+
+ /* SHIPPED SCREENSHOT PLACEHOLDERS */
+ .screenshot-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+ .screenshot-slot {
+ overflow: hidden;
+ border: 1px solid var(--rule);
+ border-radius: 4px;
+ background: #ffffff;
+ }
+ .screenshot-slot-wide {
+ grid-column: 1 / -1;
+ }
+ .screenshot-frame {
+ border-bottom: 1px solid var(--rule);
+ background: #f8fafc;
+ line-height: 0;
+ }
+
+ .screenshot-frame img {
+ display: block;
+ width: 100%;
+ height: auto;
+ }
+
+ .screenshot-slot-wide .screenshot-frame {
+ min-height: 0;
+ }
+ .screenshot-caption {
+ padding: 0.9rem 1rem 1rem;
+ }
+ .screenshot-caption strong {
+ display: block;
+ margin-bottom: 0.3rem;
+ color: var(--ink);
+ font-size: 0.82rem;
+ }
+ .screenshot-caption p {
+ margin: 0;
+ color: var(--muted);
+ font-size: 0.78rem;
+ line-height: 1.5;
+ }
+ @media (max-width: 680px) {
+ .screenshot-grid { grid-template-columns: 1fr; }
+ .screenshot-slot-wide { grid-column: auto; }
+ }
+
+ .nda-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: var(--muted);
+ letter-spacing: 0.06em;
+ padding: 0.25rem 0.6rem;
+ border: 1px dashed var(--rule);
+ border-radius: 2px;
+ margin-bottom: 1.5rem;
+ }
+
+ /* INTERACTIVE ARTIFACT BLOCK */
+ .cs-interactive-block {
+ margin-top: 2rem;
+ margin-bottom: 2.5rem;
+ padding: 1.5rem;
+ background: var(--ink);
+ border-radius: 4px;
+ border-left: 3px solid var(--cs-accent);
+ width: 100%;
+ box-sizing: border-box;
+ }
+
+ .cs-interactive-block[hidden] {
+ display: none !important;
+ }
+
+ @media (max-width: 820px) {
+ .signal-architecture-flow {
+ grid-template-columns: 1fr !important;
+ gap: 0.75rem !important;
+ }
+ .signal-architecture-flow > div:nth-child(even) svg {
+ transform: rotate(90deg);
+ }
+ .signal-boundaries {
+ grid-template-columns: 1fr !important;
+ }
+ }
+
+ .cs-interactive-label {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--cs-accent);
+ margin-bottom: 0.5rem;
+ }
+
+ .cs-interactive-desc {
+ font-size: 0.975rem;
+ color: #9ca3af;
+ line-height: 1.8;
+ margin-bottom: 1.25rem;
+ max-width: none;
+ width: 100%;
+ }
+
+ .cs-interactive-buttons {
+ display: flex;
+ gap: 0.75rem;
+ flex-wrap: wrap;
+ }
+
+ .cs-interactive-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.72rem;
+ letter-spacing: 0.04em;
+ padding: 0.55rem 1rem;
+ border-radius: 2px;
+ text-decoration: none;
+ border: 1px solid #2e3139;
+ color: #9ca3af;
+ background: transparent;
+ transition: all 0.2s;
+ white-space: nowrap;
+ }
+
+ .cs-interactive-btn:hover {
+ border-color: var(--cs-accent);
+ color: var(--cs-accent-text);
+ }
+
+ .cs-interactive-btn-primary {
+ background: var(--cs-accent);
+ border-color: var(--cs-accent);
+ color: #111827;
+ }
+
+ .cs-interactive-btn-primary:hover {
+ background: var(--cs-accent-mid);
+ border-color: var(--cs-accent-mid);
+ color: #111827;
+ }
+ @media (max-width: 768px) {
+ header, nav, main { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
+ .meta-grid { grid-template-columns: 1fr 1fr; }
+ .meta-item { border-bottom: 1px solid var(--rule); }
+ .lens-item { grid-template-columns: 1fr; }
+ .role-tags { justify-content: flex-start; }
+ }
+
+
+ .dd-header {
+ background: #111420;
+ border-bottom: 1px solid #2E3450;
+ padding: 1.1rem var(--page-gutter-x);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 1.5rem;
+ flex-wrap: wrap;
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ .dd-wordmark {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 1rem;
+ color: #E8EAF2;
+ text-decoration: none;
+ letter-spacing: -0.02em;
+ }
+ .dd-meta {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ color: #9BA3BE;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ margin-top: 0.2rem;
+ }
+ .dd-nav { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+ .dd-link {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.65rem;
+ color: #9BA3BE;
+ text-decoration: none;
+ letter-spacing: 0.06em;
+ padding: 0.4rem 0.85rem;
+ border: 1px solid #2E3450;
+ border-radius: 2px;
+ transition: all 0.2s;
+ white-space: nowrap;
+ }
+ .dd-link:hover { color: #7B9AE8; border-color: #7B9AE8; }
+ .dd-link.primary { background: #7B9AE8; border-color: #7B9AE8; color: #111420; }
+ .dd-link.primary:hover { background: #9880E0; border-color: #9880E0; color: #111420; }
+ .dd-footer {
+ background: #111420;
+ border-top: 1px solid #2E3450;
+ padding: 1.5rem var(--page-gutter-x);
+ display: flex;
+ justify-content: space-between;
+ gap: 1rem;
+ flex-wrap: wrap;
+ }
+ .dd-footer a {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.7rem;
+ color: #9BA3BE;
+ text-decoration: none;
+ }
+ .dd-footer a:hover { color: #7B9AE8; }
+ body { background: #ffffff; }
+ .case-study { padding-top: 3.5rem; }
+ @media (max-width: 768px) {
+ .dd-header, .dd-footer { padding-left: var(--page-gutter-x); padding-right: var(--page-gutter-x); }
+ }
 
 
 @media (max-width: 768px) {
-  :root { --page-gutter-x: 1.5rem !important; }
+ :root { --page-gutter-x: 1.5rem !important; }
 }
 </style>
 </head>
 <body>
 
 <header class="dd-header">
-  <div>
-    <a class="dd-wordmark" href="index.html">kirsten duell</a>
-    <div class="dd-meta">Case study deep dive · interface.build · 03 — Billing Intelligence</div>
-  </div>
-  <div class="dd-nav">
-    <a class="dd-link" href="index.html">← portfolio home</a>
-    <a class="dd-link primary" href="billing_explorer_sigform.html">Open explorer →</a>
-  </div>
+ <div>
+ <a class="dd-wordmark" href="index.html">kirsten duell</a>
+ <div class="dd-meta">Case study deep dive · interface.build · 03 - Billing Intelligence</div>
+ </div>
+ <div class="dd-nav">
+ <a class="dd-link" href="index.html">← portfolio home</a>
+ <a class="dd-link primary" href="billing_explorer_sigform.html">Open explorer →</a>
+ </div>
 </header>
 
 <main>
 <section class="case-study" id="cs2">
 
-    <div class="eyebrow">
-      <span class="cs-number">03 / 06</span>
-      <span class="cs-status">Global Am Law 100 firm (anonymized)</span>
-    </div>
+ <div class="eyebrow">
+ <span class="cs-number">03 / 06</span>
+ <span class="cs-status">Global Am Law 100 firm (anonymized)</span>
+ </div>
 
-    <p class="project-name">Billing Intelligence</p>
-    <h1>Dense desktop craft when <em>signals converge</em></h1>
-    <p class="cs-subtitle">Lead Visual Designer on the billing attorney view — custom SharePoint Online / SPFx — where collections, WIP, receivables, and relationship signal become one judgment, with AI that prepares and a human who decides.</p>
+ <p class="project-name">Billing Intelligence</p>
+ <h1>Dense desktop craft when <em>signals converge</em></h1>
+ <p class="cs-subtitle">Lead Visual Designer on the billing attorney view (custom SharePoint Online / SPFx) where collections, WIP, receivables, and relationship signal become one judgment, with AI that prepares and a human who decides.</p>
 
-    <figure class="cs-product-hero">
-      <img src="assets/images/billing-dashboard-alert.png" alt="LegalOps billing portfolio with a convergence alert — matters requiring attention when invoice aging, communication gap, and activity align" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
+ <figure class="cs-product-hero">
+ <img src="assets/images/billing-dashboard-alert.png" alt="LegalOps billing portfolio with a convergence alert - matters requiring attention when invoice aging, communication gap, and activity align" width="1600" height="900" fetchpriority="high" decoding="async">
+ </figure>
 
-    <div class="nda-badge">⬡ Client details anonymized per NDA</div>
+ <div class="nda-badge">⬡ Client details anonymized per NDA</div>
 
-    <div class="meta-grid">
-      <div class="meta-item">
-        <div class="meta-label">My Role</div>
-        <div class="meta-value">Lead Visual Designer · IA through production code · design system for this platform built from scratch on the billing attorney view</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Scale</div>
-        <div class="meta-value">20+ Am Law 100 intranet and billing programs shipped · 4,000+ attorneys on largest single-firm deployment</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Architecture</div>
-        <div class="meta-value">Custom design system on SharePoint Online · SPFx web parts · slot-based layouts · token-driven components</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Stack</div>
-        <div class="meta-value">SharePoint Online · SPFx · Fluent UI React · Figma · HTML/CSS tokens · BillingSignalState · Power BI export patterns</div>
-      </div>
-    </div>
+ <div class="meta-grid">
+ <div class="meta-item">
+ <div class="meta-label">My Role</div>
+ <div class="meta-value">Lead Visual Designer · IA through production code · design system for this platform built from scratch on the billing attorney view</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Scale</div>
+ <div class="meta-value">20+ Am Law 100 intranet and billing programs shipped · 4,000+ attorneys on largest single-firm deployment</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Architecture</div>
+ <div class="meta-value">Custom design system on SharePoint Online · SPFx web parts · slot-based layouts · token-driven components</div>
+ </div>
+ <div class="meta-item">
+ <div class="meta-label">Stack</div>
+ <div class="meta-value">SharePoint Online · SPFx · Fluent UI React · Figma · HTML/CSS tokens · BillingSignalState · Power BI export patterns</div>
+ </div>
+ </div>
 
-    <div class="persona-orient">
-      <h3>Who this is for</h3>
-      <p><strong>Primary user:</strong> Billing attorney (relationship partner) responsible for client health across a large matter portfolio — collections, WIP, receivables, and relationship signal in one judgment.</p>
-      <p><strong>Whose lens:</strong> Screens and flows reflect the billing attorney scanning the portfolio, then drilling into a matter when signals converge. Paralegals, collections staff, and firm IT shaped requirements; partners and clients are stakeholders, not the day-to-day POV of this case.</p>
-    </div>
+ <div class="persona-orient">
+ <h3>Who this is for</h3>
+ <p><strong>Primary user:</strong> Billing attorney (relationship partner) responsible for client health across a large matter portfolio - collections, WIP, receivables, and relationship signal in one judgment.</p>
+ <p><strong>Whose lens:</strong> Screens and flows reflect the billing attorney scanning the portfolio, then drilling into a matter when signals converge. Paralegals, collections staff, and firm IT shaped requirements; partners and clients are stakeholders, not the day-to-day POV of this case.</p>
+ </div>
 
-    <div class="cs-section" id="outcomes">
-      <h3>Outcomes &amp; benefits</h3>
-      <p class="story-lede">Attorneys stop hunting across invoice, email, and matter tools to decide whether a client needs attention. The portfolio stays calm by default; urgency appears only when signals converge; AI can prepare a next step; the attorney keeps timing, tone, and send.</p>
-      <ul class="decisions">
-        <li><strong>One judgment surface</strong> — financial, relationship, and matter signals in a single progressive-disclosure loop (portfolio → threshold → matter → draft).</li>
-        <li><strong>Trustworthy urgency</strong> — no traffic-light score to hunt for; no auto-send; evidence stays visible with the recommendation.</li>
-        <li><strong>Shipped system, not a deck</strong> — design system and production UI delivered; intranet/billing patterns live across 20+ related programs; convergence layer approved, with one firm implementing now.</li>
-        <li><strong>Systems-ready extension</strong> — LegalOps shell + Firm B/C token plates, finance localization (zh-CN KPI polarity), modes/density, and Figma↔code handoff without forking the product anatomy.</li>
-      </ul>
-    </div>
+ <div class="cs-section" id="outcomes">
+ <h3>Outcomes &amp; benefits</h3>
+ <p class="story-lede">Attorneys stop hunting across invoice, email, and matter tools to decide whether a client needs attention. The portfolio stays calm by default; urgency appears only when signals converge; AI can prepare a next step; the attorney keeps timing, tone, and send.</p>
+ <ul class="decisions">
+ <li><strong>One judgment surface</strong>: financial, relationship, and matter signals in a single progressive-disclosure loop (portfolio → threshold → matter → draft).</li>
+ <li><strong>Trustworthy urgency</strong>: no traffic-light score to hunt for; no auto-send; evidence stays visible with the recommendation.</li>
+ <li><strong>Shipped system, not a deck</strong>: design system and production UI delivered; intranet/billing patterns live across 20+ related programs; convergence layer approved, with one firm implementing now.</li>
+ <li><strong>Systems-ready extension</strong>: LegalOps shell + Firm B/C token plates, finance localization (zh-CN KPI polarity), modes/density, and Figma↔code handoff without forking the product anatomy.</li>
+ </ul>
+ </div>
 
-    <p class="metrics-intro">Scale and pipeline figures below are estimated or observational; each tile includes how the number was derived. The firm does not share client collections or revenue metrics — time-to-attention remains the primary outcome gap to close with a productivity worksheet.</p>
+ <p class="metrics-intro">Scale and pipeline figures below are estimated or observational; each tile includes how the number was derived. The firm does not share client collections or revenue metrics - time-to-attention remains the primary outcome gap to close with a productivity worksheet.</p>
 
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-value">~20</div>
-        <div class="metric-label">Legal platforms shipped (shared patterns)</div>
-        <p class="metric-method">Estimated count of distinct Am Law 100 intranet and billing programs where I shipped interaction design, design system work, or production UI through launch or active maintenance.</p>
-      </div>
-      <div class="metric">
-        <div class="metric-value">4K+</div>
-        <div class="metric-label">Attorneys per firm at scale</div>
-        <p class="metric-method">Largest single-firm intranet deployment in this portfolio (attorney seat count from firm spec). Not summed across clients.</p>
-      </div>
-      <div class="metric">
-        <div class="metric-value">1</div>
-        <div class="metric-label">Firm implementing convergence now</div>
-        <p class="metric-method">Pipeline metric at time of writing: convergence scope approved and in active implementation with one firm. Not a collections or DSO outcome.</p>
-      </div>
-      <div class="metric metric--pending">
-        <div class="metric-value">—</div>
-        <div class="metric-label">Time to assemble case for attention</div>
-        <p class="metric-method">Pending productivity worksheet — estimated minutes saved per matter when signals converge in one view (vs hunting invoices, email, and matter tools separately).</p>
-      </div>
-    </div>
+ <div class="metrics">
+ <div class="metric">
+ <div class="metric-value">~20</div>
+ <div class="metric-label">Legal platforms shipped (shared patterns)</div>
+ <p class="metric-method">Estimated count of distinct Am Law 100 intranet and billing programs where I shipped interaction design, design system work, or production UI through launch or active maintenance.</p>
+ </div>
+ <div class="metric">
+ <div class="metric-value">4K+</div>
+ <div class="metric-label">Attorneys per firm at scale</div>
+ <p class="metric-method">Largest single-firm intranet deployment in this portfolio (attorney seat count from firm spec). Not summed across clients.</p>
+ </div>
+ <div class="metric">
+ <div class="metric-value">1</div>
+ <div class="metric-label">Firm implementing convergence now</div>
+ <p class="metric-method">Pipeline metric at time of writing: convergence scope approved and in active implementation with one firm. Not a collections or DSO outcome.</p>
+ </div>
+ <div class="metric metric--pending">
+ <div class="metric-value">-</div>
+ <div class="metric-label">Time to assemble case for attention</div>
+ <p class="metric-method">Pending productivity worksheet - estimated minutes saved per matter when signals converge in one view (vs hunting invoices, email, and matter tools separately).</p>
+ </div>
+ </div>
 
-    <div class="cs-section">
-      <h3>Product proof · four zooms</h3>
-      <p>The benefit in pictures: calm portfolio and queue, urgency only when signals converge, compressed matter context, then a draft the attorney controls. Same sequence as the billing explorer.</p>
-      <div class="screenshot-grid">
-        <figure class="screenshot-slot">
-          <div class="screenshot-frame">
-            <img src="assets/images/billing-draft.png" alt="LegalOps billing dashboard in calm default state — work queue visible, no alerts surfaced" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="screenshot-caption">
-            <strong>1 · Portfolio and financial orientation</strong>
-            <p>A calm dashboard establishes matter volume, billing trends, collection status, and the work queue before elevating exceptions.</p>
-          </figcaption>
-        </figure>
-        <figure class="screenshot-slot">
-          <div class="screenshot-frame">
-            <img src="assets/images/billing-dashboard-alert.png" alt="LegalOps dashboard with AI alert surfaced — matters require attention, invoices aging, communication gap" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="screenshot-caption">
-            <strong>2 · Signals converge at portfolio level</strong>
-            <p>Invoice dates, client contact, and activity stay legible in the queue; urgency appears only when signals align.</p>
-          </figcaption>
-        </figure>
-        <figure class="screenshot-slot">
-          <div class="screenshot-frame">
-            <img src="assets/images/billing-matter-panel.png" alt="LegalOps matter detail panel — billing trend, invoice aging, communication gap, Prepare Communication CTA" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="screenshot-caption">
-            <strong>3 · Focused matter context</strong>
-            <p>Billing trend, invoice aging, contact history, and timeline compress before offering a next step.</p>
-          </figcaption>
-        </figure>
-        <figure class="screenshot-slot">
-          <div class="screenshot-frame">
-            <img src="assets/images/billing-dashboard-calm.png" alt="LegalOps draft communication view — AI-prepared email, tone controls, Dismiss / Remind Later / Edit Draft / Send options" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="screenshot-caption">
-            <strong>4 · Human-controlled communication</strong>
-            <p>AI prepares a draft from matter context. The attorney edits tone, defers, dismisses, or explicitly sends.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-
-    <div class="cs-interactive-block">
-      <div class="cs-interactive-label">The explorer</div>
-      <div class="cs-interactive-desc">Portfolio-safe reconstruction of the convergence logic, pushed further than any single shipped build. Follow one matter from calm baseline to warranted attention: trace each signal, read why now, review an AI-prepared draft, and choose whether to act. Active signals in the sidebar use <strong>i</strong> icons for plain-language definitions.</div>
-      <div class="cs-interactive-buttons">
-        <a class="cs-interactive-btn cs-interactive-btn-primary" href="billing_explorer_sigform.html" target="_blank">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Open Billing Intelligence Explorer →
-        </a>
-      </div>
-    </div>
+ <div class="cs-section">
+ <h3>Product proof · four zooms</h3>
+ <p>The benefit in pictures: calm portfolio and queue, urgency only when signals converge, compressed matter context, then a draft the attorney controls. Same sequence as the billing explorer.</p>
+ <div class="screenshot-grid">
+ <figure class="screenshot-slot">
+ <div class="screenshot-frame">
+ <img src="assets/images/billing-draft.png" alt="LegalOps billing dashboard in calm default state - work queue visible, no alerts surfaced" width="1600" height="900" loading="lazy" decoding="async">
+ </div>
+ <figcaption class="screenshot-caption">
+ <strong>1 · Portfolio and financial orientation</strong>
+ <p>A calm dashboard establishes matter volume, billing trends, collection status, and the work queue before elevating exceptions.</p>
+ </figcaption>
+ </figure>
+ <figure class="screenshot-slot">
+ <div class="screenshot-frame">
+ <img src="assets/images/billing-dashboard-alert.png" alt="LegalOps dashboard with AI alert surfaced - matters require attention, invoices aging, communication gap" width="1600" height="900" loading="lazy" decoding="async">
+ </div>
+ <figcaption class="screenshot-caption">
+ <strong>2 · Signals converge at portfolio level</strong>
+ <p>Invoice dates, client contact, and activity stay legible in the queue; urgency appears only when signals align.</p>
+ </figcaption>
+ </figure>
+ <figure class="screenshot-slot">
+ <div class="screenshot-frame">
+ <img src="assets/images/billing-matter-panel.png" alt="LegalOps matter detail panel - billing trend, invoice aging, communication gap, Prepare Communication CTA" width="1600" height="900" loading="lazy" decoding="async">
+ </div>
+ <figcaption class="screenshot-caption">
+ <strong>3 · Focused matter context</strong>
+ <p>Billing trend, invoice aging, contact history, and timeline compress before offering a next step.</p>
+ </figcaption>
+ </figure>
+ <figure class="screenshot-slot">
+ <div class="screenshot-frame">
+ <img src="assets/images/billing-dashboard-calm.png" alt="LegalOps draft communication view - AI-prepared email, tone controls, Dismiss / Remind Later / Edit Draft / Send options" width="1600" height="900" loading="lazy" decoding="async">
+ </div>
+ <figcaption class="screenshot-caption">
+ <strong>4 · Human-controlled communication</strong>
+ <p>AI prepares a draft from matter context. The attorney edits tone, defers, dismisses, or explicitly sends.</p>
+ </figcaption>
+ </figure>
+ </div>
+ </div>
 
 
-    <div class="cs-section">
-      <h3>Why this case</h3>
-      <p>Dense desktop craft at Am Law scale: partners lose money when the client-health picture arrives late. These builds are <strong>custom on SharePoint Online</strong> — SPFx web parts, Fluent UI React where it fits, and a design system I built from scratch for the billing attorney view — not an out-of-the-box SPO page. AI assists at thresholds; craft and control come first.</p>
-    </div>
-
-    <div class="cs-section" id="platform">
-      <h3>Platform · SharePoint Online</h3>
-      <p>Most of my day-to-day systems work ships as custom experiences on <strong>SharePoint Online</strong>: permission-aware SPFx surfaces, token-driven UI, and intranet patterns that survive SPO navigation and governance constraints. Billing Intelligence is that stack under load — dense desktop productivity on a Microsoft 365 host, with LegalOps as the product shell and Firm&nbsp;B / Firm&nbsp;C as invented token layers for brand and localization. SPO admins still own theme JSON and multilingual publishing; I design the templates, contrast matrices, and stress frames they enable.</p>
-    </div>
-
-    <div class="cs-section">
-      <h3>The problem</h3>
-      <p>Billing attorneys said it plainly: they should not have to hunt for data or rebuild their workspace to judge client health. Today that judgment is invoice aging in one place, email tone in another, matter activity in a third. Any single signal can look fine. Risk shows up when they shift together across a portfolio too big to open matter by matter.</p>
-      <p class="scenario-note">The walkthrough uses one composite example ($48K outstanding 90+ days, 43 days since client contact vs a 12-day average, billing activity slipping near close) so the pattern stays legible. In production, attorneys scan the full portfolio first, then drill in.</p>
-    </div>
-
-    <div class="cs-section">
-      <h3>Research and my lane</h3>
-      <p>Business analysts on my team ran research sessions and early wireframes with billing attorneys, paralegals, firm IT, and ops. I joined inquiry and workshops, co-authored task models, and pushed IA when SharePoint navigation limits threatened to bury exceptions three clicks deep. Client leadership and IT set governance rules (ethical walls, document permissions, security boundaries); those rules showed up over time in reviews, not on one slide. I owned the design system solo — built from scratch for this platform: permission-aware components and production code that made those rules legible without breaking workflow.</p>
-    </div>
-
-    <div class="callout">
-      <p>More data was never the gap. A traffic-light score was not the answer either. Meaning shows up when financial, communication, and matter signals move together. The job is to make that overlap visible, say why it matters now, and prepare a next step the attorney still controls.</p>
-    </div>
-
-    <div class="cs-section">
-      <h3>Design approach</h3>
-      <p>I designed three zoom levels: a calm portfolio (volume, collections, billing trends, work queue), matter rows with enough context to prioritize without crying wolf, and a detail view when patterns converge — the intervention threshold — where AI may surface compressed context: evidence, why now, and a draft communication the attorney can edit, defer, or send. Progressive disclosure keeps the default calm; urgency appears only when signals align.</p>
-      <p>I adapted patterns from other legal platforms for this firm's sources and governance. Generative AI assembles context and drafts client communications; it does not send on the attorney's behalf. I cut manual health scores you have to go find, push nudges that fought calm indicators, and auto-send that would ignore incomplete CRM context.</p>
-    </div>
-
-    <div class="callout">
-      <p>When signals converge, AI prepares.</p>
-    </div>
-
-    <div class="two-col">
-      <div class="cs-section">
-        <h3>Decisions that mattered</h3>
-        <ul class="decisions">
-          <li>No single health score. One overdue invoice or quiet week is not the story; convergence is.</li>
-          <li>Calm portfolio by default. Urgency only when signals align, so attorneys do not learn to ignore the tool.</li>
-          <li>AI prepares client communications; automatic send stays off. Incomplete context is a relationship risk.</li>
-        </ul>
-      </div>
-      <div class="cs-section">
-        <h3>What I kept and cut</h3>
-        <ul class="decisions">
-          <li><strong>Kept:</strong> traceable evidence, attorney control of timing and tone, purposeful next steps tied to the matter context.</li>
-          <li><strong>Cut:</strong> prescriptive escalation, inferred intent, and any UI that implied the system had authority to act for the attorney.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="cs-interactive-block">
-      <div class="cs-interactive-label">AI Signal Architecture</div>
-      <p class="cs-interactive-desc" style="margin-bottom:1.75rem;color:#9ca3af">Signals move on different clocks. The model connects direction and timing, surfaces evidence, and prepares a next step. The attorney decides what it means and whether to act.</p>
-
-      <!-- FLOW DIAGRAM -->
-      <div class="signal-architecture-flow" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:0;align-items:center;margin-bottom:1.75rem">
-
-        <!-- Column 1: Changing Signals -->
-        <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Changing Signals</div>
-          <div style="display:flex;flex-direction:column;gap:0.4rem">
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Outstanding Balance</span>
-            </div>
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Invoice Aging</span>
-            </div>
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Last Client Contact</span>
-            </div>
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Billing Activity</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Arrow 1 -->
-        <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </div>
-
-        <!-- Column 2: Convergence Model -->
-        <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Convergence Model</div>
-          <div style="background:#0c2a3d;border:1px solid #38bdf8;border-radius:6px;padding:0.85rem 0.75rem;text-align:center">
-            <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:0.85rem;color:#38bdf8;margin-bottom:0.35rem">Change Over Time</div>
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:#9ca3af;line-height:1.5">Connects direction<br>and timing across<br>changing signals</div>
-            <div style="margin-top:0.6rem;padding-top:0.5rem;border-top:1px solid #1e3a4f">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#38bdf8;letter-spacing:0.06em">EVIDENCE CHECK</div>
-              <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;color:#9ca3af;margin-top:0.15rem">Surfaces patterns that<br>warrant attorney review</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Arrow 2 -->
-        <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </div>
-
-        <!-- Column 3: Interface -->
-        <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Attorney Interface</div>
-          <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
-            <!-- Dashboard header -->
-            <div style="background:#f0f9ff;padding:0.4rem 0.6rem;border-bottom:1px solid #bae6fd;display:flex;align-items:center;justify-content:space-between">
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:#0369a1">Client Health</span>
-              <span style="font-family:'IBM Plex Mono',monospace;font-size:0.48rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #bae6fd;border-radius:2px;color:#0369a1">pattern surfaced</span>
-            </div>
-            <!-- Client rows -->
-            <div style="padding:0.3rem 0">
-              <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #f59e0b">
-                <div style="flex:1">
-                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Invoice aging</div>
-                  <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">$48K outstanding · 90+ days</div>
-                </div>
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fffbeb;color:#d97706;border-radius:2px">FINANCIAL</span>
-              </div>
-              <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #38bdf8;margin-top:0.15rem">
-                <div style="flex:1">
-                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Communication gap</div>
-                  <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">43 days · 12 day average</div>
-                </div>
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f0f9ff;color:#0369a1;border-radius:2px">RELATIONSHIP</span>
-              </div>
-              <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #a78bfa;margin-top:0.15rem">
-                <div style="flex:1">
-                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Billing activity</div>
-                  <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">Declining near close</div>
-                </div>
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f5f3ff;color:#6d28d9;border-radius:2px">MATTER</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Arrow 3 -->
-        <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </div>
-
-        <!-- Column 4: Attorney Action -->
-        <div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Purposeful Action</div>
-          <div style="display:flex;flex-direction:column;gap:0.4rem">
-            <!-- Draft surfaced -->
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.5rem 0.6rem">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#0369a1;margin-bottom:0.25rem;letter-spacing:0.04em">AI PREPARED NEXT STEP</div>
-              <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;color:#374151;line-height:1.4">Review the matter context, then prepare a status and next steps update.</div>
-            </div>
-            <!-- Action buttons -->
-            <div style="display:flex;gap:0.3rem">
-              <div style="flex:1;background:#38bdf8;border-radius:3px;padding:0.3rem;text-align:center">
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#0c2a3d;font-weight:600">Review + Edit</span>
-              </div>
-              <div style="flex:1;background:#f4f4f6;border:1px solid #e2e4e9;border-radius:3px;padding:0.3rem;text-align:center">
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">Defer</span>
-              </div>
-            </div>
-            <!-- Governance note -->
-            <div style="background:#f4f4f6;border-radius:4px;padding:0.4rem 0.5rem">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280;line-height:1.4">AI prepares · attorney decides · nothing sends automatically</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- What system cannot do -->
-      <div class="signal-boundaries" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-        <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.75rem">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:#0369a1;font-weight:600;margin-bottom:0.4rem;letter-spacing:0.04em">✓ System Is Allowed To</div>
-          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.25rem">
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Connect changing signals over time</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Show each signal's source and direction</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Explain why attention is warranted</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Prepare relevant next steps</li>
-          </ul>
-        </div>
-        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:0.75rem">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:#dc2626;font-weight:600;margin-bottom:0.4rem;letter-spacing:0.04em">✗ System Is Not Allowed To</div>
-          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.25rem">
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Treat one signal as client health</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Infer dissatisfaction or intent</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Set final timing or communication tone</li>
-            <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Send client communications automatically</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="cs-section" id="billing-signal-state">
-      <h3>Signal convergence</h3>
-      <p>Three signals, one moment of attention. Timing and direction create the meaning. This motion study is <strong>BillingSignalState</strong>: calm, signal, and alert states with WCAG AA–verified treatment — the intervention threshold made visible.</p>
-      <div class="signal-rails run">
-        <div class="signal-rails-toolbar">
-          <span>Financial, relationship, and matter signals over time</span>
-          <button class="signal-rails-replay" type="button">Replay movement</button>
-        </div>
-        <div class="rails-board">
-          <div class="rails-layout">
-            <div>
-              <div class="shared-time">
-                <div class="shared-time-label">Shared horizontal axis · time</div>
-                <div class="time-ruler"><span>90 days ago</span><span>43 days ago</span><span>Today</span></div>
-              </div>
-              <div class="rail-stack">
-                <div class="rail-tile financial">
-                  <div class="rail-title"><strong>Financial flow</strong><span>ERP (enterprise resource planning) · eBilling</span><p>$48,000 remains outstanding as the invoice ages beyond 90 days.</p></div>
-                  <div class="rail"><span class="rail-unit">Outstanding balance (USD) · invoice age (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">$48K outstanding · invoice 90+ days</span></div>
-                </div>
-                <div class="rail-tile relationship">
-                  <div class="rail-title"><strong>Relationship</strong><span>CRM + communications</span><p>Client contact has been quiet for 43 days, compared with a 12 day average.</p></div>
-                  <div class="rail"><span class="rail-unit">Communication gap (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">43d gap · 12d average</span></div>
-                </div>
-                <div class="rail-tile matter">
-                  <div class="rail-title"><strong>Matter activity</strong><span>matter + billing systems</span><p>Billing activity declines as the next close approaches.</p></div>
-                  <div class="rail"><span class="rail-unit">Monthly billing activity · time to close (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">Billing trend declining · close in 2d</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="converge-arrow">
-              <span>Converge</span>
-              <svg class="converge-desktop" viewBox="0 0 120 260" aria-hidden="true"><line class="converge-input" pathLength="1" x1="2" y1="12" x2="64" y2="12"/><line class="converge-input" pathLength="1" x1="2" y1="134" x2="64" y2="134"/><line class="converge-input" pathLength="1" x1="2" y1="256" x2="64" y2="256"/><line class="converge-spine" pathLength="1" x1="64" y1="12" x2="64" y2="134"/><line class="converge-spine" pathLength="1" x1="64" y1="256" x2="64" y2="134"/><circle class="converge-node" cx="64" cy="134" r="5"/><line class="converge-output" pathLength="1" x1="70" y1="134" x2="114" y2="134"/><polyline class="converge-head" pathLength="1" points="107,127 114,134 107,141"/></svg>
-              <svg class="converge-responsive" viewBox="0 0 280 70" aria-hidden="true"><line class="converge-input" pathLength="1" x1="18" y1="0" x2="18" y2="34"/><line class="converge-input" pathLength="1" x1="140" y1="0" x2="140" y2="34"/><line class="converge-input" pathLength="1" x1="262" y1="0" x2="262" y2="34"/><line class="converge-spine" pathLength="1" x1="18" y1="34" x2="140" y2="34"/><line class="converge-spine" pathLength="1" x1="262" y1="34" x2="140" y2="34"/><circle class="converge-node" cx="140" cy="34" r="5"/><line class="converge-output" pathLength="1" x1="140" y1="40" x2="140" y2="66"/><polyline class="converge-head" pathLength="1" points="133,59 140,66 147,59"/></svg>
-            </div>
-            <article class="attorney-card">
-              <div class="attorney-head"><span>Client health</span><span>Review</span></div>
-              <div class="attorney-body"><h3>Matter warrants attention</h3><p>Changes across three layers now overlap.</p><div class="why-now"><small>Why now</small><div>The invoice is 90+ days old. Client contact has been quiet for 43 days. Billing activity is declining near close.</div></div><button class="action" type="button">Review prepared next step</button></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="cs-interactive-block">
+ <div class="cs-interactive-label">The explorer</div>
+ <div class="cs-interactive-desc">Portfolio-safe reconstruction of the convergence logic, pushed further than any single shipped build. Follow one matter from calm baseline to warranted attention: trace each signal, read why now, review an AI-prepared draft, and choose whether to act. Active signals in the sidebar use <strong>i</strong> icons for plain-language definitions.</div>
+ <div class="cs-interactive-buttons">
+ <a class="cs-interactive-btn cs-interactive-btn-primary" href="billing_explorer_sigform.html" target="_blank">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+ Open Billing Intelligence Explorer →
+ </a>
+ </div>
+ </div>
 
 
-    <div class="cs-section">
-      <h3>What shipped</h3>
-      <p>I delivered the design system and production code, then stayed with dev and client implementation teams through launch. Intranet and billing patterns from this program are live across the portfolio I support. The convergence layer I designed is approved; one firm is implementing it now. Deeper reasoning views wait for a later release after IT scoped budget and complexity.</p>
-    </div>
+ <div class="cs-section">
+ <h3>Why this case</h3>
+ <p>Dense desktop craft at Am Law scale: partners lose money when the client-health picture arrives late. These builds are <strong>custom on SharePoint Online</strong>: SPFx web parts, Fluent UI React where it fits, and a design system I built from scratch for the billing attorney view, not an out-of-the-box SPO page. AI assists at thresholds; craft and control come first.</p>
+ </div>
 
-    <div class="cs-section" id="visual-craft">
-      <h3>Extended case · shell + two firm layers</h3>
-      <p><strong>LegalOps is the product shell</strong> (Firm&nbsp;A baseline) — quiet navy, neo-grotesque, 4–6px — the shipped Billing Intelligence look in the explorer. It is not a firm brand. <strong>Firm&nbsp;B · Aldridge Whitcombe</strong> (formal: ivory, brass, red-violet #9A2D54, serif heads, 0–2px) and <strong>Firm&nbsp;C · Northlake Partners</strong> (bold modern: charcoal, cobalt #1F4FD8, salmon coral #F0647A, Instrument Sans + tabular KPIs, nested 14/8 radii, dark mode) are invented global firm token layers on that same anatomy.</p>
-      <div class="firm-plates" aria-label="LegalOps shell and Firm B / Firm C token plates">
-        <div class="firm-plate is-a">
-          <div class="fp-name">A · LegalOps shell</div>
-          <div class="fp-label">Quiet product baseline</div>
-          <div class="fp-meta">Navy shell · neo-grotesque · 4–6px radius · hairlines. Shipped BI look in the explorer screens above.</div>
-          <div class="fp-row">
-            <span class="fp-swatch" style="background:#1E4A8C" title="Primary"></span>
-            <span class="fp-swatch" style="background:#0f2744;border-color:#8eb4e8" title="Shell"></span>
-            <span class="fp-btn">Primary</span>
-            <span class="fp-chip">Alert shared</span>
-          </div>
-        </div>
-        <div class="firm-plate is-b">
-          <div class="fp-name">Firm B · Aldridge Whitcombe LLP</div>
-          <div class="fp-label">Formal counsel</div>
-          <div class="fp-meta">Ivory · brass · red-violet · serif heads · 0–2px. Same regions and signal semantics; brand expression only.</div>
-          <div class="fp-rule" aria-hidden="true"></div>
-          <div class="fp-row">
-            <span class="fp-swatch" style="background:#9A2D54" title="Primary #9A2D54"></span>
-            <span class="fp-swatch" style="background:#A67C2E" title="Brass"></span>
-            <span class="fp-swatch" style="background:#F6F1E7;border-color:#d9d0c0" title="Ivory"></span>
-            <span class="fp-btn">Primary</span>
-            <span class="fp-chip">Alert shared</span>
-          </div>
-        </div>
-        <div class="firm-plate is-c">
-          <div class="fp-name">Firm C · Northlake Partners</div>
-          <div class="fp-label">northlake</div>
-          <div class="fp-kpi">94.2</div>
-          <div class="fp-meta">Tabular KPI · cobalt / coral accents · nested radii. Loc chrome documented in the Firm C guide.</div>
-          <div class="fp-row">
-            <span class="fp-btn">Primary action</span>
-            <span class="fp-chip">Accent only</span>
-          </div>
-        </div>
-      </div>
-      <p class="firm-plates-note">In-page proof for the extension: LegalOps stays the product screens; Firm&nbsp;B is the first invented firm plate on that anatomy (Firm&nbsp;C shown for the same comparison as the token guide). Full tables and AA pairs: <a href="guide-visual-craft-tokens.html">visual craft tokens</a>.</p>
-      <p>Plates swap type, color, radius, and surface — not regions, states, or signal semantics (amber alert stays shared; coral/brass never carry status). Localization lives in this extension: system alerts stay red/amber/green globally; <strong>financial KPI chrome inverts for zh-CN when localized</strong> (red = up / prosperity, green = down / loss) on aging colors and Client Billing Activity heatmaps. Multilingual page templates, locale stress-test frames, and audience-targeted News/Quick Links travel with the design system; SPO admins still enable theme JSON and the multilingual engine.</p>
-      <p>This extension is also where desktop productivity craft is explicit: density (comfortable / compact), themes and accessibility modes, interaction states, icon + label pairing, and token collections that bind the Figma library to production HTML/CSS. Walk the criteria map, then the Figma frames, then the docs.</p>
-      <p><a href="guide-bi-craft-walkthrough.html"><strong>BI craft walkthrough →</strong></a> · <a href="guide-visual-craft-tokens.html"><strong>Token tables →</strong></a> · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs"><strong>Figma library →</strong></a> · <a href="guide-firm-c-localization.html"><strong>Localization Guide →</strong></a> · <a href="guide-figma-handoff.html"><strong>Handoff placemat →</strong></a></p>
-    </div>
+ <div class="cs-section" id="platform">
+ <h3>Platform · SharePoint Online</h3>
+ <p>Most of my day-to-day systems work ships as custom experiences on <strong>SharePoint Online</strong>: permission-aware SPFx surfaces, token-driven UI, and intranet patterns that survive SPO navigation and governance constraints. Billing Intelligence is that stack under load - dense desktop productivity on a Microsoft 365 host, with LegalOps as the product shell and Firm&nbsp;B / Firm&nbsp;C as invented token layers for brand and localization. SPO admins still own theme JSON and multilingual publishing; I design the templates, contrast matrices, and stress frames they enable.</p>
+ </div>
 
-    <div class="cs-section" id="craft-proof">
-      <h3>What the extension proves</h3>
-      <ul class="decisions">
-        <li><strong>Visual disciplines</strong> — type scale and firm voices; color ramps with AA pairs; BillingSignalState motion; finance viz polarity; icons that never rely on color alone.</li>
-        <li><strong>Desktop productivity on SPO</strong> — attorney desk hierarchy across windows/panels on SharePoint Online (SPFx); density and theme modes; focus, reduced-motion, and high-contrast rules in handoff.</li>
-        <li><strong>Tokens ↔ code</strong> — <code>BI / Brand</code> + <code>BI / Shared</code> variables in Figma; semantic tables on the craft guide; same anatomy in SPFx/HTML explorers and Meridian/Storybook companions.</li>
-        <li><strong>UI craft</strong> — composition and hierarchy from portfolio → threshold → draft; full interaction-state matrix; adaptive firm plates without forking the product structure.</li>
-        <li><strong>Systems</strong> — custom SPO components, patterns, templates, and guidance that scale across 20+ platforms; localization + design QA as shipped artifacts, not slideware.</li>
-      </ul>
-    </div>
+ <div class="cs-section">
+ <h3>The problem</h3>
+ <p>Billing attorneys said it plainly: they should not have to hunt for data or rebuild their workspace to judge client health. Today that judgment is invoice aging in one place, email tone in another, matter activity in a third. Any single signal can look fine. Risk shows up when they shift together across a portfolio too big to open matter by matter.</p>
+ <p class="scenario-note">The walkthrough uses one composite example ($48K outstanding 90+ days, 43 days since client contact vs a 12-day average, billing activity slipping near close) so the pattern stays legible. In production, attorneys scan the full portfolio first, then drill in.</p>
+ </div>
 
-    <div class="cs-section" id="finance-localization">
-      <h3>Localization in the extension</h3>
-      <p>The Localization Guide and locale stress frames are not a separate product story — they are how Firm C (and the global pattern behind B/C) extends Billing Intelligence for Am Law / Global 200 tenants. Open the guide from this case; open the Figma plates to see LegalOps → B → C with shared signal semantics.</p>
-      <p><a href="guide-firm-c-localization.html"><strong>Firm C Localization Guide →</strong></a> · <a href="guide-figma-handoff.html"><strong>Figma handoff placemat →</strong></a></p>
-    </div>
+ <div class="cs-section">
+ <h3>Research and my lane</h3>
+ <p>Business analysts on my team ran research sessions and early wireframes with billing attorneys, paralegals, firm IT, and ops. I joined inquiry and workshops, co-authored task models, and pushed IA when SharePoint navigation limits threatened to bury exceptions three clicks deep. Client leadership and IT set governance rules (ethical walls, document permissions, security boundaries); those rules showed up over time in reviews, not on one slide. I owned the design system solo - built from scratch for this platform: permission-aware components and production code that made those rules legible without breaking workflow.</p>
+ </div>
 
-    <div class="cs-section" id="documentation-sample">
-      <h3>Documentation sample</h3>
-      <p>Systems stick when guidance travels with the components. Sample handoff artifacts for this program:</p>
-      <ul class="decisions">
-        <li><strong>Component / state spec</strong> — default, hover, focus, empty, error; density comfortable vs compact; max string lengths for portfolio rows.</li>
-        <li><strong>Design QA checklist</strong> — tokens match build; focus visible; reduced-motion OK; locale frames checked; sign-off recorded. Full placemat: <a href="guide-figma-handoff.html">Figma handoff (1-pager)</a>.</li>
-        <li><strong>Editor / localization rules</strong> — no baked-in text; contrast matrix; pre-publish checks for the BI Firm C extension — <a href="guide-firm-c-localization.html">Localization Guide</a>.</li>
-      </ul>
-    </div>
+ <div class="callout">
+ <p>More data was never the gap. A traffic-light score was not the answer either. Meaning shows up when financial, communication, and matter signals move together. The job is to make that overlap visible, say why it matters now, and prepare a next step the attorney still controls.</p>
+ </div>
 
-    <div class="cs-section">
-      <h3>Flagship artifacts</h3>
-      <p>Supporting proof — craft, motion, docs, and systems companions.</p>
-      <ul class="decisions">
-        <li><strong>Billing explorer</strong> — guided insight tour of convergence logic (<a href="billing_explorer_sigform.html">billing_explorer_sigform.html</a>).</li>
-        <li><strong>BillingSignalState</strong> — three-state motion for calm → signal → alert (<a href="#billing-signal-state">on this page</a>).</li>
-        <li><strong>BI craft walkthrough</strong> — criteria map for disciplines, desktop modes, tokens↔code, UI craft, systems (<a href="guide-bi-craft-walkthrough.html">guide-bi-craft-walkthrough.html</a>).</li>
-        <li><strong>Visual craft tokens</strong> — LegalOps shell / Firm B / Firm C (<a href="guide-visual-craft-tokens.html">guide-visual-craft-tokens.html</a>) · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs">Figma library + walkthrough</a>.</li>
-        <li><strong>Meridian Advisory Storybook · MatterTable</strong> — typed components and fidelity toggle (<a href="https://github.com/kkd909/meridian-design-system" target="_blank" rel="noopener noreferrer">meridian-design-system</a>).</li>
-      </ul>
-    </div>
+ <div class="cs-section">
+ <h3>Design approach</h3>
+ <p>I designed three zoom levels: a calm portfolio (volume, collections, billing trends, work queue), matter rows with enough context to prioritize without crying wolf, and a detail view when patterns converge (the intervention threshold) where AI may surface compressed context: evidence, why now, and a draft communication the attorney can edit, defer, or send. Progressive disclosure keeps the default calm; urgency appears only when signals align.</p>
+ <p>I adapted patterns from other legal platforms for this firm's sources and governance. Generative AI assembles context and drafts client communications; it does not send on the attorney's behalf. I cut manual health scores you have to go find, push nudges that fought calm indicators, and auto-send that would ignore incomplete CRM context.</p>
+ </div>
+
+ <div class="callout">
+ <p>When signals converge, AI prepares.</p>
+ </div>
+
+ <div class="two-col">
+ <div class="cs-section">
+ <h3>Decisions that mattered</h3>
+ <ul class="decisions">
+ <li>No single health score. One overdue invoice or quiet week is not the story; convergence is.</li>
+ <li>Calm portfolio by default. Urgency only when signals align, so attorneys do not learn to ignore the tool.</li>
+ <li>AI prepares client communications; automatic send stays off. Incomplete context is a relationship risk.</li>
+ </ul>
+ </div>
+ <div class="cs-section">
+ <h3>What I kept and cut</h3>
+ <ul class="decisions">
+ <li><strong>Kept:</strong> traceable evidence, attorney control of timing and tone, purposeful next steps tied to the matter context.</li>
+ <li><strong>Cut:</strong> prescriptive escalation, inferred intent, and any UI that implied the system had authority to act for the attorney.</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="cs-interactive-block">
+ <div class="cs-interactive-label">AI Signal Architecture</div>
+ <p class="cs-interactive-desc" style="margin-bottom:1.75rem;color:#9ca3af">Signals move on different clocks. The model connects direction and timing, surfaces evidence, and prepares a next step. The attorney decides what it means and whether to act.</p>
+
+ <!-- FLOW DIAGRAM -->
+ <div class="signal-architecture-flow" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:0;align-items:center;margin-bottom:1.75rem">
+
+ <!-- Column 1: Changing Signals -->
+ <div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Changing Signals</div>
+ <div style="display:flex;flex-direction:column;gap:0.4rem">
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Outstanding Balance</span>
+ </div>
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Invoice Aging</span>
+ </div>
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Last Client Contact</span>
+ </div>
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.45rem 0.6rem;display:flex;align-items:center;gap:0.4rem">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:#0369a1">Billing Activity</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Arrow 1 -->
+ <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </div>
+
+ <!-- Column 2: Convergence Model -->
+ <div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Convergence Model</div>
+ <div style="background:#0c2a3d;border:1px solid #38bdf8;border-radius:6px;padding:0.85rem 0.75rem;text-align:center">
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:0.85rem;color:#38bdf8;margin-bottom:0.35rem">Change Over Time</div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:#9ca3af;line-height:1.5">Connects direction<br>and timing across<br>changing signals</div>
+ <div style="margin-top:0.6rem;padding-top:0.5rem;border-top:1px solid #1e3a4f">
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#38bdf8;letter-spacing:0.06em">EVIDENCE CHECK</div>
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;color:#9ca3af;margin-top:0.15rem">Surfaces patterns that<br>warrant attorney review</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Arrow 2 -->
+ <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </div>
+
+ <!-- Column 3: Interface -->
+ <div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Attorney Interface</div>
+ <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
+ <!-- Dashboard header -->
+ <div style="background:#f0f9ff;padding:0.4rem 0.6rem;border-bottom:1px solid #bae6fd;display:flex;align-items:center;justify-content:space-between">
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:#0369a1">Client Health</span>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.48rem;padding:0.08rem 0.3rem;background:#fff;border:1px solid #bae6fd;border-radius:2px;color:#0369a1">pattern surfaced</span>
+ </div>
+ <!-- Client rows -->
+ <div style="padding:0.3rem 0">
+ <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #f59e0b">
+ <div style="flex:1">
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Invoice aging</div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">$48K outstanding · 90+ days</div>
+ </div>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#fffbeb;color:#d97706;border-radius:2px">FINANCIAL</span>
+ </div>
+ <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #38bdf8;margin-top:0.15rem">
+ <div style="flex:1">
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Communication gap</div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">43 days · 12 day average</div>
+ </div>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f0f9ff;color:#0369a1;border-radius:2px">RELATIONSHIP</span>
+ </div>
+ <div style="padding:0.3rem 0.6rem;display:flex;align-items:center;gap:0.4rem;border-left:3px solid #a78bfa;margin-top:0.15rem">
+ <div style="flex:1">
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;font-weight:600;color:#0f1117">Billing activity</div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">Declining near close</div>
+ </div>
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;padding:0.08rem 0.3rem;background:#f5f3ff;color:#6d28d9;border-radius:2px">MATTER</span>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Arrow 3 -->
+ <div style="display:flex;flex-direction:column;align-items:center;padding:0 0.5rem">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </div>
+
+ <!-- Column 4: Attorney Action -->
+ <div>
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:0.6rem;text-align:center">Purposeful Action</div>
+ <div style="display:flex;flex-direction:column;gap:0.4rem">
+ <!-- Draft surfaced -->
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.5rem 0.6rem">
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#0369a1;margin-bottom:0.25rem;letter-spacing:0.04em">AI PREPARED NEXT STEP</div>
+ <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.6rem;color:#374151;line-height:1.4">Review the matter context, then prepare a status and next steps update.</div>
+ </div>
+ <!-- Action buttons -->
+ <div style="display:flex;gap:0.3rem">
+ <div style="flex:1;background:#38bdf8;border-radius:3px;padding:0.3rem;text-align:center">
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#0c2a3d;font-weight:600">Review + Edit</span>
+ </div>
+ <div style="flex:1;background:#f4f4f6;border:1px solid #e2e4e9;border-radius:3px;padding:0.3rem;text-align:center">
+ <span style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280">Defer</span>
+ </div>
+ </div>
+ <!-- Governance note -->
+ <div style="background:#f4f4f6;border-radius:4px;padding:0.4rem 0.5rem">
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.5rem;color:#6b7280;line-height:1.4">AI prepares · attorney decides · nothing sends automatically</div>
+ </div>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- What system cannot do -->
+ <div class="signal-boundaries" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+ <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:4px;padding:0.75rem">
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:#0369a1;font-weight:600;margin-bottom:0.4rem;letter-spacing:0.04em">✓ System Is Allowed To</div>
+ <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.25rem">
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Connect changing signals over time</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Show each signal's source and direction</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Explain why attention is warranted</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#0369a1">→</span>Prepare relevant next steps</li>
+ </ul>
+ </div>
+ <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:0.75rem">
+ <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:#dc2626;font-weight:600;margin-bottom:0.4rem;letter-spacing:0.04em">✗ System Is Not Allowed To</div>
+ <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.25rem">
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Treat one signal as client health</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Infer dissatisfaction or intent</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Set final timing or communication tone</li>
+ <li style="font-family:'IBM Plex Sans',sans-serif;font-size:0.65rem;color:#374151;display:flex;gap:0.35rem"><span style="color:#dc2626">→</span>Send client communications automatically</li>
+ </ul>
+ </div>
+ </div>
+
+ </div>
+
+ <div class="cs-section" id="billing-signal-state">
+ <h3>Signal convergence</h3>
+ <p>Three signals, one moment of attention. Timing and direction create the meaning. This motion study is <strong>BillingSignalState</strong>: calm, signal, and alert states with WCAG AA-verified treatment - the intervention threshold made visible.</p>
+ <div class="signal-rails run">
+ <div class="signal-rails-toolbar">
+ <span>Financial, relationship, and matter signals over time</span>
+ <button class="signal-rails-replay" type="button">Replay movement</button>
+ </div>
+ <div class="rails-board">
+ <div class="rails-layout">
+ <div>
+ <div class="shared-time">
+ <div class="shared-time-label">Shared horizontal axis · time</div>
+ <div class="time-ruler"><span>90 days ago</span><span>43 days ago</span><span>Today</span></div>
+ </div>
+ <div class="rail-stack">
+ <div class="rail-tile financial">
+ <div class="rail-title"><strong>Financial flow</strong><span>ERP (enterprise resource planning) · eBilling</span><p>$48,000 remains outstanding as the invoice ages beyond 90 days.</p></div>
+ <div class="rail"><span class="rail-unit">Outstanding balance (USD) · invoice age (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">$48K outstanding · invoice 90+ days</span></div>
+ </div>
+ <div class="rail-tile relationship">
+ <div class="rail-title"><strong>Relationship</strong><span>CRM + communications</span><p>Client contact has been quiet for 43 days, compared with a 12 day average.</p></div>
+ <div class="rail"><span class="rail-unit">Communication gap (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">43d gap · 12d average</span></div>
+ </div>
+ <div class="rail-tile matter">
+ <div class="rail-title"><strong>Matter activity</strong><span>matter + billing systems</span><p>Billing activity declines as the next close approaches.</p></div>
+ <div class="rail"><span class="rail-unit">Monthly billing activity · time to close (days)</span><div class="rail-guides"><i class="rail-guide start"></i><i class="rail-guide middle"></i><i class="rail-guide end"></i></div><div class="rail-axis"></div><div class="rail-progress"></div><i class="rail-node past"></i><i class="rail-node shift"></i><i class="rail-node now"></i><span class="rail-note">Billing trend declining · close in 2d</span></div>
+ </div>
+ </div>
+ </div>
+ <div class="converge-arrow">
+ <span>Converge</span>
+ <svg class="converge-desktop" viewBox="0 0 120 260" aria-hidden="true"><line class="converge-input" pathLength="1" x1="2" y1="12" x2="64" y2="12"/><line class="converge-input" pathLength="1" x1="2" y1="134" x2="64" y2="134"/><line class="converge-input" pathLength="1" x1="2" y1="256" x2="64" y2="256"/><line class="converge-spine" pathLength="1" x1="64" y1="12" x2="64" y2="134"/><line class="converge-spine" pathLength="1" x1="64" y1="256" x2="64" y2="134"/><circle class="converge-node" cx="64" cy="134" r="5"/><line class="converge-output" pathLength="1" x1="70" y1="134" x2="114" y2="134"/><polyline class="converge-head" pathLength="1" points="107,127 114,134 107,141"/></svg>
+ <svg class="converge-responsive" viewBox="0 0 280 70" aria-hidden="true"><line class="converge-input" pathLength="1" x1="18" y1="0" x2="18" y2="34"/><line class="converge-input" pathLength="1" x1="140" y1="0" x2="140" y2="34"/><line class="converge-input" pathLength="1" x1="262" y1="0" x2="262" y2="34"/><line class="converge-spine" pathLength="1" x1="18" y1="34" x2="140" y2="34"/><line class="converge-spine" pathLength="1" x1="262" y1="34" x2="140" y2="34"/><circle class="converge-node" cx="140" cy="34" r="5"/><line class="converge-output" pathLength="1" x1="140" y1="40" x2="140" y2="66"/><polyline class="converge-head" pathLength="1" points="133,59 140,66 147,59"/></svg>
+ </div>
+ <article class="attorney-card">
+ <div class="attorney-head"><span>Client health</span><span>Review</span></div>
+ <div class="attorney-body"><h3>Matter warrants attention</h3><p>Changes across three layers now overlap.</p><div class="why-now"><small>Why now</small><div>The invoice is 90+ days old. Client contact has been quiet for 43 days. Billing activity is declining near close.</div></div><button class="action" type="button">Review prepared next step</button></div>
+ </article>
+ </div>
+ </div>
+ </div>
+ </div>
 
 
-    <div class="two-col">
-      <div class="cs-section">
-        <h3>Validation</h3>
-        <p>Shipped work was checked through task models, prototype reviews with billing attorneys and firm stakeholders, and implementation pairing with dev. Next: usability on the explorer to confirm attorneys can trace why a matter surfaced and treat AI output as draft, not directive.</p>
-      </div>
-      <div class="cs-section">
-        <h3>Reflection</h3>
-        <p>Speed here is not auto-deciding. It is less time spent assembling the case for attention. AI helped when it showed its work and stayed in the attorney's lane for judgment, timing, and tone.</p>
-      </div>
-    </div>
+ <div class="cs-section">
+ <h3>What shipped</h3>
+ <p>I delivered the design system and production code, then stayed with dev and client implementation teams through launch. Intranet and billing patterns from this program are live across the portfolio I support. The convergence layer I designed is approved; one firm is implementing it now. Deeper reasoning views wait for a later release after IT scoped budget and complexity.</p>
+ </div>
 
-  </section>
+ <div class="cs-section" id="visual-craft">
+ <h3>Extended case · shell + two firm layers</h3>
+ <p><strong>LegalOps is the product shell</strong> (Firm&nbsp;A baseline) (quiet navy, neo-grotesque, 4-6px) the shipped Billing Intelligence look in the explorer. It is not a firm brand. <strong>Firm&nbsp;B · Aldridge Whitcombe</strong> (formal: ivory, brass, red-violet #9A2D54, serif heads, 0-2px) and <strong>Firm&nbsp;C · Northlake Partners</strong> (bold modern: charcoal, cobalt #1F4FD8, salmon coral #F0647A, Instrument Sans + tabular KPIs, nested 14/8 radii, dark mode) are invented global firm token layers on that same anatomy.</p>
+ <div class="firm-plates" aria-label="LegalOps shell and Firm B / Firm C token plates">
+ <div class="firm-plate is-a">
+ <div class="fp-name">A · LegalOps shell</div>
+ <div class="fp-label">Quiet product baseline</div>
+ <div class="fp-meta">Navy shell · neo-grotesque · 4-6px radius · hairlines. Shipped BI look in the explorer screens above.</div>
+ <div class="fp-row">
+ <span class="fp-swatch" style="background:#1E4A8C" title="Primary"></span>
+ <span class="fp-swatch" style="background:#0f2744;border-color:#8eb4e8" title="Shell"></span>
+ <span class="fp-btn">Primary</span>
+ <span class="fp-chip">Alert shared</span>
+ </div>
+ </div>
+ <div class="firm-plate is-b">
+ <div class="fp-name">Firm B · Aldridge Whitcombe LLP</div>
+ <div class="fp-label">Formal counsel</div>
+ <div class="fp-meta">Ivory · brass · red-violet · serif heads · 0-2px. Same regions and signal semantics; brand expression only.</div>
+ <div class="fp-rule" aria-hidden="true"></div>
+ <div class="fp-row">
+ <span class="fp-swatch" style="background:#9A2D54" title="Primary #9A2D54"></span>
+ <span class="fp-swatch" style="background:#A67C2E" title="Brass"></span>
+ <span class="fp-swatch" style="background:#F6F1E7;border-color:#d9d0c0" title="Ivory"></span>
+ <span class="fp-btn">Primary</span>
+ <span class="fp-chip">Alert shared</span>
+ </div>
+ </div>
+ <div class="firm-plate is-c">
+ <div class="fp-name">Firm C · Northlake Partners</div>
+ <div class="fp-label">northlake</div>
+ <div class="fp-kpi">94.2</div>
+ <div class="fp-meta">Tabular KPI · cobalt / coral accents · nested radii. Loc chrome documented in the Firm C guide.</div>
+ <div class="fp-row">
+ <span class="fp-btn">Primary action</span>
+ <span class="fp-chip">Accent only</span>
+ </div>
+ </div>
+ </div>
+ <p class="firm-plates-note">In-page proof for the extension: LegalOps stays the product screens; Firm&nbsp;B is the first invented firm plate on that anatomy (Firm&nbsp;C shown for the same comparison as the token guide). Full tables and AA pairs: <a href="guide-visual-craft-tokens.html">visual craft tokens</a>.</p>
+ <p>Plates swap type, color, radius, and surface, not regions, states, or signal semantics (amber alert stays shared; coral/brass never carry status). Localization lives in this extension: system alerts stay red/amber/green globally; <strong>financial KPI chrome inverts for zh-CN when localized</strong> (red = up / prosperity, green = down / loss) on aging colors and Client Billing Activity heatmaps. Multilingual page templates, locale stress-test frames, and audience-targeted News/Quick Links travel with the design system; SPO admins still enable theme JSON and the multilingual engine.</p>
+ <p>This extension is also where desktop productivity craft is explicit: density (comfortable / compact), themes and accessibility modes, interaction states, icon + label pairing, and token collections that bind the Figma library to production HTML/CSS. Walk the criteria map, then the Figma frames, then the docs.</p>
+ <p><a href="guide-bi-craft-walkthrough.html"><strong>BI craft walkthrough →</strong></a> · <a href="guide-visual-craft-tokens.html"><strong>Token tables →</strong></a> · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs"><strong>Figma library →</strong></a> · <a href="guide-firm-c-localization.html"><strong>Localization Guide →</strong></a> · <a href="guide-figma-handoff.html"><strong>Handoff placemat →</strong></a></p>
+ </div>
+
+ <div class="cs-section" id="craft-proof">
+ <h3>What the extension proves</h3>
+ <ul class="decisions">
+ <li><strong>Visual disciplines</strong>: type scale and firm voices; color ramps with AA pairs; BillingSignalState motion; finance viz polarity; icons that never rely on color alone.</li>
+ <li><strong>Desktop productivity on SPO</strong>: attorney desk hierarchy across windows/panels on SharePoint Online (SPFx); density and theme modes; focus, reduced-motion, and high-contrast rules in handoff.</li>
+ <li><strong>Tokens ↔ code</strong>: <code>BI / Brand</code> + <code>BI / Shared</code> variables in Figma; semantic tables on the craft guide; same anatomy in SPFx/HTML explorers and Meridian/Storybook companions.</li>
+ <li><strong>UI craft</strong>: composition and hierarchy from portfolio → threshold → draft; full interaction-state matrix; adaptive firm plates without forking the product structure.</li>
+ <li><strong>Systems</strong>: custom SPO components, patterns, templates, and guidance that scale across 20+ platforms; localization + design QA as shipped artifacts, not slideware.</li>
+ </ul>
+ </div>
+
+ <div class="cs-section" id="finance-localization">
+ <h3>Localization in the extension</h3>
+ <p>The Localization Guide and locale stress frames are not a separate product story. They are how Firm C (and the global pattern behind B/C) extends Billing Intelligence for Am Law / Global 200 tenants. Open the guide from this case; open the Figma plates to see LegalOps → B → C with shared signal semantics.</p>
+ <p><a href="guide-firm-c-localization.html"><strong>Firm C Localization Guide →</strong></a> · <a href="guide-figma-handoff.html"><strong>Figma handoff placemat →</strong></a></p>
+ </div>
+
+ <div class="cs-section" id="documentation-sample">
+ <h3>Documentation sample</h3>
+ <p>Systems stick when guidance travels with the components. Sample handoff artifacts for this program:</p>
+ <ul class="decisions">
+ <li><strong>Component / state spec</strong>: default, hover, focus, empty, error; density comfortable vs compact; max string lengths for portfolio rows.</li>
+ <li><strong>Design QA checklist</strong>: tokens match build; focus visible; reduced-motion OK; locale frames checked; sign-off recorded. Full placemat: <a href="guide-figma-handoff.html">Figma handoff (1-pager)</a>.</li>
+ <li><strong>Editor / localization rules</strong>: no baked-in text; contrast matrix; pre-publish checks for the BI Firm C extension - <a href="guide-firm-c-localization.html">Localization Guide</a>.</li>
+ </ul>
+ </div>
+
+ <div class="cs-section">
+ <h3>Flagship artifacts</h3>
+ <p>Supporting proof - craft, motion, docs, and systems companions.</p>
+ <ul class="decisions">
+ <li><strong>Billing explorer</strong>: guided insight tour of convergence logic (<a href="billing_explorer_sigform.html">billing_explorer_sigform.html</a>).</li>
+ <li><strong>BillingSignalState</strong>: three-state motion for calm → signal → alert (<a href="#billing-signal-state">on this page</a>).</li>
+ <li><strong>BI craft walkthrough</strong>: criteria map for disciplines, desktop modes, tokens↔code, UI craft, systems (<a href="guide-bi-craft-walkthrough.html">guide-bi-craft-walkthrough.html</a>).</li>
+ <li><strong>Visual craft tokens</strong>: LegalOps shell / Firm B / Firm C (<a href="guide-visual-craft-tokens.html">guide-visual-craft-tokens.html</a>) · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs">Figma library + walkthrough</a>.</li>
+ <li><strong>Meridian Advisory Storybook · MatterTable</strong>: typed components and fidelity toggle (<a href="https://github.com/kkd909/meridian-design-system" target="_blank" rel="noopener noreferrer">meridian-design-system</a>).</li>
+ </ul>
+ </div>
+
+
+ <div class="two-col">
+ <div class="cs-section">
+ <h3>Validation</h3>
+ <p>Shipped work was checked through task models, prototype reviews with billing attorneys and firm stakeholders, and implementation pairing with dev. Next: usability on the explorer to confirm attorneys can trace why a matter surfaced and treat AI output as draft, not directive.</p>
+ </div>
+ <div class="cs-section">
+ <h3>Reflection</h3>
+ <p>Speed here is not auto-deciding. It is less time spent assembling the case for attention. AI helped when it showed its work and stayed in the attorney's lane for judgment, timing, and tone.</p>
+ </div>
+ </div>
+
+ </section>
 </main>
 
 <footer class="dd-footer">
-  <a href="index.html">← kirsten duell</a>
-  <a href="case-studies.html">all case studies</a>
-  <a href="mailto:duellkirsten@gmail.com">duellkirsten@gmail.com</a>
+ <a href="index.html">← kirsten duell</a>
+ <a href="case-studies.html">all case studies</a>
+ <a href="mailto:duellkirsten@gmail.com">duellkirsten@gmail.com</a>
 </footer>
 
 <script>
-  const signalRails = document.querySelector('.signal-rails');
+ const signalRails = document.querySelector('.signal-rails');
 
-  function restartSignalRails() {
-    if (!signalRails) return;
-    signalRails.classList.remove('run');
-    void signalRails.offsetWidth;
-    signalRails.classList.add('run');
-  }
+ function restartSignalRails() {
+ if (!signalRails) return;
+ signalRails.classList.remove('run');
+ void signalRails.offsetWidth;
+ signalRails.classList.add('run');
+ }
 
-  document.querySelector('.signal-rails-replay')?.addEventListener('click', restartSignalRails);
+ document.querySelector('.signal-rails-replay')?.addEventListener('click', restartSignalRails);
 
-  if (signalRails && 'IntersectionObserver' in window) {
-    const signalRailsObserver = new IntersectionObserver((entries, observer) => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        restartSignalRails();
-        observer.disconnect();
-      }
-    }, { threshold: 0.35 });
-    signalRailsObserver.observe(signalRails);
-  }
+ if (signalRails && 'IntersectionObserver' in window) {
+ const signalRailsObserver = new IntersectionObserver((entries, observer) => {
+ if (entries.some(entry => entry.isIntersecting)) {
+ restartSignalRails();
+ observer.disconnect();
+ }
+ }, { threshold: 0.35 });
+ signalRailsObserver.observe(signalRails);
+ }
 </script>
 
 </body>

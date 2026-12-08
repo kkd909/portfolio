@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#111420">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meridian Design System - Case Study · Kirsten Duell</title>
+<title>Meridian Design System · Case Study · Kirsten Duell</title>
 <style>
 
  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
@@ -193,6 +193,31 @@
  }
 
  /* TITLE */
+ .project-name {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.72rem;
+ font-weight: 500;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin-bottom: 1rem;
+ }
+
+ .case-study h1 {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(2.25rem, 5vw, 4.25rem);
+ line-height: 1.08;
+ letter-spacing: -0.02em;
+ max-width: 14em;
+ margin-bottom: 1.25rem;
+ text-wrap: balance;
+ }
+
+ .case-study h1 em {
+ font-style: italic;
+ color: var(--cs-accent-text);
+ }
+
  .case-study h2 {
  font-family: 'IBM Plex Sans', sans-serif;
  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
@@ -208,8 +233,46 @@
 
  .cs-subtitle {
  color: var(--muted);
- font-size: 1rem;
+ font-size: 1.05rem;
+ line-height: 1.7;
  margin-bottom: 2.5rem;
+ }
+
+ .story-lede {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: clamp(1.15rem, 2vw, 1.55rem);
+ line-height: 1.5;
+ color: var(--ink);
+ margin-bottom: 1rem;
+ }
+
+ .metric-method {
+ font-family: 'IBM Plex Sans', sans-serif;
+ font-size: 0.72rem;
+ color: var(--muted);
+ line-height: 1.45;
+ margin-top: 0.55rem;
+ text-transform: none;
+ letter-spacing: normal;
+ text-align: left;
+ }
+
+ .metrics-intro {
+ font-size: 0.875rem;
+ color: var(--muted);
+ line-height: 1.55;
+ margin-bottom: 1rem;
+ max-width: 40rem;
+ }
+
+ .fidelity-proof {
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ gap: 1rem;
+ margin-top: 1rem;
+ }
+ @media (max-width: 900px) {
+ .fidelity-proof { grid-template-columns: 1fr; }
  }
 
  /* META GRID */
@@ -752,8 +815,12 @@
  <span class="cs-status">Internal Tooling - LegalTech Consultancy</span>
  </div>
 
+ <p class="project-name">Meridian Design System</p>
+ <h1>Fidelity that <em>moves with the room</em></h1>
+ <p class="cs-subtitle">Sole design systems engineer for a multi-fidelity Figma library: consultants toggle Low, Mid, and High in one instance so discovery stays on structure, brand swaps stop meaning a rebuild, and the same patterns ship into production UI.</p>
+
  <figure class="cs-product-hero">
- <img src="assets/work/meridian.png" alt="Meridian Design System - multi-fidelity Figma components" width="1600" height="900" loading="lazy" decoding="async">
+ <img src="assets/work/meridian.png" alt="Meridian Design System - multi-fidelity Figma components" width="1600" height="900" fetchpriority="high" decoding="async">
  </figure>
 
  <div class="nda-badge">Consultancy name anonymized</div>
@@ -800,68 +867,46 @@
  <p><strong>Whose lens:</strong> The product is operated in the room by consultants toggling fidelity with a partner in the meeting. This case is told from the systems engineer who authored the visual language (typography, color, density tokens, multi-fidelity components) and later ships production UI on 20+ legal platforms.</p>
  </div>
 
- <div class="cs-section">
- <h3>Opening</h3>
- <p>Client discovery is where visual direction becomes a system. Three consultants (law, legal IT, design tech) walked into those rooms with wireframes that could not move - wrong polish closed functional talk, and brand swaps meant starting over. Extra meetings, or a session that never went deep enough.</p>
- </div>
-
- <div class="cs-section">
- <h3>The problem</h3>
- <p>Balsamiq was fine for low-fi sketching. When the review cycle compressed, it could not step from a placeholder grid to "what does overdue look like" to "search across 200 matters" in the same file. High fidelity was worse in a different way: clients obsessed over look, not function. Low fidelity stays a valid tool. The default just cannot be a static polish pass.</p>
- <p>I also live with the output. I design and develop 20+ legal platforms. A wireframe that cannot hand off is my problem the next week.</p>
- </div>
-
- <div class="callout">
- <p>Fidelity is a product decision. One Figma frame. Consultants toggle. I consume what they leave.</p>
- </div>
-
- <div class="cs-section">
- <h3>The product decision</h3>
- <p>Eight core components. Three fidelity levels in one instance. Toggle layers, do not swap frames. Default low. Step to mid or high when the question needs it. Phase one stops at the eight most-used patterns. Custom components are allowed. If a custom piece shows up on more than one client wireframe, it joins the library.</p>
- <p>The first pass was too polished. I pulled back color, type, images, and table fidelity so the room stays on structure.</p>
- </div>
-
- <div class="callout">
- <p>Meridian Design System. Multi-fidelity Figma architecture for legal discovery. White-label variants per client brand. Consultancy name anonymized.</p>
- </div>
-
- <div class="cs-section">
- <h3>What I built</h3>
+ <div class="cs-section" id="outcomes">
+ <h3>Outcomes &amp; benefits</h3>
+ <p class="story-lede">Consultants stop rebuilding wireframes mid-meeting. Fidelity steps in the same Figma instance, branding the eight is faster than one-off rebuilds, and the patterns I leave in discovery are the ones I consume on production platforms.</p>
  <ul class="decisions">
- <li>Figma library with visibility toggles as the interaction model</li>
- <li>One instance per component: placeholder to status to filter, same file</li>
- <li>Layer structure consultants can run without naming discipline</li>
- <li>2 to 3 working sessions so the agency team toggles in client meetings</li>
- <li>Governance: eight core, custom when needed, promote repeats</li>
+ <li><strong>Room stays on structure</strong>: default Low; Mid and High only when the question needs status, real labels, or filters - so polish does not hijack functional talk.</li>
+ <li><strong>White-label without a fork</strong>: token and slot variants brand the same eight components instead of redrawing client-specific sets.</li>
+ <li><strong>Non-designers run it</strong>: 2-3 working sessions so the agency toggles in live pitches without a designer in every room.</li>
+ <li><strong>Handoff I can ship</strong>: matter rows, status pills, and billing patterns in wireframes match what I implement across 20+ legal platforms.</li>
  </ul>
  </div>
 
- <div class="cs-section">
- <h3>White-label and platform handoff</h3>
- <p>The eight components are the stable core; each global firm still needs its own typography, color, and table density. Slot-style variants and token swaps let consultants run discovery in one firm’s brand without forking the library. I also implement downstream on 20+ legal platforms, so the same matter rows, status pills, and billing patterns in wireframes are the components I ship in production.</p>
- <p>Companion system docs (Firm C / Northlake invented host): <a href="guide-firm-c-localization.html">Localization Guide</a> · <a href="guide-figma-handoff.html">Figma handoff</a> · <a href="guide-visual-craft-tokens.html">Visual craft tokens</a>.</p>
+ <p class="metrics-intro">Figures below are observational from consultancy workflow and early adoption feedback. Each tile notes how the number was derived - not audited client billing or revenue outcomes.</p>
+
+ <div class="metrics">
+ <div class="metric">
+ <div class="metric-value">8</div>
+ <div class="metric-label">Core components. Three fidelities. One instance.</div>
+ <p class="metric-method">Phase-one scope: the eight most-used discovery patterns, each with Low / Mid / High in a single Figma instance (toggle layers, do not swap frames).</p>
+ </div>
+ <div class="metric">
+ <div class="metric-value">~97%</div>
+ <div class="metric-label">Less branding time vs one-off rebuilds</div>
+ <p class="metric-method">Estimated savings branding the eight via variants/tokens versus rebuilding client-specific one-offs for each pitch (observational consultancy workflow comparison).</p>
+ </div>
+ <div class="metric">
+ <div class="metric-value">8h→1h</div>
+ <div class="metric-label">Platform wireframe, low to high</div>
+ <p class="metric-method">Observed time to take a platform wireframe from low to high with the toggle architecture versus the prior rebuild-heavy workflow.</p>
+ </div>
+ <div class="metric">
+ <div class="metric-value">3 mo</div>
+ <div class="metric-label">No upgrade or modification asks</div>
+ <p class="metric-method">Agency feedback window after introduction: no requests to upgrade or modify the core set in the first three months of use.</p>
+ </div>
  </div>
 
  <div class="cs-section">
- <h3>Decisions that mattered</h3>
- <ul class="decisions">
- <li>I put three fidelities in one instance because rebuilding mid-meeting is how discovery dies when the client asks a deeper question.</li>
- <li>I capped the library at eight because adoption depends on what consultants remember in the room, not catalog breadth.</li>
- <li>I train non-designers to run it because the win is repeatable discovery, not a library only I can maintain.</li>
- </ul>
- </div>
-
- <div class="cs-section">
- <h3>What I kept and cut</h3>
- <p><strong>Kept:</strong> toggle architecture, single-instance components, custom-plus-pipeline, hands-on training.</p>
- <p><strong>Cut:</strong> default high-fi, extra library components in phase one, any pattern that required a designer in every pitch.</p>
- </div>
-
- <div class="cs-interactive-block">
- <div class="cs-interactive-label">The Toggle Architecture</div>
- <p style="font-size:0.875rem;color:#9ca3af;line-height:1.6;margin-bottom:1.75rem;max-width:620px">One Figma frame per component. Consultants toggle layers, they do not swap frames. Fidelity steps in the same file while the client is talking.</p>
-
- <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+ <h3>Product proof · three fidelities</h3>
+ <p>The benefit in one frame: Low keeps the room on structure, Mid turns on real labels and status, High adds filters and urgency treatment - without swapping files while the client is talking.</p>
+<div class="fidelity-proof">
 
  <div style="background:#fff;border:1px solid #e2e4e9;border-radius:6px;overflow:hidden">
  <div style="background:#fef3c7;padding:0.5rem 0.75rem;border-bottom:1px solid #fde68a;display:flex;align-items:center;justify-content:space-between">
@@ -940,8 +985,10 @@
  <div style="font-size:0.72rem;color:#9ca3af;line-height:1.5">One Figma frame per component. Consultants toggle layers, they do not swap frames. Any fidelity from the same file, in the meeting.</div>
  </div>
 
- <div style="margin-top:1.5rem">
- <div class="cs-interactive-label" style="margin-bottom:0.5rem">Interactive Artifacts</div>
+ </div>
+
+ <div class="cs-interactive-block">
+ <div class="cs-interactive-label">The explorer</div>
  <div class="cs-interactive-desc">Explore all eight components across three fidelity levels: matter table, invoice table, time entry calendar, timekeeper dashboard, news, leadership message, key documents, and key contacts. Toggle Low, Mid, and High to see the layers consultants switch in a live meeting. High-fidelity table headers use <strong>i</strong> icons for billing and activity definitions.</div>
  <div class="cs-interactive-buttons">
  <a class="cs-interactive-btn cs-interactive-btn-primary" href="meridian_explorer_sigform.html" target="_blank">
@@ -951,33 +998,68 @@
  </div>
  </div>
 
+ <div class="cs-section">
+ <h3>Opening</h3>
+ <p>Client discovery is where visual direction becomes a system. Three consultants (law, legal IT, design tech) walked into those rooms with wireframes that could not move - wrong polish closed functional talk, and brand swaps meant starting over. Extra meetings, or a session that never went deep enough.</p>
  </div>
 
  <div class="cs-section">
- <h3>Proof</h3>
- <p>Branding the eight instead of rebuilding one-offs cut about 97% of that time. Taking a platform wireframe from low to high dropped from about eight hours to one. No requests to upgrade or modify the set in the first three months. The explorer shows the full toggle range. Live pitches stay scoped to the meeting. A later Storybook per client brand is separate. It is not the pitch library.</p>
+ <h3>The problem</h3>
+ <p>Balsamiq was fine for low-fi sketching. When the review cycle compressed, it could not step from a placeholder grid to "what does overdue look like" to "search across 200 matters" in the same file. High fidelity was worse in a different way: clients obsessed over look, not function. Low fidelity stays a valid tool. The default just cannot be a static polish pass.</p>
+ <p>I also live with the output. I design and develop 20+ legal platforms. A wireframe that cannot hand off is my problem the next week.</p>
  </div>
 
- <div class="metrics">
- <div class="metric">
- <div class="metric-value">8</div>
- <div class="metric-label">Core components. Three fidelities. One instance.</div>
+ <div class="callout">
+ <p>Fidelity is a product decision. One Figma frame. Consultants toggle. I consume what they leave.</p>
  </div>
- <div class="metric">
- <div class="metric-value">~97%</div>
- <div class="metric-label">Less branding time vs one-off rebuilds</div>
+
+ <div class="cs-section">
+ <h3>The product decision</h3>
+ <p>Eight core components. Three fidelity levels in one instance. Toggle layers, do not swap frames. Default low. Step to mid or high when the question needs it. Phase one stops at the eight most-used patterns. Custom components are allowed. If a custom piece shows up on more than one client wireframe, it joins the library.</p>
+ <p>The first pass was too polished. I pulled back color, type, images, and table fidelity so the room stays on structure.</p>
  </div>
- <div class="metric">
- <div class="metric-value">8h→1h</div>
- <div class="metric-label">Platform wireframe, low to high</div>
+
+ <div class="callout">
+ <p>Meridian Design System. Multi-fidelity Figma architecture for legal discovery. White-label variants per client brand. Consultancy name anonymized.</p>
  </div>
- <div class="metric">
- <div class="metric-value">3 mo</div>
- <div class="metric-label">No upgrade or modification asks</div>
+
+ <div class="cs-section">
+ <h3>What I built</h3>
+ <ul class="decisions">
+ <li>Figma library with visibility toggles as the interaction model</li>
+ <li>One instance per component: placeholder to status to filter, same file</li>
+ <li>Layer structure consultants can run without naming discipline</li>
+ <li>2 to 3 working sessions so the agency team toggles in client meetings</li>
+ <li>Governance: eight core, custom when needed, promote repeats</li>
+ </ul>
+ </div>
+
+ <div class="cs-section">
+ <h3>White-label and platform handoff</h3>
+ <p>The eight components are the stable core; each global firm still needs its own typography, color, and table density. Slot-style variants and token swaps let consultants run discovery in one firm’s brand without forking the library. I also implement downstream on 20+ legal platforms, so the same matter rows, status pills, and billing patterns in wireframes are the components I ship in production.</p>
+ <p>Companion system docs (Firm C / Northlake invented host): <a href="guide-firm-c-localization.html">Localization Guide</a> · <a href="guide-figma-handoff.html">Figma handoff</a> · <a href="guide-visual-craft-tokens.html">Visual craft tokens</a>.</p>
+ </div>
+
+ <div class="two-col">
+ <div class="cs-section">
+ <h3>Decisions that mattered</h3>
+ <ul class="decisions">
+ <li>I put three fidelities in one instance because rebuilding mid-meeting is how discovery dies when the client asks a deeper question.</li>
+ <li>I capped the library at eight because adoption depends on what consultants remember in the room, not catalog breadth.</li>
+ <li>I train non-designers to run it because the win is repeatable discovery, not a library only I can maintain.</li>
+ </ul>
+ </div>
+ <div class="cs-section">
+ <h3>What I kept and cut</h3>
+ <ul class="decisions">
+ <li><strong>Kept:</strong> toggle architecture, single-instance components, custom-plus-pipeline, hands-on training.</li>
+ <li><strong>Cut:</strong> default high-fi, extra library components in phase one, any pattern that required a designer in every pitch.</li>
+ </ul>
  </div>
  </div>
 
  </section>
+
 </main>
 
 <footer class="dd-footer">

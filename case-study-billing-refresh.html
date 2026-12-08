@@ -1030,6 +1030,31 @@
  }
 
 
+
+ /* Extended-case band · systems appendix (deeper dive) */
+ .cs-extension-band {
+ background: #eef6fc;
+ border-top: 1px solid #dbeafe;
+ border-bottom: 1px solid #bfdbfe;
+ margin: 2.75rem 0 2.5rem;
+ padding: 2rem 1.35rem 0.75rem;
+ border-radius: 6px;
+ }
+ .cs-extension-band > .cs-extension-kicker {
+ font-family: 'IBM Plex Mono', monospace;
+ font-size: 0.62rem;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: var(--cs-accent-text);
+ margin: 0 0 1.25rem;
+ }
+ .cs-extension-band > .cs-section:last-child {
+ margin-bottom: 1.5rem;
+ }
+ @media (max-width: 680px) {
+ .cs-extension-band { padding: 1.5rem 1rem 0.5rem; }
+ }
+
  /* Firm token plates · LegalOps shell + B/C extension */
  .firm-plates {
  display: grid;
@@ -1785,6 +1810,8 @@
  <p>I delivered the design system and production code, then stayed with dev and client implementation teams through launch. Intranet and billing patterns from this program are live across the portfolio I support. The convergence layer I designed is approved; one firm is implementing it now. Deeper reasoning views wait for a later release after IT scoped budget and complexity.</p>
  </div>
 
+ <div class="cs-extension-band" id="extended-case">
+ <p class="cs-extension-kicker">Systems appendix · deeper dive</p>
  <div class="cs-section" id="visual-craft">
  <h3>Extended case · shell + two firm layers</h3>
  <p><strong>LegalOps is the product shell</strong> (Firm&nbsp;A baseline) (quiet navy, neo-grotesque, 4-6px) the shipped Billing Intelligence look in the explorer. It is not a firm brand. <strong>Firm&nbsp;B · Aldridge Whitcombe</strong> (formal: ivory, brass, red-violet #9A2D54, serif heads, 0-2px) and <strong>Firm&nbsp;C · Northlake Partners</strong> (bold modern: charcoal, cobalt #1F4FD8, salmon coral #F0647A, Instrument Sans + tabular KPIs, nested 14/8 radii, dark mode) are invented global firm token layers on that same anatomy.</p>
@@ -1867,6 +1894,7 @@
  <li><strong>Visual craft tokens</strong>: LegalOps shell / Firm B / Firm C (<a href="guide-visual-craft-tokens.html">guide-visual-craft-tokens.html</a>) · <a href="https://www.figma.com/design/1ZsiZDCfpmzB1gHR1jiJTs">Figma library + walkthrough</a>.</li>
  <li><strong>Meridian Advisory Storybook · MatterTable</strong>: typed components and fidelity toggle (<a href="https://github.com/kkd909/meridian-design-system" target="_blank" rel="noopener noreferrer">meridian-design-system</a>).</li>
  </ul>
+ </div>
  </div>
 
 
